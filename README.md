@@ -1,73 +1,199 @@
-# Bina — AI-Powered Construction Analysis
+# BINA — Development Guide
 
-Bina is a graduation project that aims to analyze architectural drawings and support construction quantity takeoff, cost estimation, sustainability analysis, and report generation.
+BINA is an AI-powered construction technology platform for architectural drawing analysis, quantity takeoff, cost estimation, sustainability analysis, and project tracking.
 
 ## Tech Stack
 
-- **Frontend:** Angular
 - **Backend:** Java 21, Spring Boot, Maven
 - **Database:** MySQL 8.4
-- **AI:** To be determined
-- **DevOps:** Docker, Docker Compose, GitHub Actions (planned)
+- **Frontend:** Angular
+- **Infrastructure:** Docker, Docker Compose
+- **CI:** GitHub Actions
 
-## Project Structure
+## Getting Started
 
-- `frontend/` — Angular application
-- `backend/` — Spring Boot application
-- `ai/` — AI analysis services
-- `infrastructure/` — Docker and deployment configuration
-- `docs/` — Project documentation
+### 1. Prerequisites
 
-## Local Development — MySQL
+Install Git and Docker Desktop. Java 21 and Maven are only required if you want to run Spring Boot outside Docker.
 
-**Prerequisites:** Docker Desktop and Docker Compose.
+### 2. Clone the Repository
 
-1. Clone the repository.
-2. Create `infrastructure/.env` from `infrastructure/.env.example`.
-3. Replace the example passwords with your own local passwords.
-4. Start MySQL from the repository root:
+Clone using the repository URL from GitHub:
 
 ```bash
-docker compose -f infrastructure/compose.yaml up -d
+git clone <repository-url>
+cd BINA
+git switch backend
 ```
 
-5. Check the container status:
+### 3. Configure Environment Variables
+
+Create your local environment file from the template.
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item infrastructure/.env.example infrastructure/.env
+```
+
+**Linux / macOS:**
+
+```bash
+cp infrastructure/.env.example infrastructure/.env
+```
+
+Edit `infrastructure/.env` and configure:
+
+```dotenv
+MYSQL_ROOT_PASSWORD=your_local_root_password
+MYSQL_DATABASE=bina_db
+MYSQL_USER=bina_user
+MYSQL_PASSWORD=your_local_database_password
+```
+
+Do not commit `.env` files or credentials to GitHub.
+
+### 4. Start Backend and Database
+
+Make sure Docker Desktop is running.
+
+From the repository root:
+
+```bash
+docker compose -f infrastructure/compose.yaml up -d --build
+```
+
+Check the containers:
 
 ```bash
 docker compose -f infrastructure/compose.yaml ps
 ```
 
-### Database Connection
+Verify the backend at:
 
-- Host: `localhost`
-- Port: `3307`
-- Database: `bina_db`
-- Username: `bina_user`
-- Password: The value of `MYSQL_PASSWORD` in your local `.env`
+`http://localhost:8080/api/hello`
 
-## Backend — Local Testing
+Expected response:
 
-The backend currently includes a temporary test endpoint:
+```text
+Bina Backend is running!
+```
 
-`GET http://localhost:8080/api/hello`
+Local ports: Backend `8080`, MySQL `3307`.
 
-To run it locally, make sure Java 21 and Maven are available and MySQL is running.
+### 5. Run Backend Locally (Optional)
 
-Set the `DB_PASSWORD` environment variable to the same local value used for `MYSQL_PASSWORD`, then run from the `backend/` directory:
+Start only the database:
 
 ```bash
+docker compose -f infrastructure/compose.yaml up -d mysql
+```
+
+Then, in PowerShell:
+
+```powershell
+cd backend
+$env:DB_PASSWORD = Read-Host "Enter MySQL password" -MaskInput
 mvn spring-boot:run
 ```
 
-## Project Status
+The password must match `MYSQL_PASSWORD` in `infrastructure/.env`.
 
-- MySQL Docker environment — Configured and tested
-- Spring Boot local API — Tested
-- Backend Dockerization — Pending
-- Angular integration — Pending
-- CI/CD — Pending
-- Cloud deployment — Pending
+Do not run the Docker backend and local Spring Boot simultaneously on port `8080`.
 
-## Security
+### 6. Run Tests
 
-Never commit real passwords, `.env` files, or other secrets to GitHub.
+With MySQL running and `DB_PASSWORD` configured:
+
+```bash
+mvn clean verify
+```
+
+Run the command from the `backend` directory.
+
+GitHub Actions runs the backend tests automatically using a temporary MySQL database.
+
+### 7. Useful Docker Commands
+
+View backend logs:
+
+```bash
+docker compose -f infrastructure/compose.yaml logs -f backend
+```
+
+Stop containers:
+
+```bash
+docker compose -f infrastructure/compose.yaml down
+```
+
+Do not use `down -v` unless you intend to delete the local MySQL database volume.
+
+## Git Workflow
+
+We use the following branch structure:
+
+```text
+main
+ └── backend
+      ├── feature/login
+      └── feature/project-api
+```
+
+Each backend developer should use a separate feature branch.
+
+### Start a Feature
+
+```bash
+git switch backend
+git pull origin backend
+git switch -c feature/login
+```
+
+Replace `feature/login` with the name of your assigned feature.
+
+### Push Your Work
+
+```bash
+git add .
+git commit -m "feat: implement login API"
+git push -u origin feature/login
+```
+
+### Pull Request Process
+
+1. Open a Pull Request from your feature branch to `backend`.
+2. Wait for the GitHub Actions CI checks.
+3. Review the code and merge after approval.
+4. Merge `backend` into `main` through a separate Pull Request when ready.
+
+**Never push directly to `main`.**
+
+Branch protection is not currently enforced on this private repository, so all developers must follow this workflow.
+
+## Continuous Integration
+
+The backend workflow is located at `.github/workflows/backend-ci.yml`.
+
+It runs Maven build and tests automatically on:
+
+- Backend-related pushes to `backend` or `main`.
+- Pull Requests targeting `backend` or `main`.
+
+## Team Guidelines
+
+- Keep backend code in `backend/`.
+- Never commit passwords or `.env` files.
+- Use descriptive commit messages.
+- Keep each Pull Request focused on one feature.
+- Run tests before submitting a Pull Request.
+- Coordinate changes to shared configuration files.
+
+## Current Status
+
+- Spring Boot development environment configured.
+- MySQL Docker container running successfully.
+- Backend Docker image built and tested.
+- Docker Compose integration verified.
+- GitHub Actions CI passing.
+- Business APIs are pending backend team implementation.
