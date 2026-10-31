@@ -2,7 +2,7 @@ name: Bina Backend CI
 
 on:
   push:
-    branches: [main]
+    branches: [main,backend]
     paths:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
