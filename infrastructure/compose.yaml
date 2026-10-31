@@ -23,5 +23,25 @@ services:
       retries: 5
       start_period: 30s
 
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+
+    image: bina-backend:1.0
+    container_name: bina-backend
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bina_db
+      SPRING_DATASOURCE_USERNAME: bina_user
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
 volumes:
   mysql_data:

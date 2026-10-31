@@ -1,0 +1,22 @@
+# Maven build outputs
+target/
+
+# Git files
+.git/
+.gitignore
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.zip
