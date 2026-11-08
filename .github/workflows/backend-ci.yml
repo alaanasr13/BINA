@@ -2,15 +2,17 @@ name: Bina Backend CI
 
 on:
   push:
-    branches: [main,backend]
+    branches: [main, backend]
     paths:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
+      - 'infrastructure/**'
 
   pull_request:
-    branches: [main,backend]
+    branches: [main, backend]
 
 jobs:
+  # Job 1: Build and test the Spring Boot application
   build-and-test:
     runs-on: ubuntu-latest
 
@@ -46,7 +48,48 @@ jobs:
         env:
           DB_PASSWORD: test_password
         run: mvn -B clean verify
-        
+
       - name: Build Backend Docker Image
         run: docker build -t bina-backend:ci ./backend
-        
+
+  # Job 2: Start the application and verify it is healthy
+  smoke-test:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Start Application Containers
+        env:
+          MYSQL_ROOT_PASSWORD: ci_root_password
+          MYSQL_PASSWORD: ci_test_password
+          MYSQL_DATABASE: bina_db
+          MYSQL_USER: bina_user
+        run: docker compose -f infrastructure/compose.yaml up -d --build
+
+      - name: Check Backend Health
+        shell: bash
+        run: |
+          for i in {1..30}; do
+            if curl --fail --silent http://localhost:8080/actuator/health | grep -q '"status":"UP"'; then
+              echo "Backend is healthy!"
+              exit 0
+            fi
+
+            echo "Waiting for backend..."
+            sleep 5
+          done
+
+          echo "Backend health check failed."
+          docker compose -f infrastructure/compose.yaml logs backend
+          exit 1
+
+      - name: Show Logs on Failure
+        if: failure()
+        run: docker compose -f infrastructure/compose.yaml logs
+
+      - name: Stop Application Containers
+        if: always()
+        run: docker compose -f infrastructure/compose.yaml down 
