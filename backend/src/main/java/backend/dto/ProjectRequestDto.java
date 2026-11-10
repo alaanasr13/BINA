@@ -1,4 +1,4 @@
-package backend.projects.dto;
+package backend.dto;
 
 import jakarta.validation.constraints.*;
 
@@ -11,7 +11,7 @@ import java.time.LocalDate;
 
 @Getter
 @Setter
-public class ProjectRequest {
+public class ProjectRequestDto {
 
 
 

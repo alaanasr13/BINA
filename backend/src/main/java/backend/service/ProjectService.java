@@ -1,12 +1,12 @@
-package backend.projects.service;
+package backend.service;
 
 
-import backend.projects.dto.ProjectRequest;
-import backend.projects.dto.ProjectResponse;
-import backend.projects.entity.ProjectEntity;
-import backend.projects.entity.ProjectStatus;
-import backend.projects.mapper.ProjectMapper;
-import backend.projects.repository.ProjectRepository;
+import backend.dto.ProjectRequestDto;
+import backend.dto.ProjectResponseDto;
+import backend.entity.ProjectEntity;
+import backend.entity.ProjectStatus;
+import backend.mapper.ProjectMapper;
+import backend.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -27,7 +27,7 @@ public class ProjectService  {
 
 
 
-    public ProjectResponse createProject(ProjectRequest request) {
+    public ProjectResponseDto createProject(ProjectRequestDto request) {
 
         ProjectEntity project = mapper.toEntity(request);
         ProjectEntity savedProject = repository.save(project);
@@ -35,18 +35,18 @@ public class ProjectService  {
     }
 
 
-    public List<ProjectResponse> getProjects(){
+    public List<ProjectResponseDto> getProjects(){
         return getProjects(null, null);
     }
 
-    public List<ProjectResponse> getProjects(String search , ProjectStatus status) {
+    public List<ProjectResponseDto> getProjects(String search , ProjectStatus status) {
 
         List<ProjectEntity> projects = repository.searchAndFilter(search, status);
         return mapper.toResponseList(projects);
     }
 
 
-    public ProjectResponse getProjectById(Long id) {
+    public ProjectResponseDto getProjectById(Long id) {
         ProjectEntity project = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                 "Project not found"
@@ -58,7 +58,7 @@ public class ProjectService  {
     }
 
 
-    public ProjectResponse updateProject(Long id, ProjectRequest request) {
+    public ProjectResponseDto updateProject(Long id, ProjectRequestDto request) {
         ProjectEntity project = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                 "Project not found"
@@ -84,7 +84,7 @@ public class ProjectService  {
 
 
 
-    public ProjectResponse archiveProject(Long id) {
+    public ProjectResponseDto archiveProject(Long id) {
         ProjectEntity project = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                 "Project not found"
@@ -118,7 +118,7 @@ public class ProjectService  {
 
 
 
-    public ProjectResponse duplicateProject(Long id) {
+    public ProjectResponseDto duplicateProject(Long id) {
         ProjectEntity original = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
@@ -153,7 +153,7 @@ public class ProjectService  {
 
 
 
-    public  ProjectResponse changeProjectStatus(Long id, ProjectStatus status) {
+    public  ProjectResponseDto changeProjectStatus(Long id, ProjectStatus status) {
 
         ProjectEntity project = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(

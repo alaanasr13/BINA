@@ -38,6 +38,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/bina_db
       SPRING_DATASOURCE_USERNAME: bina_user
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in infrastructure/.env}
 
     depends_on:
       mysql:

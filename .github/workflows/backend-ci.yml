@@ -67,7 +67,9 @@ jobs:
           MYSQL_PASSWORD: ci_test_password
           MYSQL_DATABASE: bina_db
           MYSQL_USER: bina_user
-        run: docker compose -f infrastructure/compose.yaml up -d --build
+        run: |
+          export JWT_SECRET="$(openssl rand -base64 48)"
+          docker compose -f infrastructure/compose.yaml up -d --build
 
       - name: Check Backend Health
         shell: bash

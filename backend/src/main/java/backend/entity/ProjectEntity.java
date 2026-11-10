@@ -1,4 +1,4 @@
-package backend.projects.entity;
+package backend.entity;
 
 
 import jakarta.persistence.*;

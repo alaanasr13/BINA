@@ -1,7 +1,7 @@
-package backend.projects.dto;
+package backend.dto;
 
 
-import backend.projects.entity.ProjectStatus;
+import backend.entity.ProjectStatus;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-public class ProjectResponse {
+public class ProjectResponseDto {
 
 
     private Long id;

@@ -1,10 +1,10 @@
-package backend.projects.controller;
+package backend.controller;
 
 
-import backend.projects.dto.ProjectRequest;
-import backend.projects.dto.ProjectResponse;
-import backend.projects.entity.ProjectStatus;
-import backend.projects.service.ProjectService;
+import backend.dto.ProjectRequestDto;
+import backend.dto.ProjectResponseDto;
+import backend.entity.ProjectStatus;
+import backend.service.ProjectService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -23,23 +23,23 @@ public class ProjectController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProjectResponse createProject(
-            @Valid @RequestBody ProjectRequest request) {
+    public ProjectResponseDto createProject(
+            @Valid @RequestBody ProjectRequestDto request) {
         return service.createProject(request);
     }
 
 
 
     @GetMapping("/{id}")
-    public ProjectResponse getProject(@PathVariable("id") Long  id){
+    public ProjectResponseDto getProject(@PathVariable("id") Long  id){
         return service.getProjectById(id);
     }
 
 
     @PutMapping("/{id}")
-    public ProjectResponse updateProject(
+    public ProjectResponseDto updateProject(
             @PathVariable("id") Long id,
-            @Valid @RequestBody ProjectRequest request
+            @Valid @RequestBody ProjectRequestDto request
     )
     {
         return service.updateProject(id, request);
@@ -47,13 +47,13 @@ public class ProjectController {
 
 
     @PatchMapping ("/{id}/archive")
-    public ProjectResponse archiveProject(@PathVariable("id") Long  id){
+    public ProjectResponseDto archiveProject(@PathVariable("id") Long  id){
         return service.archiveProject(id);
     }
 
 
     @GetMapping
-    public  List<ProjectResponse> getProjects(
+    public  List<ProjectResponseDto> getProjects(
             @RequestParam(required = false) String search,
             @RequestParam(required = false) ProjectStatus status
             ){
@@ -71,14 +71,14 @@ public class ProjectController {
 
     @PostMapping("/{id}/duplicate")
     @ResponseStatus(HttpStatus.CREATED)
-    public ProjectResponse duplicateProject(@PathVariable("id") Long  id){
+    public ProjectResponseDto duplicateProject(@PathVariable("id") Long  id){
         return service.duplicateProject(id);
     }
 
 
 
     @PatchMapping("/{id}/status")
-    public ProjectResponse changeProjectStatus(
+    public ProjectResponseDto changeProjectStatus(
             @PathVariable("id") Long  id, @RequestParam ProjectStatus status){
 
         return service.changeProjectStatus(id, status);

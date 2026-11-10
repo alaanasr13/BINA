@@ -49,7 +49,10 @@ MYSQL_ROOT_PASSWORD=your_local_root_password
 MYSQL_DATABASE=bina_db
 MYSQL_USER=bina_user
 MYSQL_PASSWORD=your_local_database_password
+JWT_SECRET=a_random_secret_of_at_least_32_characters
 ```
+
+Generate a JWT secret with `openssl rand -base64 48` (or PowerShell 7: `[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))`).
 
 Do not commit `.env` files or credentials to GitHub.
 
@@ -94,6 +97,7 @@ Then, in PowerShell:
 ```powershell
 cd backend
 $env:DB_PASSWORD = Read-Host "Enter MySQL password" -MaskInput
+$env:JWT_SECRET = Read-Host "Enter JWT secret" -MaskInput
 mvn spring-boot:run
 ```
 

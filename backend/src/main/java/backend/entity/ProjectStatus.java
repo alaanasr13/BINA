@@ -1,5 +1,5 @@
 
-package backend.projects.entity;
+package backend.entity;
 
 public enum ProjectStatus {
     DRAFT,

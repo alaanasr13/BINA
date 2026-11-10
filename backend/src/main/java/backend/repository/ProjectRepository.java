@@ -1,7 +1,7 @@
-package backend.projects.repository;
+package backend.repository;
 
-import backend.projects.entity.ProjectEntity;
-import backend.projects.entity.ProjectStatus;
+import backend.entity.ProjectEntity;
+import backend.entity.ProjectStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

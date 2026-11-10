@@ -1,8 +1,8 @@
 
-package backend.projects.repository;
+package backend.repository;
 
-import backend.projects.entity.ProjectEntity;
-import backend.projects.entity.ProjectStatus;
+import backend.entity.ProjectEntity;
+import backend.entity.ProjectStatus;
 
 import jakarta.persistence.EntityManager;
 
