@@ -2,6 +2,8 @@
 package backend.projects.entity;
 
 public enum ProjectStatus {
-    ACTIVE,
+    DRAFT,
+    IN_PROGRESS,
+    COMPLETED,
     ARCHIVED
 }

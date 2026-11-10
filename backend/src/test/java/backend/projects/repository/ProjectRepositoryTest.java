@@ -50,7 +50,7 @@ class ProjectRepositoryTest {
 
         project.setName("New Capital Hospital");
         project.setType("Hospital");
-        project.setLocation("New Capital");
+        project.setCity("New Capital");
 
         // Act
         repository.saveAndFlush(project);
@@ -71,11 +71,11 @@ class ProjectRepositoryTest {
         assertThat(savedProject.getType())
                 .isEqualTo("Hospital");
 
-        assertThat(savedProject.getLocation())
+        assertThat(savedProject.getCity())
                 .isEqualTo("New Capital");
 
         assertThat(savedProject.getStatus())
-                .isEqualTo(ProjectStatus.ACTIVE);
+                .isEqualTo(ProjectStatus.DRAFT);
 
         assertThat(savedProject.getCreatedAt())
                 .isNotNull();
@@ -95,7 +95,7 @@ class ProjectRepositoryTest {
 
         project.setName("Original Project");
         project.setType("Residential");
-        project.setLocation("Cairo");
+        project.setCity("Cairo");
 
         repository.saveAndFlush(project);
 

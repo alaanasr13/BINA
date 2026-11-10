@@ -3,10 +3,13 @@ package backend.projects.entity;
 
 import jakarta.persistence.*;
 
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -32,7 +35,7 @@ public class ProjectEntity {
 
     @Setter
     @Column(nullable = false,  length = 250)
-    private String location;
+    private String city;
 
     @Setter
     @Column(length = 2048)
@@ -42,7 +45,7 @@ public class ProjectEntity {
     @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private ProjectStatus status = ProjectStatus.ACTIVE;
+    private ProjectStatus status = ProjectStatus.DRAFT;
 
 
     @Column(nullable = false , updatable = false)
@@ -52,6 +55,36 @@ public class ProjectEntity {
     private LocalDateTime updatedAt;
 
 
+    @Setter
+    @Column
+    private Integer numberOfFloors;
+
+    @Setter
+    @Column(precision = 12, scale = 2)
+    private BigDecimal builtUpArea;
+
+
+
+    @Setter
+    @Column(length = 250)
+    private String address;
+
+    @Setter
+    @Column(length = 150)
+    private String client;
+
+
+    @Setter
+    @Column(length = 2000)
+    private String notes;
+
+    @Setter
+    private LocalDate startDate;
+
+
+    @Setter
+    private LocalDate expectedFinishDate;
+
 
     @PrePersist
     public void onCreate() {
@@ -60,7 +93,7 @@ public class ProjectEntity {
         updatedAt = now;
 
         if (status == null) {
-            status = ProjectStatus.ACTIVE;
+            status = ProjectStatus.DRAFT;
         }
     }
 

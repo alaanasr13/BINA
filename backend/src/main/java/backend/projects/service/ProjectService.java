@@ -35,9 +35,13 @@ public class ProjectService  {
     }
 
 
-    public List<ProjectResponse> getProjects() {
+    public List<ProjectResponse> getProjects(){
+        return getProjects(null, null);
+    }
 
-        List<ProjectEntity> projects = repository.findAll();
+    public List<ProjectResponse> getProjects(String search , ProjectStatus status) {
+
+        List<ProjectEntity> projects = repository.searchAndFilter(search, status);
         return mapper.toResponseList(projects);
     }
 
@@ -62,8 +66,15 @@ public class ProjectService  {
 
         project.setName(request.getName());
         project.setType(request.getType());
-        project.setLocation(request.getLocation());
+        project.setCity(request.getCity());
         project.setCoverImageUrl(request.getCoverImageUrl());
+        project.setNumberOfFloors(request.getNumberOfFloors());
+        project.setBuiltUpArea(request.getBuiltUpArea());
+        project.setAddress(request.getAddress());
+        project.setClient(request.getClient());
+        project.setNotes(request.getNotes());
+        project.setStartDate(request.getStartDate());
+        project.setExpectedFinishDate(request.getExpectedFinishDate());
 
         ProjectEntity updatedProject = repository.save(project);
         return mapper.toResponse(updatedProject);
@@ -94,6 +105,67 @@ public class ProjectService  {
 
 
 
+    public void deleteProject(Long id) {
+        ProjectEntity project = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Project not found"
+                ));
 
+        repository.delete(project);
+    }
+
+
+
+
+    public ProjectResponse duplicateProject(Long id) {
+        ProjectEntity original = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Project not found"
+                ));
+
+
+        ProjectEntity copy = new ProjectEntity();
+
+        String name = original.getName();
+        copy.setName(name.substring(0, Math.min(name.length(), 143)) + " (Copy)");
+
+
+
+        copy.setType(original.getType());
+        copy.setCity(original.getCity());
+        copy.setAddress(original.getAddress());
+        copy.setCoverImageUrl(original.getCoverImageUrl());
+        copy.setNumberOfFloors(original.getNumberOfFloors());
+        copy.setBuiltUpArea(original.getBuiltUpArea());
+        copy.setStartDate(original.getStartDate());
+        copy.setExpectedFinishDate(original.getExpectedFinishDate());
+        copy.setClient(original.getClient());
+        copy.setNotes(original.getNotes());
+
+
+        copy.setStatus(ProjectStatus.DRAFT);
+        ProjectEntity savedcopy = repository.save(copy);
+        return mapper.toResponse(savedcopy);
+    }
+
+
+
+
+    public  ProjectResponse changeProjectStatus(Long id, ProjectStatus status) {
+
+        ProjectEntity project = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Project not found"
+                ));
+
+
+        project.setStatus(status);
+
+        ProjectEntity savedproject = repository.save(project);
+        return mapper.toResponse(savedproject);
+    }
 
 }

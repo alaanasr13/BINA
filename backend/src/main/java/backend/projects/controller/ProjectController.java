@@ -3,6 +3,7 @@ package backend.projects.controller;
 
 import backend.projects.dto.ProjectRequest;
 import backend.projects.dto.ProjectResponse;
+import backend.projects.entity.ProjectStatus;
 import backend.projects.service.ProjectService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,12 +30,6 @@ public class ProjectController {
 
 
 
-    @GetMapping
-    public List<ProjectResponse> getProjects(){
-        return service.getProjects();
-    }
-
-
     @GetMapping("/{id}")
     public ProjectResponse getProject(@PathVariable("id") Long  id){
         return service.getProjectById(id);
@@ -57,6 +52,38 @@ public class ProjectController {
     }
 
 
+    @GetMapping
+    public  List<ProjectResponse> getProjects(
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) ProjectStatus status
+            ){
+        return service.getProjects(search, status);
+    }
+
+
+
+    @DeleteMapping("{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteProject(@PathVariable("id") Long  id){
+        service.deleteProject(id);
+    }
+
+
+    @PostMapping("/{id}/duplicate")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProjectResponse duplicateProject(@PathVariable("id") Long  id){
+        return service.duplicateProject(id);
+    }
+
+
+
+    @PatchMapping("/{id}/status")
+    public ProjectResponse changeProjectStatus(
+            @PathVariable("id") Long  id, @RequestParam ProjectStatus status){
+
+        return service.changeProjectStatus(id, status);
+
+    }
 
 
 }
