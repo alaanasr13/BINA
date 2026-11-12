@@ -12,7 +12,7 @@ on:
     branches: [main, backend]
 
 jobs:
-  # Job 1: Build and test the Spring Boot application
+  # Job 1: Maven Tests and Docker Build
   build-and-test:
     runs-on: ubuntu-latest
 
@@ -52,21 +52,27 @@ jobs:
       - name: Build Backend Docker Image
         run: docker build -t bina-backend:ci ./backend
 
-  # Job 2: Start the application and verify it is healthy
+  # Job 2: Docker Compose Smoke Test
   smoke-test:
     needs: build-and-test
     runs-on: ubuntu-latest
+
+    env:
+      MYSQL_ROOT_PASSWORD: ci_root_password
+      MYSQL_PASSWORD: ci_test_password
+      MYSQL_DATABASE: bina_db
+      MYSQL_USER: bina_user
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Generate JWT Secret
+        shell: bash
+        run: |
+          echo "JWT_SECRET=$(openssl rand -base64 48)" >> "$GITHUB_ENV"
+
       - name: Start Application Containers
-        env:
-          MYSQL_ROOT_PASSWORD: ci_root_password
-          MYSQL_PASSWORD: ci_test_password
-          MYSQL_DATABASE: bina_db
-          MYSQL_USER: bina_user
         run: docker compose -f infrastructure/compose.yaml up -d --build
 
       - name: Check Backend Health
@@ -83,7 +89,6 @@ jobs:
           done
 
           echo "Backend health check failed."
-          docker compose -f infrastructure/compose.yaml logs backend
           exit 1
 
       - name: Show Logs on Failure
@@ -92,4 +97,4 @@ jobs:
 
       - name: Stop Application Containers
         if: always()
-        run: docker compose -f infrastructure/compose.yaml down 
+        run: docker compose -f infrastructure/compose.yaml down
