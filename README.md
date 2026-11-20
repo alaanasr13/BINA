@@ -1,64 +1,82 @@
 # BINA — Development Guide
 
-BINA is an AI-powered construction technology platform for architectural drawing analysis, quantity takeoff, cost estimation, sustainability analysis, and project tracking.
+BINA is an AI-powered construction decision support platform for architectural drawing analysis, quantity takeoff, cost estimation, sustainability analysis, and project tracking.
 
 ## Tech Stack
 
-- **Backend:** Java 21, Spring Boot, Maven
-- **Database:** MySQL 8.4
-- **Frontend:** Angular
-- **Infrastructure:** Docker, Docker Compose
-- **CI:** GitHub Actions
+| Component | Technology |
+|---|---|
+| Frontend | Angular 22, TypeScript, SCSS |
+| Backend | Java 21, Spring Boot, Maven |
+| Database | MySQL 8.4 |
+| Infrastructure | Docker, Docker Compose, Nginx |
+| CI/CD | GitHub Actions (CI) |
+
+## Project Structure
+
+```text
+BINA/
+├── frontend/          # Angular application
+├── backend/           # Spring Boot application
+├── infrastructure/    # Docker Compose and configuration
+├── .github/workflows/ # CI workflows
+└── README.md
+```
 
 ## Getting Started
 
-### 1. Prerequisites
-
-Install Git and Docker Desktop. Java 21 and Maven are only required if you want to run Spring Boot outside Docker.
-
-### 2. Clone the Repository
-
-Clone using the repository URL from GitHub:
+### Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/alaanasr13/BINA.git
 cd BINA
+```
+
+Switch to your team's branch:
+
+```bash
+git switch frontend
+# or
 git switch backend
 ```
 
-### 3. Configure Environment Variables
+### Frontend Development
 
-Create your local environment file from the template.
-
-**Windows PowerShell:**
-
-```powershell
-Copy-Item infrastructure/.env.example infrastructure/.env
-```
-
-**Linux / macOS:**
+Requirements: Node.js 24 and npm.
 
 ```bash
-cp infrastructure/.env.example infrastructure/.env
+cd frontend
+npm ci
+npm start
 ```
 
-Edit `infrastructure/.env` and configure:
+Open **http://localhost:4200**.
 
-```dotenv
-MYSQL_ROOT_PASSWORD=your_local_root_password
-MYSQL_DATABASE=bina_db
-MYSQL_USER=bina_user
-MYSQL_PASSWORD=your_local_database_password
-JWT_SECRET=a_random_secret_of_at_least_32_characters
+Production build:
+
+```bash
+npm run build
 ```
 
-Generate a JWT secret with `openssl rand -base64 48` (or PowerShell 7: `[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))`).
+> Windows PowerShell: Use `npm.cmd` instead of `npm` if script execution is restricted.
 
-Do not commit `.env` files or credentials to GitHub.
+Docker is not required for frontend-only development.
 
-### 4. Start Backend and Database
+### Backend Development
 
-Make sure Docker Desktop is running.
+The backend team can continue using its existing local Spring Boot and MySQL setup.
+
+Run backend tests from `backend/`:
+
+```bash
+mvn clean verify
+```
+
+Java 21, Maven, and the project's required test dependencies must be available.
+
+## Docker — Full Stack
+
+To run the complete application, install Docker Desktop and configure `infrastructure/.env` using the environment variables in `infrastructure/.env.example`.
 
 From the repository root:
 
@@ -66,63 +84,17 @@ From the repository root:
 docker compose -f infrastructure/compose.yaml up -d --build
 ```
 
-Check the containers:
+| Service | Local Address |
+|---|---|
+| Frontend | http://localhost:4201 |
+| Backend | http://localhost:8080 |
+| Backend Health | http://localhost:8080/actuator/health |
+| MySQL | localhost:3307 |
+
+Check container status:
 
 ```bash
 docker compose -f infrastructure/compose.yaml ps
-```
-
-Verify the backend at:
-
-`http://localhost:8080/api/hello`
-
-Expected response:
-
-```text
-Bina Backend is running!
-```
-
-Local ports: Backend `8080`, MySQL `3307`.
-
-### 5. Run Backend Locally (Optional)
-
-Start only the database:
-
-```bash
-docker compose -f infrastructure/compose.yaml up -d mysql
-```
-
-Then, in PowerShell:
-
-```powershell
-cd backend
-$env:DB_PASSWORD = Read-Host "Enter MySQL password" -MaskInput
-$env:JWT_SECRET = Read-Host "Enter JWT secret" -MaskInput
-mvn spring-boot:run
-```
-
-The password must match `MYSQL_PASSWORD` in `infrastructure/.env`.
-
-Do not run the Docker backend and local Spring Boot simultaneously on port `8080`.
-
-### 6. Run Tests
-
-With MySQL running and `DB_PASSWORD` configured:
-
-```bash
-mvn clean verify
-```
-
-Run the command from the `backend` directory.
-
-GitHub Actions runs the backend tests automatically using a temporary MySQL database.
-
-### 7. Useful Docker Commands
-
-View backend logs:
-
-```bash
-docker compose -f infrastructure/compose.yaml logs -f backend
 ```
 
 Stop containers:
@@ -131,73 +103,78 @@ Stop containers:
 docker compose -f infrastructure/compose.yaml down
 ```
 
-Do not use `down -v` unless you intend to delete the local MySQL database volume.
+> Avoid `down -v` unless you intend to delete the local MySQL database volume.
+
+The frontend runs through Nginx in Docker. For daily Angular development and hot reload, use `npm start`.
 
 ## Git Workflow
 
-We use the following branch structure:
+| Branch | Purpose |
+|---|---|
+| `main` | Stable integrated code |
+| `frontend` | Frontend development |
+| `backend` | Backend development |
+| `devops` | Infrastructure and CI |
+| `feature/*` | Individual development tasks |
 
-```text
-main
- └── backend
-      ├── feature/login
-      └── feature/project-api
-```
+Developers should create feature branches from their team's branch.
 
-Each backend developer should use a separate feature branch.
-
-### Start a Feature
+Example for frontend development:
 
 ```bash
-git switch backend
-git pull origin backend
-git switch -c feature/login
+git switch frontend
+git pull origin frontend
+git switch -c feature/login-ui
 ```
 
-Replace `feature/login` with the name of your assigned feature.
-
-### Push Your Work
+After implementing a feature:
 
 ```bash
 git add .
-git commit -m "feat: implement login API"
-git push -u origin feature/login
+git commit -m "feat: implement login UI"
+git push -u origin feature/login-ui
 ```
 
-### Pull Request Process
+Open a Pull Request targeting your team's branch. After review and successful CI checks, merge the feature.
 
-1. Open a Pull Request from your feature branch to `backend`.
-2. Wait for the GitHub Actions CI checks.
-3. Review the code and merge after approval.
-4. Merge `backend` into `main` through a separate Pull Request when ready.
+Team branches are integrated into `main` through separate Pull Requests.
 
-**Never push directly to `main`.**
-
-Branch protection is not currently enforced on this private repository, so all developers must follow this workflow.
+**Do not push directly to `main`.**
 
 ## Continuous Integration
 
-The backend workflow is located at `.github/workflows/backend-ci.yml`.
+GitHub Actions automatically validates code changes.
 
-It runs Maven build and tests automatically on:
+**Frontend CI** — `.github/workflows/frontend-ci.yml`
+- Install dependencies.
+- Build Angular application.
+- Build frontend Docker image.
 
-- Backend-related pushes to `backend` or `main`.
-- Pull Requests targeting `backend` or `main`.
+**Backend CI** — `.github/workflows/backend-ci.yml`
+- Build and test Spring Boot.
+- Build backend Docker image.
+- Run Docker Compose smoke test.
+
+Ensure relevant CI checks pass before merging Pull Requests.
 
 ## Team Guidelines
 
-- Keep backend code in `backend/`.
-- Never commit passwords or `.env` files.
-- Use descriptive commit messages.
-- Keep each Pull Request focused on one feature.
-- Run tests before submitting a Pull Request.
-- Coordinate changes to shared configuration files.
+- Keep frontend code in `frontend/` and backend code in `backend/`.
+- Use feature branches and descriptive commit messages.
+- Never commit passwords, `.env` files, or secrets.
+- Coordinate API changes between frontend and backend teams.
+- Coordinate shared infrastructure changes with DevOps.
+- Run relevant builds and tests before opening Pull Requests.
 
-## Current Status
+## Project Status
 
-- Spring Boot development environment configured.
-- MySQL Docker container running successfully.
-- Backend Docker image built and tested.
-- Docker Compose integration verified.
-- GitHub Actions CI passing.
-- Business APIs are pending backend team implementation.
+- Angular frontend starter configured and tested.
+- Spring Boot backend development environment operational.
+- MySQL integrated using Docker Compose.
+- Full-stack Docker environment verified locally.
+- Frontend and backend GitHub Actions CI passing.
+- Frontend and backend feature development managed independently.
+
+---
+
+**BINA — AI-Powered Construction Decision Support Platform**
