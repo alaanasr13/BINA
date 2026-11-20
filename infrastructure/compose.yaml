@@ -44,6 +44,18 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+  
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+
+    image: bina-frontend:1.0
+    container_name: bina-frontend
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:4201:80"
 
 volumes:
   mysql_data:
