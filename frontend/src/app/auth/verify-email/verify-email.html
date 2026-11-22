@@ -1,0 +1,95 @@
+<!-- src/app/verify-email/verify-email.html -->
+<main class="sign-in-page">
+
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Frosted Left Panel -->
+    <section class="frosted-panel">
+
+        <!-- Form Card -->
+        <div class="form-panel">
+
+            <!-- Logo -->
+            <img
+                src="assets/BINA logo.svg"
+                alt="BINA Logo"
+                class="logo"
+            >
+
+            <!-- Form Area -->
+            <div class="form-area">
+
+                <form class="sign-in-form">
+
+                    <!-- Introduction -->
+                    <div class="introduction">
+                        <p class="workspace">SECURE VERIFICATION</p>
+
+                        <h1>Verify your email</h1>
+
+                        <p class="subtitle">
+                            We’ve sent a 6-digit verification code to your email address.
+                        </p>
+                    </div>
+
+
+                    <!-- Form Details -->
+                    <div class="form-details">
+
+                        <!-- Email Box -->
+                        <div class="email-box">
+
+                            <div class="email-info">
+                                <span class="email-label">Email address</span>
+                                <span class="email-value">sara@company.com</span>
+                            </div>
+
+                            <a href="#" class="change-email">Change email</a>
+
+                        </div>
+
+
+                        <!-- Verification Code -->
+                        <div class="field">
+
+                            <label for="code-1">Verification code</label>
+
+                            <div class="code-inputs">
+
+                                <input type="text" id="code-1" class="code-box" maxlength="1" inputmode="numeric" aria-label="Digit 1">
+                                <input type="text" class="code-box" maxlength="1" inputmode="numeric" aria-label="Digit 2">
+                                <input type="text" class="code-box" maxlength="1" inputmode="numeric" aria-label="Digit 3">
+                                <input type="text" class="code-box" maxlength="1" inputmode="numeric" aria-label="Digit 4">
+                                <input type="text" class="code-box" maxlength="1" inputmode="numeric" aria-label="Digit 5">
+                                <input type="text" class="code-box" maxlength="1" inputmode="numeric" aria-label="Digit 6">
+
+                            </div>
+
+                            <p class="resend">
+                                Resend code in <span id="timer">00:42</span>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Verify Button -->
+                    <button type="submit" class="sign-in-button" id="verify-button" disabled>
+                        Verify &amp; continue
+                    </button>
+
+
+                    <!-- Back to sign in -->
+                    <a href="index.html" class="back-link">Back to sign in</a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
