@@ -1,5 +1,7 @@
 
 import { Routes } from '@angular/router';
+import { DashboardLayoutComponent } from './layouts/dashboard-layout/dashboard-layout.component';
+import { Dashboard } from './features/dashboard/dashboard';
 
 // Auth Components
 import { Login } from './auth/login/login';
@@ -16,47 +18,62 @@ import { Workspace } from './workspace/workspace';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'login',
-    pathMatch: 'full'
+    redirectTo: 'dashboard',
+    pathMatch: 'full',
   },
   {
+    path: 'dashboard',
+    component: DashboardLayoutComponent,
+    children: [
+      {
+        path: '',
+        component: Dashboard,
+      },
+    ],
+  },
+
+
+
+
+
+  {
     path: 'login',
-    component: Login
+    component: Login,
   },
   {
     path: 'create-account',
-    component: CreateAccount
+    component: CreateAccount,
   },
   {
     path: 'change-email',
-    component: ChangeEmail
+    component: ChangeEmail,
   },
   {
     path: 'forget-password',
-    component: ForgetPassword
+    component: ForgetPassword,
   },
   {
     path: 'new-password',
-    component: NewPassword
+    component: NewPassword,
   },
   {
     path: 'pass-updated',
-    component: PassUpdated
+    component: PassUpdated,
   },
   {
     path: 'redirect',
-    component: Redirect
+    component: Redirect,
   },
   {
     path: 'verfied-success',
-    component: VerfiedSuccess
+    component: VerfiedSuccess,
   },
   {
     path: 'verify-email',
-    component: VerifyEmail
+    component: VerifyEmail,
   },
-    {
+  {
     path: 'workspace',
-    component: Workspace
-  }
+    component: Workspace,
+  },
 ];
