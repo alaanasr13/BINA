@@ -1,12 +1,16 @@
-
 .dashboard-layout {
   display: flex;
   min-height: 100vh;
 }
 
 app-sidebar {
-  width: 260px;
+  width: 241px;
   flex-shrink: 0;
+
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
 }
 
 .page-content {

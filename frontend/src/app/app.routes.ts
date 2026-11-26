@@ -14,7 +14,10 @@ import { Redirect } from './auth/redirect/redirect';
 import { VerfiedSuccess } from './auth/verfied-success/verfied-success';
 import { VerifyEmail } from './auth/verify-email/verify-email';
 import { Workspace } from './workspace/workspace';
-
+import { Projects } from './features/projects/projects';
+import { NewProject } from './features/new-project/new-project';
+import { Settings } from './features/settings/settings';
+import { HelpSupport } from './features/help-support/help-support';
 export const routes: Routes = [
   {
     path: '',
@@ -22,19 +25,31 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'dashboard',
+    path: '',
     component: DashboardLayoutComponent,
     children: [
       {
-        path: '',
+        path: 'dashboard',
         component: Dashboard,
+      },
+      {
+        path: 'projects/new',
+        component: NewProject,
+      },
+      {
+        path: 'projects',
+        component: Projects,
+      },
+      {
+        path: 'settings',
+        component: Settings,
+      },
+      {
+        path: 'help-support',
+        component: HelpSupport,
       },
     ],
   },
-
-
-
-
 
   {
     path: 'login',

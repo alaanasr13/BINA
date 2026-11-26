@@ -8,12 +8,13 @@
   display: flex;
   flex-direction: column;
   font-family: 'Poppins', sans-serif;
+  position: relative;
 }
 
 
 .sidebar-header {
   height: 60px;
-  padding: 8px 16px;
+  padding: 12px 16px 8px;
   box-sizing: border-box;
   border-bottom: 1px solid #d6dff0;
   display: flex;
@@ -42,7 +43,7 @@
   cursor: default;
 }
 
-/* Main Navigation */
+
 .sidebar-nav {
   display: flex;
   flex-direction: column;
@@ -52,11 +53,11 @@
   margin-top: 32px;
 }
 
-/* Navigation Buttons */
+
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
   height: 52px;
   padding: 10px 16px;
@@ -79,6 +80,13 @@
   flex-shrink: 0;
 }
 
+.nav-link .dashboard-icon {
+  width: 24px;
+  height: 24px;
+}
+
+
+
 .nav-link:hover:not(:disabled) {
   background-color: #d6dff0;
 }
@@ -98,6 +106,7 @@
 .sidebar-bottom {
   margin-top: auto;
   padding-top: 24px;
+  position: relative;
 }
 
 .sidebar-bottom-nav {
@@ -107,13 +116,22 @@
   padding: 0 16px 8px;
 }
 
-
 .sidebar-account {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+
+  width: 100%;
   padding: 12px 16px;
+  box-sizing: border-box;
+
+  background: transparent;
+  border: none;
   border-top: 1px solid #0d0d0d;
+
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .account-avatar {
@@ -146,4 +164,455 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+
+
+
+.notifications-panel {
+  position: fixed;
+  top: 54px;
+  left: 241px;
+  right: auto;
+
+  width: 408px;
+  box-sizing: border-box;
+  padding: 12px;
+
+  background-color: white;
+  border: 1px solid #d6dff0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+
+  z-index: 10;
+}
+
+
+
+.notifications-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.notifications-header h3 {
+  margin: 0;
+  padding: 8px 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0d0d0d;
+}
+
+.notifications-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  background-color: #feebeb;
+  border: none;
+  border-radius: 12px;
+}
+
+.notifications-delete img {
+  width: 24px;
+  height: 24px;
+}
+
+
+
+.notifications-panel p {
+  font-size: 14px;
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+
+.notifications-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: transparent;
+}
+
+.notifications-panel {
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+
+.account-menu {
+  position: fixed;
+  bottom: 32px;
+  left: 241px;
+  right: auto;
+
+  width: 300px;
+  height: 242px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+
+  background-color: white;
+  border: 1px solid #d6dff0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+
+  z-index: 20;
+}
+
+
+
+.account-menu h3 {
+  font-size: 12px;
+  font-weight: 400;
+  color: #737373;
+  margin: 0;
+  padding: 6px 12px 0;
+}
+
+
+
+.account-menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 10px 12px;
+
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  color: #0d0d0d;
+}
+
+
+
+.account-menu button img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+
+
+
+.account-menu-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.account-menu-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #0f2747;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.account-menu-user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-menu-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.account-menu-email {
+  font-size: 12px;
+  color: #737373;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+
+
+.account-menu-divider {
+  width: 100%;
+  flex-shrink: 0;
+  border: none;
+  border-top: 1px solid #d6dff0;
+  margin: 0;
+}
+
+
+
+
+.account-menu button.workspace-current {
+  background-color: #e2e9f4;
+}
+
+.current-label {
+  margin-left: auto;
+  font-size: 12px;
+  color: #0f2747;
+}
+
+
+.account-menu button.sign-out-button {
+  color: #f23639;
+}
+
+
+
+.current-label {
+  font-size: 12px;
+  color: #0f2747;
+}
+
+
+
+
+.account-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 19;
+}
+
+
+
+
+
+.notifications-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 4px 8px 8px;
+}
+
+.notifications-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notification-filter {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+
+  background-color: #e2e9f4;
+  color: #0f2747;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.notification-filter.active {
+  background-color: #0f2747;
+  color: white;
+}
+
+.mark-all-read {
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: #0f2747;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+
+
+
+
+.notification-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+
+  background-color: #eff2f9;
+  border-radius: 12px;
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #e2e9f4;
+  border-radius: 8px;
+}
+
+.notification-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.notification-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.notification-content p {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.notification-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #0d0d0d;
+}
+
+.notification-description {
+  font-size: 12px;
+  color: #404040;
+}
+
+.notification-time {
+  font-size: 12px;
+  line-height: 1.2;
+  color: #737373;
+}
+
+.notification-unread-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #0f2747;
+}
+
+
+
+
+.notifications-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.notifications-empty-icon {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #e2e9f4;
+  border-radius: 50%;
+}
+
+.notifications-empty-icon img {
+  width: 32px;
+  height: 32px;
+}
+
+.notifications-empty h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0d0d0d;
+}
+
+.notifications-empty p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #404040;
+}
+
+
+
+
+.notification-card.notification-read {
+  background-color: white;
+}
+
+
+
+
+
+
+
+
+
+/* ===== Sidebar Smooth Active Indicator Animation ===== */
+.sidebar-active-indicator {
+  position: absolute;
+  left: 16px;
+  width: calc(100% - 32px);
+  height: 52px;
+
+  background-color: #d6dff0;
+  border-radius: 8px;
+
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+
+  transition: top 300ms ease;
+}
+
+.nav-link {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+
+/* ===== Fix Smooth Indicator Background Overlap ===== */
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover:not(:disabled) {
+  background-color: transparent;
 }
