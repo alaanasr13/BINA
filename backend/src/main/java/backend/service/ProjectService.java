@@ -4,7 +4,7 @@ package backend.service;
 import backend.dto.ProjectRequestDto;
 import backend.dto.ProjectResponseDto;
 import backend.entity.ProjectEntity;
-import backend.entity.ProjectStatus;
+import backend.enums.ProjectStatus;
 import backend.mapper.ProjectMapper;
 import backend.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;

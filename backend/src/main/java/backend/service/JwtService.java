@@ -1,6 +1,6 @@
 package backend.service;
 
-import backend.entity.Role;
+import backend.enums.Role;
 import backend.entity.UserEntity;
 import backend.security.AccessToken;
 import backend.security.AuthenticatedUser;

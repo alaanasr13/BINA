@@ -1,6 +1,6 @@
 package backend.dto;
 
-import backend.entity.Role;
+import backend.enums.Role;
 import lombok.Getter;
 import lombok.Setter;
 

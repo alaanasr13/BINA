@@ -2,7 +2,7 @@
 package backend.repository;
 
 import backend.entity.ProjectEntity;
-import backend.entity.ProjectStatus;
+import backend.enums.ProjectStatus;
 
 import jakarta.persistence.EntityManager;
 

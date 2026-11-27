@@ -1,5 +1,7 @@
 package backend.entity;
 
+import backend.enums.ProjectStatus;
+
 
 import jakarta.persistence.*;
 

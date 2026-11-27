@@ -84,7 +84,8 @@ Code is organized **by layer**, with one top-level package per layer for the who
 backend/
   controller/   @RestController classes, request/response DTOs only
   dto/          XxxRequestDto (validated) / XxxResponseDto
-  entity/       JPA entities + enums
+  entity/       JPA entities
+  enums/        standalone domain enums (ProjectStatus, Role)
   mapper/       MapStruct interfaces
   repository/   JpaRepository, JPQL @Query for search/filter
   service/      all @Service classes incl. JwtService, DatabaseUserDetailsService; throws ResponseStatusException(NOT_FOUND, ...)

@@ -3,7 +3,7 @@ package backend.controller;
 
 import backend.dto.ProjectRequestDto;
 import backend.dto.ProjectResponseDto;
-import backend.entity.ProjectStatus;
+import backend.enums.ProjectStatus;
 import backend.service.ProjectService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;

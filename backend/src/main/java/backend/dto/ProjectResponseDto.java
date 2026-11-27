@@ -1,7 +1,7 @@
 package backend.dto;
 
 
-import backend.entity.ProjectStatus;
+import backend.enums.ProjectStatus;
 import lombok.Getter;
 import lombok.Setter;
 

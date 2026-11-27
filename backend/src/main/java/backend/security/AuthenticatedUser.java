@@ -1,6 +1,6 @@
 package backend.security;
 
-import backend.entity.Role;
+import backend.enums.Role;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
