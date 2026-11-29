@@ -1,1 +1,515 @@
-<p>settings works!</p>
+<div class="settings-page">
+  <h1 class="settings-title">Settings</h1>
+
+  <div class="settings-layout">
+    <aside class="settings-navigation">
+
+      <div class="navigation-group">
+        <h2 class="navigation-label">ACCOUNT</h2>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('profile')"
+                [class.active]="activeSection === 'profile'">
+          <img class="navigation-icon" src="/assets/settings/profile.svg" alt="">
+          Profile
+        </button>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('password')"
+                [class.active]="activeSection === 'password'">
+          <img class="navigation-icon" src="/assets/settings/lock.svg" alt="">
+          Change password
+        </button>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('notifications')"
+                [class.active]="activeSection === 'notifications'">
+          <img class="navigation-icon" src="/assets/settings/bell.svg" alt="">
+          Notifications
+        </button>
+      </div>
+
+
+      <div class="navigation-group">
+        <h2 class="navigation-label">BILLING</h2>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('billing')"
+                [class.active]="activeSection === 'billing'">
+          <img class="navigation-icon" src="/assets/settings/billing.svg" alt="">
+          Plan &amp; billing
+        </button>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('payment')"
+                [class.active]="activeSection === 'payment'">
+          <img class="navigation-icon" src="/assets/settings/payment.svg" alt="">
+          Payment methods
+        </button>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('invoices')"
+                [class.active]="activeSection === 'invoices'">
+          <img class="navigation-icon invoice-icon" src="/assets/settings/invoice.svg" alt="">
+          Invoices
+        </button>
+      </div>
+
+
+
+
+      <div class="navigation-group">
+        <h2 class="navigation-label">PREFERENCES</h2>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('units')"
+                [class.active]="activeSection === 'units'">
+          <img class="navigation-icon" src="/assets/settings/globe.svg" alt="">
+          Units &amp; currency
+        </button>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('ai')"
+                [class.active]="activeSection === 'ai'">
+          <img class="navigation-icon" src="/assets/settings/ai.svg" alt="">
+          AI preferences
+        </button>
+      </div>
+
+      <div class="navigation-group">
+        <h2 class="navigation-label">DATA</h2>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('database')"
+                [class.active]="activeSection === 'database'">
+          <img class="navigation-icon" src="/assets/settings/database.svg" alt="">
+          Price database
+        </button>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('suppliers')"
+                [class.active]="activeSection === 'suppliers'">
+          <img class="navigation-icon" src="/assets/settings/suppliers.svg" alt="">
+          Suppliers
+        </button>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('knowledge')"
+                [class.active]="activeSection === 'knowledge'">
+          <img class="navigation-icon" src="/assets/settings/knowledge.svg" alt="">
+          Knowledge base
+        </button>
+
+        <button class="navigation-item" type="button"
+                (click)="selectSection('privacy')"
+                [class.active]="activeSection === 'privacy'">
+          <img class="navigation-icon" src="/assets/settings/privacy.svg" alt="">
+          Data &amp; privacy
+        </button>
+
+        <button class="navigation-item danger" type="button"
+                (click)="selectSection('delete')"
+                [class.active]="activeSection === 'delete'">
+          <img class="navigation-icon" src="/assets/settings/delete.svg" alt="">
+          Delete account
+        </button>
+      </div>
+
+
+
+    </aside>
+
+
+
+    @if (activeSection === 'profile'&& !isEditing){
+    <section class="settings-content">
+
+      <div class="profile-header">
+        <div class="profile-heading">
+          <h2>Your personal information</h2>
+          <p>Your name, contact details and account</p>
+        </div>
+
+        <button class="edit-profile-button" type="button"
+                (click)="editProfile()">
+          <img src="/assets/settings/arrow-left.svg" alt="">
+          Edit profile
+        </button>
+      </div>
+
+      <div class="profile-summary">
+
+
+        <div class="profile-avatar">
+          @if (profile.photo) {
+            <img [src]="profile.photo" alt="Profile photo">
+          } @else {
+            {{ profile.initials }}
+          }
+        </div>
+
+        <div class="profile-identity">
+          <h2>{{ profile.fullName }}</h2>
+
+          <div class="profile-badges">
+            <span class="account-badge">{{ profile.accountType }}</span>
+
+            <span class="plan-badge">
+          <img src="/assets/settings/status-dot.svg" alt="">
+              {{ profile.planName }} plan
+        </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <div class="profile-details">
+
+        <div class="profile-column">
+
+          <div class="profile-field">
+            <span class="field-label">Full name</span>
+            <span class="field-value">{{ profile.fullName }}</span>
+          </div>
+
+          <div class="profile-field">
+            <span class="field-label">Email</span>
+            <span class="field-value">{{ profile.email }}</span>
+          </div>
+
+          <div class="profile-field">
+            <span class="field-label">Phone</span>
+            <span class="field-value">{{ profile.phone }}</span>
+          </div>
+
+          <div class="profile-field">
+            <span class="field-label">Country</span>
+            <span class="field-value">{{ profile.country }}</span>
+          </div>
+
+        </div>
+
+        <div class="profile-column">
+
+          <div class="profile-field">
+            <span class="field-label">Specialty</span>
+            <span class="field-value">{{ profile.specialty }}</span>
+          </div>
+
+          <div class="profile-field">
+            <span class="field-label">Job title</span>
+            <span class="field-value">{{ profile.jobTitle }}</span>
+          </div>
+
+          <div class="profile-field">
+            <span class="field-label">Language</span>
+            <span class="field-value">{{ profile.language }}</span>
+          </div>
+
+          <div class="profile-field">
+            <span class="field-label">Plan</span>
+            <span class="field-value">
+          {{ profile.planName }} · {{ profile.billingCycle }}
+        </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+    }
+
+
+
+
+
+    @if (activeSection === 'profile' && isEditing) {
+      <section class="settings-content">
+
+        <div class="profile-header">
+          <div class="profile-heading">
+            <h2>Edit profile</h2>
+            <p>Update how you appear to your team</p>
+          </div>
+        </div>
+
+        <div class="edit-avatar-row">
+
+          <div class="edit-avatar">
+            @if (draftProfile.photo) {
+              <img [src]="draftProfile.photo" alt="Profile photo">
+            } @else {
+              {{ profile.initials }}
+            }
+          </div>
+          <input type="file"
+                 #photoInput
+                 accept="image/png,image/jpeg,image/webp"
+                 hidden
+                 (change)="changePhoto(photoInput.files)">
+
+          <button class="edit-profile-button"
+                  type="button"
+                  (click)="photoInput.click()">
+            <img src="/assets/settings/arrow-left.svg" alt="">
+            Change photo
+          </button>
+
+          <button class="ghost-button"
+                  type="button"
+                  (click)="removePhoto()">
+            Remove
+          </button>
+
+        </div>
+
+        <div class="edit-profile-fields">
+
+          <input class="edit-input"
+                 type="text"
+                 aria-label="Full name"
+                 [(ngModel)]="draftProfile.fullName">
+
+          <div class="edit-labeled-input">
+            <label for="job-title">Job title</label>
+            <input id="job-title"
+                   type="text"
+                   [(ngModel)]="draftProfile.jobTitle">
+          </div>
+
+          <select class="edit-input"
+                  aria-label="Specialty"
+                  [(ngModel)]="draftProfile.specialty">
+            <option>Quantity surveying</option>
+            <option>Architecture</option>
+            <option>Civil engineering</option>
+          </select>
+
+          <select class="edit-input"
+                  aria-label="Country"
+                  [(ngModel)]="draftProfile.country">
+            <option>Egypt</option>
+            <option>Saudi Arabia</option>
+            <option>UAE</option>
+          </select>
+
+          <input class="edit-input"
+                 type="email"
+                 aria-label="Email"
+                 [value]="profile.email"
+                 disabled>
+
+          <div class="edit-labeled-input">
+            <label for="phone">Phone</label>
+            <input id="phone"
+                   type="tel"
+                   [(ngModel)]="draftProfile.phone">
+          </div>
+
+          <select class="edit-input"
+                  aria-label="Language"
+                  [(ngModel)]="draftProfile.language">
+            <option>English</option>
+            <option>Arabic</option>
+          </select>
+
+          <select class="edit-input"
+                  aria-label="Time zone"
+                  [(ngModel)]="draftProfile.timezone">
+            <option>(GMT+2) Cairo</option>
+            <option>(GMT+3) Riyadh</option>
+            <option>(GMT+4) Dubai</option>
+          </select>
+
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="edit-profile-actions">
+
+          <button class="ghost-button"
+                  type="button"
+                  (click)="cancelEdit()">
+            Cancel
+          </button>
+
+          <button class="save-button"
+                  type="button"
+                  (click)="saveProfile()">
+            Save changes
+          </button>
+
+        </div>
+
+      </section>
+    }
+
+
+
+
+
+
+
+
+    @if (activeSection === 'password') {
+      <section class="settings-content">
+
+        <div class="profile-header">
+          <div class="profile-heading">
+            <h2>Change password</h2>
+            <p>Use at least 8 characters with a number and a symbol</p>
+          </div>
+        </div>
+
+        <div class="password-fields">
+
+          <div class="password-field">
+            <img class="password-icon"
+                 src="/assets/settings/password-lock.svg" alt="">
+
+            <input [type]="showCurrentPassword ? 'text' : 'password'"
+                   placeholder="Current password *"
+                   aria-label="Current password"
+                   autocomplete="current-password"
+                   [(ngModel)]="currentPassword">
+
+            <button class="password-toggle"
+                    type="button"
+                    aria-label="Toggle current password visibility"
+                    (click)="showCurrentPassword = !showCurrentPassword">
+              <img src="/assets/settings/password-eye.svg" alt="">
+            </button>
+          </div>
+
+          <div class="password-field">
+            <img class="password-icon"
+                 src="/assets/settings/password-lock.svg" alt="">
+
+            <input [type]="showNewPassword ? 'text' : 'password'"
+                   placeholder="New password *"
+                   aria-label="New password"
+                   autocomplete="new-password"
+                   (ngModelChange)="checkPasswordStrength()">
+
+            <button class="password-toggle"
+                    type="button"
+                    aria-label="Toggle new password visibility"
+                    (click)="showNewPassword = !showNewPassword">
+              <img src="/assets/settings/password-eye.svg" alt="">
+            </button>
+          </div>
+
+          <div class="password-strength">
+            <div class="strength-bars">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <p>Password strength</p>
+          </div>
+
+          <div class="password-field">
+            <img class="password-icon"
+                 src="/assets/settings/password-lock-placeholder.svg" alt="">
+
+            <input type="password"
+                   placeholder="Confirm new password *"
+                   aria-label="Confirm new password"
+                   autocomplete="new-password"
+                   [(ngModel)]="confirmPassword">
+          </div>
+
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="edit-profile-actions">
+          <button class="ghost-button" type="button">
+            Cancel
+          </button>
+
+          <button class="save-button" type="button">
+            Update password
+          </button>
+        </div>
+
+      </section>
+    }
+
+
+
+
+
+    @if (activeSection === 'notifications') {
+      <section class="settings-content">
+        <h2>Notifications</h2>
+      </section>
+    }
+
+
+
+
+    @if (activeSection === 'billing') {
+      <section class="settings-content">
+        <h2>Plan &amp; billing</h2>
+      </section>
+    }
+
+    @if (activeSection === 'payment') {
+      <section class="settings-content">
+        <h2>Payment methods</h2>
+      </section>
+    }
+
+    @if (activeSection === 'invoices') {
+      <section class="settings-content">
+        <h2>Invoices</h2>
+      </section>
+    }
+
+    @if (activeSection === 'units') {
+      <section class="settings-content">
+        <h2>Units &amp; currency</h2>
+      </section>
+    }
+
+    @if (activeSection === 'ai') {
+      <section class="settings-content">
+        <h2>AI preferences</h2>
+      </section>
+    }
+
+    @if (activeSection === 'database') {
+      <section class="settings-content">
+        <h2>Price database</h2>
+      </section>
+    }
+
+    @if (activeSection === 'suppliers') {
+      <section class="settings-content">
+        <h2>Suppliers</h2>
+      </section>
+    }
+
+    @if (activeSection === 'knowledge') {
+      <section class="settings-content">
+        <h2>Knowledge base</h2>
+      </section>
+    }
+
+    @if (activeSection === 'privacy') {
+      <section class="settings-content">
+        <h2>Data &amp; privacy</h2>
+      </section>
+    }
+
+    @if (activeSection === 'delete') {
+      <section class="settings-content">
+        <h2>Delete account</h2>
+      </section>
+    }
+  </div>
+</div>

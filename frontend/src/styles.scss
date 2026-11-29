@@ -1,33 +1,38 @@
-/* src/styles.css */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Poppins", sans-serif;
-}
-
 :root {
-  /* Brand */
+  /* Brand Colors */
   --color-primary: #114c5c;
 
-  /* Backgrounds */
-  --color-sidebar-bg: #eff7f9;
-  --color-active-bg: #dbedf1;
+  /* Background & Surface Colors */
+  --color-page-bg: #fafcfd;
   --color-surface: #ffffff;
-  --color-settings-active-bg: #cfdbde;
+  --color-surface-accent: #dbedf1;
 
-  /* Text */
+  /* Sidebar Colors */
+  --color-sidebar-bg: #eff7f9;
+  --color-sidebar-border: #dbedf1;
+  --color-active-bg: #dbedf1;
+
+  /* Text Colors */
   --color-text-primary: #0d0d0d;
   --color-text-secondary: #737373;
-  --color-danger: #ff3333;
+  --color-text-description: #404040;
+  --color-text-placeholder: #595959;
 
-  --color-sidebar-border: #dbedf1;
+  /* Border Colors */
   --color-border-subtle: #cbe6eb;
   --color-border-muted: #b8c9ce;
-  --color-surface-accent: #dbedf1;
+
+  /* Settings Colors */
+  --color-settings-active-bg: #cfdbde;
+
+  /* Form & Input Colors */
+  --color-disabled-bg: #f2f2f2;
+  --color-input-focus: #d6ddd5;
+
+  /* Notification Colors */
   --color-notification-unread-bg: #eaf5f7;
+
+  /* Status & Feedback Colors */
+  --color-success-surface: #eaf1ed;
+  --color-danger: #ff3333;
 }
