@@ -1,15 +1,14 @@
 /* src/styles.css */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: "Poppins", sans-serif;
+  font-family: "Poppins", sans-serif;
 }
-
 
 :root {
   /* Brand */
@@ -18,15 +17,17 @@ body {
   /* Backgrounds */
   --color-sidebar-bg: #eff7f9;
   --color-active-bg: #dbedf1;
+  --color-surface: #ffffff;
+  --color-settings-active-bg: #cfdbde;
 
   /* Text */
   --color-text-primary: #0d0d0d;
+  --color-text-secondary: #737373;
+  --color-danger: #ff3333;
 
   --color-sidebar-border: #dbedf1;
   --color-border-subtle: #cbe6eb;
+  --color-border-muted: #b8c9ce;
   --color-surface-accent: #dbedf1;
   --color-notification-unread-bg: #eaf5f7;
 }
-
-
-
