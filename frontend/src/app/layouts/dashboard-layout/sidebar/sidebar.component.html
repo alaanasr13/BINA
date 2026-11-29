@@ -1,17 +1,10 @@
-
 <aside class="sidebar">
-
 
   <div
     #activeIndicator
     class="sidebar-active-indicator"
     aria-hidden="true"
   ></div>
-
-
-
-
-
 
   <header class="sidebar-header">
     <img
@@ -26,23 +19,19 @@
       aria-label="Notifications"
       (click)="toggleNotifications()"
     >
-      <img
-        src="/assets/sidebar/notification.svg"
-        alt=""
-      />
+      <img src="/assets/sidebar/notification.svg" alt="" />
     </button>
   </header>
-
-
 
   @if (isNotificationsOpen) {
 
     <div
       class="notifications-overlay"
-      (click)="isNotificationsOpen = false">
-    </div>
+      (click)="isNotificationsOpen = false"
+    ></div>
 
     <div class="notifications-panel">
+
       <div class="notifications-header">
         <h3>Notifications</h3>
 
@@ -53,65 +42,57 @@
             aria-label="Clear notifications"
             (click)="clearNotifications()"
           >
-            <img
-              src="/assets/sidebar/delete-notifications.svg"
-              alt=""
-            />
+            <img src="/assets/sidebar/delete-notifications.svg" alt="" />
           </button>
         }
       </div>
 
+      @if (notifications.length > 0) {
+        <div class="notifications-filters">
 
-      @if (notifications.length>0){
-      <div class="notifications-filters">
+          <div class="notifications-tabs">
+            <button
+              type="button"
+              class="notification-filter"
+              [class.active]="activeNotificationFilter === 'all'"
+              (click)="activeNotificationFilter = 'all'"
+            >
+              All
+            </button>
 
-        <div class="notifications-tabs">
+            <button
+              type="button"
+              class="notification-filter"
+              [class.active]="activeNotificationFilter === 'unread'"
+              (click)="activeNotificationFilter = 'unread'"
+            >
+              Unread · {{ unreadCount }}
+            </button>
+          </div>
 
           <button
             type="button"
-            class="notification-filter"
-            [class.active]="activeNotificationFilter === 'all'"
-            (click)="activeNotificationFilter = 'all'"
+            class="mark-all-read"
+            (click)="markAllAsRead()"
+            [disabled]="unreadCount === 0"
           >
-            All
-          </button>
-
-          <button
-            type="button"
-            class="notification-filter"
-            [class.active]="activeNotificationFilter === 'unread'"
-            (click)="activeNotificationFilter = 'unread'"
-          >
-            Unread · {{ unreadCount }}
+            Mark all as read
           </button>
 
         </div>
-
-        <button
-          type="button"
-          class="mark-all-read"
-          (click)="markAllAsRead()"
-          [disabled]="unreadCount === 0"
-        >
-          Mark all as read
-        </button>
-
-      </div>
       }
-
 
       @for (notification of filteredNotifications; track notification.id) {
 
-        <div   class="notification-card"
-               [class.notification-read]="notification.isRead"
+        <div
+          class="notification-card"
+          [class.notification-read]="notification.isRead"
         >
-
           <div class="notification-icon">
             <img [src]="notification.icon" alt="" />
           </div>
 
           <div class="notification-content">
-
             <p class="notification-title">
               {{ notification.title }}
             </p>
@@ -121,28 +102,21 @@
             </p>
 
             <span class="notification-time">
-        {{ notification.time }}
-      </span>
-
+              {{ notification.time }}
+            </span>
           </div>
 
           @if (!notification.isRead) {
             <span class="notification-unread-dot"></span>
           }
-
         </div>
 
       } @empty {
 
         @if (notifications.length === 0) {
-
           <div class="notifications-empty">
-
             <div class="notifications-empty-icon">
-              <img
-                src="/assets/sidebar/notification-empty.svg"
-                alt=""
-              />
+              <img src="/assets/sidebar/notification-empty.svg" alt="" />
             </div>
 
             <h4>You're all caught up</h4>
@@ -151,27 +125,14 @@
               Updates from your projects and site team
               will show up here.
             </p>
-
           </div>
-
         } @else {
-
           <p>No unread notifications.</p>
-
         }
 
       }
-
-
-
     </div>
-
   }
-
-
-
-
-
 
   <nav class="sidebar-nav" aria-label="Main navigation">
 
@@ -179,14 +140,10 @@
       #navLink
       routerLink="/dashboard"
       routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
       class="nav-link"
-
     >
-      <img
-        src="/assets/sidebar/dashboard.svg"
-        alt=""
-        class="dashboard-icon"
-      />
+      <span class="nav-icon dashboard-icon" aria-hidden="true"></span>
       <span>Dashboard</span>
     </a>
 
@@ -197,7 +154,7 @@
       [routerLinkActiveOptions]="{ exact: true }"
       class="nav-link"
     >
-      <img src="/assets/sidebar/projects.svg" alt="" />
+      <span class="nav-icon projects-icon" aria-hidden="true"></span>
       <span>Projects</span>
     </a>
 
@@ -208,12 +165,11 @@
       [routerLinkActiveOptions]="{ exact: true }"
       class="nav-link"
     >
-      <img src="/assets/sidebar/new-project.svg" alt="" />
+      <span class="nav-icon new-project-icon" aria-hidden="true"></span>
       <span>New Project</span>
     </a>
 
   </nav>
-
 
   <div class="sidebar-bottom">
 
@@ -226,7 +182,7 @@
         [routerLinkActiveOptions]="{ exact: true }"
         class="nav-link"
       >
-        <img src="/assets/sidebar/settings.svg" alt="" />
+        <span class="nav-icon settings-icon" aria-hidden="true"></span>
         <span>Settings</span>
       </a>
 
@@ -237,20 +193,16 @@
         [routerLinkActiveOptions]="{ exact: true }"
         class="nav-link"
       >
-        <img src="/assets/sidebar/help.svg" alt="" />
+        <span class="nav-icon help-icon" aria-hidden="true"></span>
         <span>Help and Support</span>
       </a>
 
     </nav>
 
-
-
-
-
-
     <button
       type="button"
       class="sidebar-account"
+      [class.account-open]="isAccountMenuOpen"
       (click)="toggleAccountMenu()"
     >
       <img
@@ -265,20 +217,16 @@
       </div>
     </button>
 
-
     @if (isAccountMenuOpen) {
 
       <div
         class="account-menu-overlay"
-        (click)="isAccountMenuOpen = false">
-      </div>
-
-
+        (click)="isAccountMenuOpen = false"
+      ></div>
 
       <div class="account-menu">
 
         <div class="account-menu-user">
-
           <div class="account-menu-avatar">
             AM
           </div>
@@ -286,36 +234,56 @@
           <div class="account-menu-user-info">
             <span class="account-menu-name">Alaa Medhat</span>
             <span class="account-menu-email">
-             Alaamedhat2815&#64;gmail.com
+              Alaamedhat2815&#64;gmail.com
             </span>
           </div>
-
         </div>
-        <hr class="account-menu-divider">
-
-        <h3>SWITCH WORKSPACE</h3>
-
-        <button type="button" class="workspace-current" disabled>
-          <img src="/assets/sidebar/qs-workspace.svg" alt="" />
-          <span>QS Workspace</span>
-          <span class="current-label">Current</span>
-        </button>
-
-
-        <button type="button" disabled>
-          <img src="/assets/sidebar/tracker-workspace.svg" alt="" />
-          <span>Tracker Workspace</span>
-        </button>
 
         <hr class="account-menu-divider" />
 
-        <button type="button" class="sign-out-button" disabled>
+        <h3>SWITCH WORKSPACE</h3>
+
+        <button
+          type="button"
+          [class.workspace-current]="!isTrackerWorkspace"
+          [disabled]="!isTrackerWorkspace"
+          routerLink="/dashboard"
+          (click)="isAccountMenuOpen = false"
+        >
+          <img src="/assets/sidebar/qs-workspace.svg" alt="" />
+          <span>QS Workspace</span>
+
+          @if (!isTrackerWorkspace) {
+            <span class="current-label">Current</span>
+          }
+        </button>
+
+        <button
+          type="button"
+          [class.workspace-current]="isTrackerWorkspace"
+          [disabled]="isTrackerWorkspace"
+          routerLink="/tracker"
+          (click)="isAccountMenuOpen = false"
+        >
+          <img src="/assets/sidebar/tracker-workspace.svg" alt="" />
+          <span>Tracker Workspace</span>
+
+          @if (isTrackerWorkspace) {
+            <span class="current-label">Current</span>
+          }
+        </button>
+        <hr class="account-menu-divider" />
+
+        <button
+          type="button"
+          class="sign-out-button"
+          routerLink="/login"
+        >
           <img src="/assets/sidebar/sign-out.svg" alt="" />
           <span>Sign out</span>
         </button>
 
       </div>
-
     }
 
   </div>

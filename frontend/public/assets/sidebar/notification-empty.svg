@@ -1,6 +1,6 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Icon/bell">
-<path id="Vector" d="M8 10.6667C8 8.54494 8.84286 6.5101 10.3431 5.00981C11.8434 3.50952 13.8783 2.66667 16 2.66667C18.1217 2.66667 20.1566 3.50952 21.6569 5.00981C23.1571 6.5101 24 8.54494 24 10.6667C24 20 28 22.6667 28 22.6667H4C4 22.6667 8 20 8 10.6667Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#0F2747"/>
-<path id="Vector_2" d="M13.3333 28C13.3333 28.7072 13.6143 29.3855 14.1144 29.8856C14.6145 30.3857 15.2928 30.6667 16 30.6667C16.7072 30.6667 17.3855 30.3857 17.8856 29.8856C18.3857 29.3855 18.6667 28.7072 18.6667 28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#0F2747"/>
+<path id="Vector" d="M8 10.6667C8 8.54494 8.84286 6.5101 10.3431 5.00981C11.8434 3.50952 13.8783 2.66667 16 2.66667C18.1217 2.66667 20.1566 3.50952 21.6569 5.00981C23.1571 6.5101 24 8.54494 24 10.6667C24 20 28 22.6667 28 22.6667H4C4 22.6667 8 20 8 10.6667Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#114C5C"/>
+<path id="Vector_2" d="M13.3333 28C13.3333 28.7072 13.6143 29.3855 14.1144 29.8856C14.6145 30.3857 15.2928 30.6667 16 30.6667C16.7072 30.6667 17.3855 30.3857 17.8856 29.8856C18.3857 29.3855 18.6667 28.7072 18.6667 28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#114C5C"/>
 </g>
 </svg>

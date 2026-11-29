@@ -16,9 +16,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css',
 })
-export class SidebarComponent {
-
-
+export class SidebarComponent implements AfterViewInit {
   /* ===== Sidebar Smooth Active Indicator Animation ===== */
   constructor(private router: Router) {
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
@@ -87,6 +85,15 @@ export class SidebarComponent {
 
   isAccountMenuOpen = false;
 
+  get isTrackerWorkspace(): boolean {
+    return this.router.isActive('/tracker', {
+      paths: 'subset',
+      queryParams: 'ignored',
+      matrixParams: 'ignored',
+      fragment: 'ignored',
+    });
+  }
+
   toggleAccountMenu() {
     this.isAccountMenuOpen = !this.isAccountMenuOpen;
     this.isNotificationsOpen = false;
@@ -121,7 +128,10 @@ export class SidebarComponent {
       link.nativeElement.classList.contains('active'),
     );
 
-    if (!activeLink) return;
+    if (!activeLink) {
+      this.activeIndicator.nativeElement.style.opacity = '0';
+      return;
+    }
 
     const sidebar = activeLink.nativeElement.closest('.sidebar');
 

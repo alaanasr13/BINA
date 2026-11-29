@@ -2,6 +2,7 @@
 import { Routes } from '@angular/router';
 import { DashboardLayoutComponent } from './layouts/dashboard-layout/dashboard-layout.component';
 import { Dashboard } from './features/dashboard/dashboard';
+import { Tracker } from './features/tracker/tracker';
 
 // Auth Components
 import { Login } from './auth/login/login';
@@ -31,6 +32,10 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         component: Dashboard,
+      },
+      {
+        path: 'tracker',
+        component: Tracker,
       },
       {
         path: 'projects/new',

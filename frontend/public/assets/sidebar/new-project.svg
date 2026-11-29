@@ -3,10 +3,10 @@
 <rect x="0.5" y="0.5" width="19" height="19" rx="9.5" stroke="#0D0D0D"/>
 <g id="Vector">
 <path d="M10.625 9.375V5H9.375V9.375H5V10.625H9.375V15H10.625V10.625H15V9.375H10.625Z" fill="#0D0D0D"/>
-<mask id="stroke0_0_69" fill="white">
+<mask id="stroke0_0_150" fill="white">
 <path d="M10.625 9.375V5H9.375V9.375H5V10.625H9.375V15H10.625V10.625H15V9.375H10.625Z"/>
 </mask>
-<path d="M10.625 9.375V5H9.375V9.375H5V10.625H9.375V15H10.625V10.625H15V9.375H10.625Z" stroke="#0D0D0D" mask="url(#stroke0_0_69)"/>
+<path d="M10.625 9.375V5H9.375V9.375H5V10.625H9.375V15H10.625V10.625H15V9.375H10.625Z" stroke="#0D0D0D" mask="url(#stroke0_0_150)"/>
 </g>
 </g>
 </svg>
