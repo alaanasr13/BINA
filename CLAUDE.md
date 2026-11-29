@@ -78,7 +78,7 @@ docker compose -f infrastructure/compose.yaml up -d mysql   # DB only
 
 ## Backend Architecture
 
-Code is organized **by layer**, with one top-level package per layer for the whole app (base package `backend`). Do **not** create per-feature folders or extra `dto`/`service` packages: put new classes in the existing layer package.
+Code is organized **by  layer**, with one top-level package per layer for the whole app (base package `backend`). Do **not** create per-feature folders or extra `dto`/`service` packages: put new classes in the existing layer package.
 
 ```
 backend/
@@ -87,8 +87,9 @@ backend/
   entity/       JPA entities + enums
   mapper/       MapStruct interfaces
   repository/   JpaRepository, JPQL @Query for search/filter
-  service/      all @Service classes incl. JwtService, DatabaseUserDetailsService; throws ResponseStatusException(NOT_FOUND, ...)
-  security/     JwtAuthenticationFilter, JwtProperties, AuthenticatedUser, AccessToken, InvalidRefreshTokenException
+  service/      all @Service classes incl. JwtService, DatabaseUserDetailsService; throws ApiException(ErrorCode.XXX)
+  security/     JwtAuthenticationFilter, JwtProperties, AuthenticatedUser, AccessToken
+  exception/    ErrorCode, ApiException (+ subclasses like InvalidRefreshTokenException), GlobalExceptionHandler
   config/       all @Configuration classes (SecurityConfig, ClockConfig)
 ```
 
@@ -99,7 +100,7 @@ Tests mirror the same packages (`src/test/java/backend/controller`, `.../reposit
 | Method | Path | Action |
 |---|---|---|
 | POST | `/projects` | create (201) |
-| GET | `/projects?search=&status=` | list, search name/city/client, filter by status, newest first |
+| GET | `/projects?search=&status=&page=&size=&sort=` | paged list (`PageResponseDto`), search name/city/client, filter by status, default `createdAt,desc`, size 20 (max 100) |
 | GET | `/projects/{id}` | get one |
 | PUT | `/projects/{id}` | full update |
 | PATCH | `/projects/{id}/archive` | archive (idempotent) |
@@ -110,6 +111,8 @@ Tests mirror the same packages (`src/test/java/backend/controller`, `.../reposit
 `ProjectStatus`: `DRAFT`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED` (default `DRAFT`).
 `createdAt` and `updatedAt` are set by `@PrePersist` / `@PreUpdate`.
 
+**Ownership** ✅: every project has an `owner` (`owner_id` → `users`, `ON DELETE CASCADE`), set from the logged-in user on create and kept on duplicate. Every service method takes `ownerId` and loads projects with `findByIdAndOwnerId`; another user's project returns **404 `PROJECT_NOT_FOUND`** (never 403, so IDs don't leak). Sorting is allowed only on the properties in `ProjectService.SORTABLE_PROPERTIES`; anything else returns 400 `INVALID_SORT_PROPERTY`.
+
 ## API Roadmap
 
 Phases are ordered by dependency. **Phase 2 (reference data) can be built in parallel with Phases 3–4.** When you implement an endpoint, mark it ✅.
@@ -118,16 +121,16 @@ Phases are ordered by dependency. **Phase 2 (reference data) can be built in par
 
 - **Async jobs** (preprocessing, analysis, exports): `POST` returns `202 Accepted` with `{ jobId, status }`; the client polls `GET` (SSE later). Statuses: `QUEUED`, `RUNNING`, `SUCCEEDED`, `FAILED`.
 - **Calculation traces**: every computed value in a response carries a `traceId`; `GET /calculations/{traceId}` returns the breakdown.
-- **Lists**: Spring `Pageable` (`page`, `size`, `sort`).
-- **Errors**: one global `@RestControllerAdvice` → RFC 7807 `ProblemDetail`, with stable error codes (e.g. `INVALID_FORMAT`, `FILE_TOO_LARGE`, `UNIT_MISMATCH`, `MODEL_NOT_APPROVED`).
-- **Authorization**: every `/projects/{id}/…` route checks ownership or membership.
+- **Lists** ✅: Spring `Pageable` (`page`, `size`, `sort`) wrapped in `PageResponseDto` (`content`, `page`, `size`, `totalElements`, `totalPages`); never return Spring's `Page` directly. Whitelist sortable properties.
+- **Errors** ✅: `GlobalExceptionHandler` returns every error as RFC 7807 `ProblemDetail` (`application/problem+json`) with a stable `code` property; validation errors add `errors: [{field, message}]`. To raise a business error, add a constant to `ErrorCode` (status + default message) and `throw new ApiException(ErrorCode.X)`. Never use `ResponseStatusException`. Spring MVC errors get the HTTP status name as code (`BAD_REQUEST`, `NOT_FOUND`, `METHOD_NOT_ALLOWED`, ...); 401/403 from the security filter chain go through the same handler (`UNAUTHORIZED`, `FORBIDDEN`). Unexpected exceptions are logged and return `INTERNAL_ERROR` without internal details. Planned codes: `INVALID_FORMAT`, `FILE_TOO_LARGE`, `UNIT_MISMATCH`, `MODEL_NOT_APPROVED`.
+- **Authorization**: every `/projects/{id}/…` route checks ownership or membership (load through the owner, 404 if not theirs).
 - **i18n/RTL**: the UI is Arabic and English, so return error codes plus localized messages based on `Accept-Language`.
 
 ---
 
 ### Phase 0: Foundations (no business endpoints)
-- Global exception handler + `ProblemDetail`
-- Pagination/sorting
+- ✅ Global exception handler + `ProblemDetail`
+- ✅ Pagination/sorting
 - One URL prefix everywhere (decide on `/api/...` vs. none)
 - File storage abstraction (local disk in dev, S3-compatible later), used by drawings, logos and exports
 - Generic **async job** entity/service
@@ -147,7 +150,7 @@ Phases are ordered by dependency. **Phase 2 (reference data) can be built in par
 
 **Auth design** (`backend.security`, `backend.config.SecurityConfig`, and `AuthService`/`RefreshTokenService`/`JwtService` in `backend.service`): stateless Spring Security with a custom `JwtAuthenticationFilter` (no OAuth2 / resource-server). Tokens are created and verified with **jjwt** in `JwtService`. Access tokens are HS256 JWTs (15 min) signed with `JWT_SECRET` (≥ 32 bytes); `sub` = user id, plus `email` and `role` claims → `ROLE_*` authority. Refresh tokens are random 32-byte values stored only as SHA-256 hashes in `refresh_tokens` (7 days, rotated on every use). In controllers, get the current user with `@AuthenticationPrincipal AuthenticatedUser currentUser` → `currentUser.getId()`. Public routes are listed in `SecurityConfig`; everything else requires a Bearer token (otherwise 401). HTTP Basic is disabled. Tests get a JWT secret from the surefire config in `pom.xml`.
 
-**Projects gaps** vs. the plan: sort + pagination on `GET /projects`; `PATCH /projects/{id}` (partial update; currently `PUT`); `POST /projects/{id}/archive` + `/restore` (currently `PATCH …/archive`, no restore); project `owner_id`.
+**Projects gaps** vs. the plan: `PATCH /projects/{id}` (partial update; currently `PUT`); `POST /projects/{id}/archive` + `/restore` (currently `PATCH …/archive`, no restore).
 
 **Members** (optional, if teams are in scope): `GET/POST /projects/{id}/members`, `PATCH/DELETE /projects/{id}/members/{userId}`.
 

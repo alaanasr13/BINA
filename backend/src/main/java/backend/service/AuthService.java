@@ -8,16 +8,16 @@ import backend.entity.UserEntity;
 import backend.mapper.UserMapper;
 import backend.repository.UserRepository;
 import backend.security.AccessToken;
-import backend.security.InvalidRefreshTokenException;
+import backend.exception.ApiException;
+import backend.exception.ErrorCode;
+import backend.exception.InvalidRefreshTokenException;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
@@ -36,7 +36,7 @@ public class AuthService {
     public UserResponseDto register(RegisterRequestDto request) {
         String email = UserEntity.normalizeEmail(request.getEmail());
         if (userRepository.existsByEmail(email)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already registered");
+            throw new ApiException(ErrorCode.EMAIL_ALREADY_REGISTERED);
         }
 
         UserEntity user = new UserEntity();
@@ -85,7 +85,7 @@ public class AuthService {
         return new AuthResponseDto(accessToken.getValue(), refreshToken, TOKEN_TYPE, accessToken.getExpiresAt());
     }
 
-    private static ResponseStatusException invalidCredentials() {
-        return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
+    private static ApiException invalidCredentials() {
+        return new ApiException(ErrorCode.INVALID_CREDENTIALS);
     }
 }
