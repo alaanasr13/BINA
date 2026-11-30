@@ -1,0 +1,44 @@
+
+<div class="payment-failed-page">
+
+    <!-- Shared Page Header -->
+    <app-page-header></app-page-header>
+
+    <!-- Main Content -->
+    <main class="failed-content">
+
+        <!-- Shared Status Card -->
+        <app-status-card
+            status="failed"
+            heading="Payment didn’t go through"
+            description="No charge was made. Check your card details or try another card."
+        >
+
+            <!-- Error Message -->
+            <div class="failed-error">
+                <strong>{{ errorTitle }}</strong>
+                <span>{{ errorMessage }}</span>
+            </div>
+
+            <!-- Actions -->
+            <button
+                type="button"
+                class="try-button"
+                (click)="onTryAgain()"
+            >
+                Try again
+            </button>
+
+            <button
+                type="button"
+                class="other-button"
+                (click)="onUseAnotherMethod()"
+            >
+                Use another payment method
+            </button>
+
+        </app-status-card>
+
+    </main>
+
+</div>

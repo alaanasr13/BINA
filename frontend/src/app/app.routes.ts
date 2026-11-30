@@ -3,6 +3,14 @@ import { Routes } from '@angular/router';
 import { DashboardLayoutComponent } from './layouts/dashboard-layout/dashboard-layout.component';
 import { Dashboard } from './features/dashboard/dashboard';
 import { Tracker } from './features/tracker/tracker';
+import { IndividualPlans } from './features/billing/pages/individual-plans/individual-plans';
+import { OrganizationPlans } from './features/billing/pages/organization-plans/organization-plans';
+import { EnterpriseContact } from './features/billing/pages/enterprise-contact/enterprise-contact';
+import { CheckoutSubscription } from './features/billing/pages/checkout-subscription/checkout-subscription';
+import { CheckoutSingle } from './features/billing/pages/checkout-single/checkout-single';
+import { PaymentProcessing } from './features/billing/pages/payment-processing/payment-processing';
+import { PaymentSuccess } from './features/billing/pages/payment-success/payment-success';
+import { PaymentFailed } from './features/billing/pages/payment-failed/payment-failed';
 
 // Auth Components
 import { Login } from './auth/login/login';
@@ -96,4 +104,49 @@ export const routes: Routes = [
     path: 'workspace',
     component: Workspace,
   },
+
+  {
+    path: 'individual-plans',
+    component: IndividualPlans,
+  },
+
+  {
+  path: 'organization-plans',
+  component: OrganizationPlans,
+},
+
+{
+  path: 'enterprise-contact',
+  component: EnterpriseContact,
+},
+
+{
+  path: 'checkout-subscription',
+  component: CheckoutSubscription,
+},
+
+{
+  path: 'checkout-single',
+  component: CheckoutSingle,
+},
+
+{
+  path: 'payment-processing',
+  component: PaymentProcessing,
+},
+
+{
+  path: 'payment-success',
+  component: PaymentSuccess,
+},
+
+{
+  path: 'payment-failed',
+  component: PaymentFailed,
+},
+
 ];
+
+
+
+

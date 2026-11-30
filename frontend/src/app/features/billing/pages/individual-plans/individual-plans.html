@@ -1,0 +1,58 @@
+<div class="individual-plans-page">
+
+    <!-- Header
+       BINA logo and Help & Support -->
+
+    <app-page-header />
+
+
+    <!--
+       Main Content
+       Page title, description and billing toggle -->
+
+    <main class="plans-content">
+
+        <section class="plans-introduction">
+
+            <h1>Choose your plan</h1>
+
+            <p>
+                For engineers working on their own projects.
+            </p>
+
+            <!-- Billing Cycle Toggle -->
+
+            <app-billing-toggle [cycle]="billingCycle" (cycleChange)="setBillingCycle($event)" />
+
+        </section>
+
+
+        <!-- Plans Cards
+         Three plans displayed side by side -->
+
+        <section class="plans-grid">
+
+            <app-plan-card name="Starter" description="For individual engineers getting started." price="EGP 000"
+                period="/ month" [features]="starterFeatures" buttonText="Choose Starter"
+                (choose)="selectPlan('starter')" />
+
+            <app-plan-card name="Professional" description="For advanced individual use." price="EGP 000"
+                period="/ month" [features]="professionalFeatures" buttonText="Choose Professional"
+                (choose)="selectPlan('professional')" />
+
+            <app-plan-card name="Single project" description="Pay once for one project. No subscription."
+                price="EGP 000" period="/ project" [features]="singleProjectFeatures"
+                buttonText="Pay for one project" (choose)="selectPlan('single-project')" />
+
+        </section>
+
+
+        <!-- Pricing Note -->
+
+        <p class="pricing-note">
+            Prices are placeholders until pricing is finalized.
+        </p>
+
+    </main>
+
+</div>

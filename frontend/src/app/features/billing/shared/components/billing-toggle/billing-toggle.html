@@ -1,0 +1,13 @@
+<div class="billing-toggle">
+
+    <button type="button" class="billing-option" [class.active]="cycle === 'monthly'"
+        [attr.aria-pressed]="cycle === 'monthly'" (click)="cycleChange.emit('monthly')">
+        Monthly
+    </button>
+
+    <button type="button" class="billing-option annual-option" [class.active]="cycle === 'annual'"
+        [attr.aria-pressed]="cycle === 'annual'" (click)="cycleChange.emit('annual')">
+        Annual · save more
+    </button>
+
+</div>

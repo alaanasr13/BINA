@@ -1,0 +1,80 @@
+
+/* 
+   1. Payment Processing Page
+ */
+
+.payment-processing-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-text-primary);
+
+    font-family: "Poppins", sans-serif;
+
+    overflow-x: hidden;
+    display: flow-root;
+}
+
+.payment-processing-page *,
+.payment-processing-page *::before,
+.payment-processing-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* 
+   2. Main Content
+ */
+
+.processing-content {
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100svh - 76px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: var(--color-sidebar-bg);
+}
+
+
+/*
+   3. Status Card Customization
+   These values apply only to Processing
+*/
+
+.payment-processing-page app-status-card {
+    --status-card-padding: 32px 40px;
+    --status-card-description-size: 12px;
+    --status-card-description-weight: 500;
+        /* Processing Icon */
+    --status-icon-background: #E9EFE8;
+    --status-icon-color: #000000;
+}
+
+
+/* 
+   4. Mobile Layout
+ */
+
+@media (max-width: 600px) {
+
+    .processing-content {
+        min-height: calc(100svh - 70px);
+        padding: 18px;
+    }
+
+    .payment-processing-page app-status-card {
+        --status-card-padding: 28px 24px;
+    }
+
+}

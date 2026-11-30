@@ -38,9 +38,27 @@
   --color-danger: #ff3333;
 }
 
+/* =========================================
+   Global Page Reset
+========================================= */
+
+html,
 body {
+  width: 100%;
+  min-height: 100%;
   margin: 0;
+  padding: 0;
+}
+
+body {
   font-family: 'Poppins', sans-serif;
+  background-color: var(--color-sidebar-bg);
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
 }
 
 button,

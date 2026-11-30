@@ -1,0 +1,184 @@
+/* =========================================
+   1. Organization Plans Page
+========================================= */
+
+.organization-plans-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-text-primary);
+
+    font-family: "Poppins", sans-serif;
+
+    overflow-x: hidden;
+
+    display: flow-root;
+}
+
+.organization-plans-page *,
+.organization-plans-page *::before,
+.organization-plans-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   2. Main Content
+========================================= */
+
+.plans-content {
+    width: 100%;
+    min-width: 0;
+
+    min-height: calc(100svh - 76px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 27px 24px 24px;
+
+    background-color: var(--color-sidebar-bg);
+}
+
+
+/* =========================================
+   3. Page Title and Description
+========================================= */
+
+.plans-introduction {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.plans-introduction h1 {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.plans-introduction p {
+    margin: 3px 0 0;
+
+    color: var(--color-text-description);
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   4. Billing Toggle Position
+========================================= */
+
+.plans-introduction app-billing-toggle {
+    margin-top: 18px;
+}
+
+
+/* =========================================
+   5. Plans Grid
+========================================= */
+
+.plans-grid {
+    width: 100%;
+    max-width: 632px;
+
+    margin: 20px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    column-gap: 24px;
+    row-gap: 24px;
+}
+
+
+/* =========================================
+   6. Pricing Note
+========================================= */
+
+.pricing-note {
+    margin: 14px 0 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+    font-weight: 400;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   7. Tablet Layout
+========================================= */
+
+@media (max-width: 900px) {
+
+    .plans-grid {
+        max-width: 632px;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================================
+   8. Mobile Layout
+========================================= */
+
+@media (max-width: 600px) {
+
+    .plans-content {
+        min-height: calc(100svh - 70px);
+
+        padding: 28px 18px 24px;
+    }
+
+    .plans-introduction h1 {
+        font-size: 23px;
+    }
+
+    .plans-introduction p {
+        max-width: 300px;
+
+        font-size: 11px;
+    }
+
+    .plans-grid {
+        width: 100%;
+        max-width: 380px;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 16px;
+    }
+
+    .pricing-note {
+        font-size: 9px;
+    }
+
+}

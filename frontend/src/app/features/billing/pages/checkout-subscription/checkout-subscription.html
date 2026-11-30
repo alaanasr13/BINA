@@ -1,0 +1,102 @@
+<div class="checkout-subscription-page">
+
+    <!-- Header: BINA logo and Help & support -->
+
+    <app-page-header />
+
+
+    <!-- Main Content -->
+
+    <main class="checkout-content">
+
+        <form class="checkout-layout" [formGroup]="checkoutForm" (ngSubmit)="onPay()" novalidate>
+
+            <!-- Left Card: Billing details and Payment method -->
+
+            <section class="checkout-card">
+
+                <!-- Billing details -->
+
+                <h2 class="section-title">Billing details</h2>
+
+                <app-form-field label="Name or organization" inputId="companyName"
+                    placeholder="Nile Engineering Consultants" [control]="checkoutForm.controls.companyName" />
+
+                <div class="form-row">
+
+                    <app-form-field label="Tax ID" inputId="taxId" placeholder="123-456-789"
+                        [control]="checkoutForm.controls.taxId" />
+
+                    <app-form-field label="Country" inputId="country" placeholder="Egypt"
+                        [control]="checkoutForm.controls.country" />
+
+                </div>
+
+                <app-form-field label="Billing address" inputId="address"
+                    placeholder="12 Nile St, Mansoura, Dakahlia" [control]="checkoutForm.controls.address" />
+
+
+                <!-- Payment method -->
+
+                <h2 class="section-title section-title--spaced">Payment method</h2>
+
+                <app-form-field label="Card number" inputId="cardNumber" placeholder="4242 4242 4242 4242"
+                    inputmode="numeric" autocomplete="cc-number" [maxlength]="19"
+                    [control]="checkoutForm.controls.cardNumber" />
+
+                <div class="form-row">
+
+                    <app-form-field label="Expiry" inputId="expiry" placeholder="08 / 28" inputmode="numeric"
+                        autocomplete="cc-exp" [maxlength]="7" [control]="checkoutForm.controls.expiry" />
+
+                    <app-form-field label="CVC" inputId="cvc" type="password" placeholder="•••" inputmode="numeric"
+                        autocomplete="cc-csc" [maxlength]="4" [control]="checkoutForm.controls.cvc" />
+
+                </div>
+
+                <app-form-field label="Name on card" inputId="cardName" placeholder="Mohamed Ashraf"
+                    autocomplete="cc-name" [control]="checkoutForm.controls.cardName" />
+
+            </section>
+
+
+            <!-- Right Card: Order summary -->
+
+            <aside class="summary-card">
+
+                <h2 class="section-title">Order summary</h2>
+
+                <div class="summary-row">
+                    <span>{{ planName }}</span>
+                    <span>{{ planPrice }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>{{ billingLabel }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>{{ vatLabel }}</span>
+                    <span>{{ vatAmount }}</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total today</span>
+                    <span>{{ total }}</span>
+                </div>
+
+                <button type="submit" class="pay-button">
+                    Pay now
+                </button>
+
+                <p class="summary-note">
+                    You can cancel anytime from Plan &amp; billing.
+                </p>
+
+            </aside>
+
+        </form>
+
+    </main>
+
+</div>

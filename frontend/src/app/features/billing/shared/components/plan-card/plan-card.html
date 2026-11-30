@@ -1,0 +1,69 @@
+<article
+    class="plan-card"
+    [class.plan-card--selected]="selected"
+>
+
+    <!-- Plan Name -->
+
+    <div class="plan-heading">
+
+        <h2>{{ name }}</h2>
+
+        @if (description) {
+            <p>{{ description }}</p>
+        }
+
+    </div>
+
+
+    <!-- Plan Price -->
+
+    <div class="plan-price">
+
+        <span class="price-value">
+            {{ price }}
+        </span>
+
+        @if (period) {
+            <span class="price-period">
+                {{ period }}
+            </span>
+        }
+
+    </div>
+
+
+    <!-- Plan Features -->
+
+    <ul class="plan-features">
+
+        @for (feature of features; track feature) {
+
+            <li>
+
+                <img
+                    src="/assets/billing/check.svg"
+                    alt=""
+                    class="check-icon"
+                />
+
+                <span>{{ feature }}</span>
+
+            </li>
+
+        }
+
+    </ul>
+
+
+    <!-- Plan Action -->
+
+    <button
+        type="button"
+        class="plan-button"
+        (click)="choose.emit()"
+    >
+        {{ buttonText }}
+    </button>
+
+</article>

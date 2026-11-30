@@ -1,0 +1,64 @@
+/* Billing Toggle (shared)
+   Monthly / Annual switch */
+
+:host {
+    display: block;
+}
+
+.billing-toggle,
+.billing-toggle *,
+.billing-toggle *::before,
+.billing-toggle *::after {
+    box-sizing: border-box;
+}
+
+.billing-toggle {
+    width: 282px;
+    height: 39px;
+
+    padding: 3px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 30px;
+}
+
+.billing-option {
+    height: 100%;
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
+
+    border: none;
+    border-radius: 25px;
+
+    background-color: transparent;
+    color: var(--color-text-description);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.billing-option.active {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-weight: 500;
+}
+
+.annual-option {
+    flex: 1.35;
+}

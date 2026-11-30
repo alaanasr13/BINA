@@ -1,0 +1,58 @@
+<div class="organization-plans-page">
+
+    <!-- Shared Page Header -->
+    <app-page-header></app-page-header>
+
+
+    <!-- Main Content -->
+    <main class="plans-content">
+
+        <!-- Page Introduction -->
+        <section class="plans-introduction">
+
+            <h1>Choose your plan</h1>
+
+            <p>
+                For engineering offices and construction companies.
+            </p>
+
+
+            <!-- Shared Billing Toggle -->
+            <app-billing-toggle
+                [cycle]="billingCycle"
+                (cycleChange)="setBillingCycle($event)"
+            ></app-billing-toggle>
+
+        </section>
+
+
+        <!-- Plans Grid -->
+        <section class="plans-grid">
+
+            @for (plan of plans; track plan.id) {
+
+                <!-- Shared Plan Card -->
+                <app-plan-card
+                    [name]="plan.name"
+                    [description]="plan.description"
+                    [price]="plan.price"
+                    [period]="plan.period || ''"
+                    [features]="plan.features"
+                    [buttonText]="plan.buttonText"
+                    [selected]="selectedPlanId === plan.id"
+                    (choose)="selectPlan(plan.id)"
+                ></app-plan-card>
+
+            }
+
+        </section>
+
+
+        <!-- Pricing Note -->
+        <p class="pricing-note">
+            Prices are placeholders until pricing is finalized.
+        </p>
+
+    </main>
+
+</div>

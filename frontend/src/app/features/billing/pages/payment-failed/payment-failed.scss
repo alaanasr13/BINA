@@ -1,0 +1,175 @@
+
+/* =========================================
+   1. Payment Failed Page
+========================================= */
+
+.payment-failed-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-text-primary);
+
+    font-family: "Poppins", sans-serif;
+
+    overflow-x: hidden;
+    display: flow-root;
+}
+
+.payment-failed-page *,
+.payment-failed-page *::before,
+.payment-failed-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   2. Main Content
+========================================= */
+
+.failed-content {
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100svh - 76px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: var(--color-sidebar-bg);
+}
+
+
+/* =========================================
+   3. Status Card Customization
+   Page-specific values only
+========================================= */
+
+.failed-content app-status-card {
+    --status-card-padding: 32px;
+
+    --status-icon-background: #E9EFE8;
+
+    --status-card-description-size: 12px;
+    --status-card-description-weight: 500;
+    --status-card-description-line-height: 1.6;
+}
+
+
+/* =========================================
+   4. Error Message Box
+========================================= */
+
+.failed-error {
+    width: 100%;
+
+    margin-top: 14px;
+    padding: 9px 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    text-align: left;
+
+    background-color: #fff1f1;
+
+    border: 1px solid #a61b1b;
+    border-radius: 6px;
+}
+
+.failed-error strong {
+    color: #a61b1b;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.failed-error span {
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   5. Action Buttons
+========================================= */
+
+.try-button,
+.other-button {
+    width: 100%;
+    height: 35px;
+    min-height: 35px;
+
+    padding: 0 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        opacity 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.try-button {
+    margin-top: 13px;
+
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.try-button:hover {
+    opacity: 0.9;
+}
+
+.other-button {
+    margin-top: 12px;
+
+    background-color: #c8e8ec;
+    color: var(--color-primary);
+}
+
+.other-button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+
+/* =========================================
+   6. Mobile Layout
+========================================= */
+
+@media (max-width: 600px) {
+
+    .failed-content {
+        min-height: calc(100svh - 70px);
+        padding: 18px;
+    }
+
+    .failed-content app-status-card {
+        --status-card-padding: 26px 20px;
+    }
+
+}

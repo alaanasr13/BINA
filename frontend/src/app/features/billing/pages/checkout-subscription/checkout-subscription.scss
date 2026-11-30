@@ -1,0 +1,210 @@
+/* 1. Checkout Subscription Page */
+
+.checkout-subscription-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-text-primary);
+
+    font-family: "Poppins", sans-serif;
+
+    overflow-x: hidden;
+    display: flow-root;
+}
+
+.checkout-subscription-page *,
+.checkout-subscription-page *::before,
+.checkout-subscription-page *::after {
+    box-sizing: border-box;
+}
+
+/* 2. Main Content */
+
+.checkout-content {
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100svh - 76px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 27px 24px 40px;
+
+    background-color: var(--color-sidebar-bg);
+}
+
+/* 3. Checkout Layout (two columns) */
+
+.checkout-layout {
+    width: 100%;
+    max-width: 920px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+
+    align-items: start;
+    column-gap: 28px;
+    row-gap: 24px;
+}
+
+/* 4. Cards */
+
+.checkout-card,
+.summary-card {
+    width: 100%;
+    min-width: 0;
+
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 13px;
+
+    box-shadow: 0 30px 60px rgba(17, 76, 92, 0.06);
+}
+
+.section-title {
+    margin: 0 0 8px;
+    color: var(--color-text-primary);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.section-title--spaced {
+    margin-top: 10px;
+}
+
+/* 5. Two fields in one row */
+
+.form-row {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+}
+
+/* 6. Order Summary */
+
+.summary-card .section-title {
+    margin-bottom: 14px;
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 9px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 6px;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--color-border-subtle);
+
+    color: var(--color-text-primary);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* 7. Pay Button */
+
+.pay-button {
+    width: 100%;
+    height: 35px;
+    min-height: 35px;
+
+    margin-top: 12px;
+    padding: 0 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: opacity 0.2s ease;
+}
+
+.pay-button:hover {
+    opacity: 0.9;
+}
+
+.summary-note {
+    margin: 12px 0 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 9px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.checkout-subscription-page {
+
+    --field-label-size: 12px;
+    --field-label-weight: 450;
+}
+
+/* 8. Tablet Layout */
+
+@media (max-width: 900px) {
+    .checkout-layout {
+        max-width: 560px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* 9. Mobile Layout */
+
+@media (max-width: 600px) {
+    .checkout-content {
+        min-height: calc(100svh - 70px);
+        padding: 24px 18px 32px;
+    }
+
+    .checkout-card,
+    .summary-card {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
