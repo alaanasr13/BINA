@@ -1,0 +1,66 @@
+<div class="contact-sales-page">
+
+    <!-- Header: BINA logo and Help & support -->
+
+    <app-page-header />
+
+
+    <!-- Main Content -->
+
+    <main class="contact-content">
+
+        <section class="contact-introduction">
+
+            <h1>Talk to our team</h1>
+
+            <p>
+                Tell us about your organization and we’ll reply within one working day.
+            </p>
+
+        </section>
+
+
+        <!-- Contact Form Card -->
+
+        <form class="contact-card" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+
+            <!-- Full name -->
+
+            <app-form-field label="Full name" inputId="fullName" placeholder="Mohamed Ashraf"
+                [control]="contactForm.controls.fullName" />
+
+            <!-- Email -->
+
+            <app-form-field label="Your email" inputId="email" type="email" placeholder="m.ashraf@nile-eng.com"
+                [control]="contactForm.controls.email" />
+
+            <!-- Organization -->
+
+            <app-form-field label="Organization" inputId="organization" placeholder="Nile Engineering Consultants"
+                [control]="contactForm.controls.organization" />
+
+            <!-- Expected number of users -->
+
+            <app-form-field label="Expected number of users" inputId="users" type="number" [min]="1"
+                placeholder="40" [control]="contactForm.controls.users" />
+
+            <!-- What do you need -->
+
+            <app-form-field label="What do you need?" inputId="needs" [multiline]="true"
+                [control]="contactForm.controls.needs" />
+
+            <!-- Actions -->
+
+            <button type="submit" class="send-button">
+                Send request
+            </button>
+
+            <a class="back-link" routerLink="/organization-plans">
+                Back to plans
+            </a>
+
+        </form>
+
+    </main>
+
+</div>

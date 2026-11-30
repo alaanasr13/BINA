@@ -1,0 +1,51 @@
+
+<div class="payment-success-page">
+
+    <!-- Shared Header -->
+    <app-page-header></app-page-header>
+
+
+    <!-- Main Content -->
+    <main class="success-content">
+
+        <!-- Shared Status Card -->
+        <app-status-card
+            status="success"
+            heading="Payment successful"
+            description="Your plan is active. You can start your first project now."
+            ariaLive="polite">
+
+            <!-- Payment Details -->
+            <div class="success-details">
+
+                <div class="detail-row">
+                    <span class="detail-label">Plan</span>
+                    <span class="detail-value">{{ planLabel }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Amount paid</span>
+                    <span class="detail-value">{{ amountPaid }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Receipt sent to</span>
+                    <span class="detail-value">{{ receiptEmail }}</span>
+                </div>
+
+            </div>
+
+
+            <!-- Action -->
+            <button
+                type="button"
+                class="continue-button"
+                (click)="onContinue()">
+                Continue to BINA
+            </button>
+
+        </app-status-card>
+
+    </main>
+
+</div>

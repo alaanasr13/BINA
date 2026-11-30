@@ -1,0 +1,53 @@
+
+<div class="form-field">
+
+    <!-- Field Label -->
+    <label [for]="inputId">
+        {{ label }}
+    </label>
+
+    <!-- Textarea -->
+    @if (multiline) {
+
+        <textarea
+            [id]="inputId"
+            rows="1"
+            [formControl]="control"
+            [placeholder]="placeholder"
+            [attr.aria-invalid]="showError"
+            [attr.aria-describedby]="showError ? inputId + '-error' : null">
+        </textarea>
+
+    } @else {
+
+        <!-- Regular Input -->
+        <input
+            [id]="inputId"
+            [type]="type"
+            [formControl]="control"
+            [placeholder]="placeholder"
+            [attr.autocomplete]="autocomplete || null"
+            [attr.inputmode]="inputmode || null"
+            [attr.maxlength]="maxlength"
+            [attr.min]="min"
+            [attr.aria-invalid]="showError"
+            [attr.aria-describedby]="showError ? inputId + '-error' : null"
+        />
+
+    }
+
+    <!-- Validation Error Message -->
+    @if (showError) {
+
+        <small
+            class="field-error"
+            [id]="inputId + '-error'"
+            role="alert">
+
+            {{ errorMessage }}
+
+        </small>
+
+    }
+
+</div>

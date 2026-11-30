@@ -1,0 +1,197 @@
+/* =========================================
+   Plan Card (Shared)
+   Used by: Individual Plans and Organization Plans
+========================================= */
+
+:host {
+    display: block;
+    min-width: 0;
+}
+
+.plan-card,
+.plan-card *,
+.plan-card *::before,
+.plan-card *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   1. Card
+========================================= */
+
+.plan-card {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid #b9dfe5;
+    border-radius: 13px;
+
+    box-shadow: none;
+
+    transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        transform 0.22s ease;
+}
+
+
+/* =========================================
+   2. Card Hover
+========================================= */
+
+.plan-card:hover {
+    border: 1.5px solid #83c4d0;
+
+    box-shadow: var(
+        --plan-card-hover-shadow,
+        0 20px 25px 2px rgba(17, 76, 92, 0.08),
+        0 0px 15px 5px rgba(17, 76, 92, 0.06)
+    );
+
+    transform: translateY(-3px);
+
+    background-color: #E5F2F5;
+}
+
+.plan-card:hover .plan-button {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+
+/* =========================================
+   3. Plan Name and Description
+========================================= */
+
+.plan-heading {
+    width: 100%;
+    min-width: 0;
+}
+
+.plan-heading h2 {
+    margin: 0;
+    color: var(--color-text-primary);
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.plan-heading p {
+    margin: 6px 0 0;
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   4. Price
+========================================= */
+
+.plan-price {
+    margin-top: 10px;
+
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.price-value {
+    color: var(--color-text-primary);
+
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    white-space: nowrap;
+}
+
+.price-period {
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    font-weight: 400;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   5. Features List
+========================================= */
+
+.plan-features {
+    width: 100%;
+
+    margin: 10px 0 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    list-style: none;
+}
+
+.plan-features li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+}
+
+.check-icon {
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   6. Plan Button
+========================================= */
+
+.plan-button {
+    width: 100%;
+    height: 35px;
+    min-height: 35px;
+
+    margin: 14px auto 0;
+    padding: 0 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #c8e8ec;
+    color: var(--color-primary);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}

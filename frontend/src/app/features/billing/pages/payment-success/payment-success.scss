@@ -1,0 +1,160 @@
+
+/* 
+   1. Payment Success Page
+ */
+
+.payment-success-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-text-primary);
+
+    font-family: "Poppins", sans-serif;
+
+    overflow-x: hidden;
+    display: flow-root;
+}
+
+.payment-success-page *,
+.payment-success-page *::before,
+.payment-success-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* 
+   2. Main Content
+*/
+
+.success-content {
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100svh - 76px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: var(--color-sidebar-bg);
+}
+
+
+/* 
+   3. Status Card Customization
+   These values apply only to Success
+ */
+
+.payment-success-page app-status-card {
+    --status-card-padding: 32px;
+    --status-card-description-size: 12px;
+    --status-card-description-weight: 400;
+
+    --status-icon-background: #E9EFE8;
+    --status-icon-color: #2F744D;
+    --status-icon-svg-width: 50px;
+    --status-icon-svg-height: 20px;
+}
+
+
+/* 
+   4. Payment Details
+ */
+
+.success-details {
+    width: 100%;
+
+    margin-top: 14px;
+    padding: 10px 13px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 6px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.detail-label {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.detail-value {
+    color: var(--color-text-primary);
+    font-weight: 500;
+    text-align: right;
+}
+
+
+/* 
+   5. Continue Button
+ */
+
+.continue-button {
+    width: 100%;
+    height: 35px;
+    min-height: 35px;
+
+    margin-top: 13px;
+    padding: 0 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: opacity 0.2s ease;
+}
+
+.continue-button:hover {
+    opacity: 0.9;
+}
+
+
+/* 
+   6. Mobile Layout
+ */
+
+@media (max-width: 600px) {
+
+    .success-content {
+        min-height: calc(100svh - 70px);
+        padding: 18px;
+    }
+
+    .payment-success-page app-status-card {
+        --status-card-padding: 26px 20px;
+    }
+
+}

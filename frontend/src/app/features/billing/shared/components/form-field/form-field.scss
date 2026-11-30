@@ -1,0 +1,118 @@
+
+/* =========================================
+   Form Field (Shared Component)
+========================================= */
+
+:host {
+    display: block;
+    min-width: 0;
+    margin-bottom: 14px;
+}
+
+.form-field,
+.form-field *,
+.form-field *::before,
+.form-field *::after {
+    box-sizing: border-box;
+}
+
+.form-field {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Field Label */
+
+.form-field label {
+    color: var(--color-text-primary);
+
+    font-size: var(--field-label-size, 11px);
+    font-weight: var(--field-label-weight, 500);
+    line-height: 1.5;
+}
+
+/* Input and Textarea */
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+
+    padding: 0 12px;
+
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-text-primary);
+
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 6px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 400;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Textarea */
+
+.form-field textarea {
+    padding-top: 11px;
+    resize: vertical;
+}
+
+/* Placeholder */
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: var(--color-text-secondary);
+}
+
+/* Focus State */
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: #83c4d0;
+    box-shadow: 0 0 0 3px rgba(131, 196, 208, 0.25);
+}
+
+/* Validation Error Border */
+
+.form-field input.ng-invalid.ng-touched,
+.form-field textarea.ng-invalid.ng-touched,
+.form-field input.ng-invalid.ng-dirty,
+.form-field textarea.ng-invalid.ng-dirty {
+    border-color: #d64545;
+}
+
+/* Validation Error Message */
+
+.field-error {
+    color: #d64545;
+
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    margin-top: -2px;
+}
+
+/* Hide Number Input Arrows */
+
+.form-field input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.form-field input[type="number"]::-webkit-outer-spin-button,
+.form-field input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
