@@ -1,1 +1,294 @@
-<p>projects works!</p>
+<header class="projects-header">
+  <div class="projects-header-text">
+    <h1>Projects</h1>
+
+    <p>
+      Manage and track all your constructions projects in one place.
+    </p>
+  </div>
+
+  <a routerLink="/projects/new" class="new-project-button">
+    <img src="/assets/projects/new-project.svg" alt="" />
+    <span>New Project</span>
+  </a>
+</header>
+
+
+
+
+
+
+
+<div class="projects-toolbar">
+  <div
+    class="search-container"
+    #searchContainer
+    (focusout)="closeSearch($event, searchContainer)"
+    (keydown.escape)="isSearchOpen = false"
+  >
+    <img
+      class="search-icon"
+      src="/assets/projects/search.svg"
+      alt=""
+    />
+
+    <input
+      type="text"
+      class="projects-search"
+      placeholder="Search by projects name ,location or client..."
+      aria-label="Search projects"
+      [(ngModel)]="searchText"
+      (focus)="isSearchOpen = true"
+      (ngModelChange)="isSearchOpen = true"
+    />
+
+    @if (searchText) {
+      <button
+        type="button"
+        class="search-clear-button"
+        aria-label="Clear search"
+        (click)="clearSearch()"
+      >
+        <img
+          src="/assets/projects/clear-search.svg"
+          alt=""
+        />
+      </button>
+    }
+
+    @if (
+      isSearchOpen &&
+      searchText.trim() &&
+      filteredProjects.length > 0
+      ) {
+      <div class="search-suggestions">
+        @for (project of filteredProjects; track project.id) {
+          <button
+            type="button"
+            class="search-suggestion"
+            (click)="selectSuggestion(project.name)"
+          >
+            <img
+              src="/assets/projects/search-building.svg"
+              alt=""
+            />
+
+            <span class="suggestion-name">
+              {{ project.name }}
+            </span>
+
+            <span class="suggestion-status">
+              {{ project.status }}
+            </span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="filter-container">
+    <button
+      type="button"
+      class="projects-filter"
+      (click)="toggleFilter()"
+      [attr.aria-expanded]="isFilterOpen"
+    >
+      <span>{{ selectedFilter }}</span>
+      <img
+        src="/assets/projects/dropdown-arrow.svg"
+        alt=""
+      />
+    </button>
+
+    @if (isFilterOpen) {
+      <div
+        class="filter-overlay"
+        (click)="isFilterOpen = false"
+      ></div>
+
+      <div class="filter-menu">
+        @for (option of filterOptions; track option.label) {
+          <button
+            type="button"
+            class="filter-option"
+            [class.active]="selectedFilter === option.label"
+            [attr.aria-pressed]="selectedFilter === option.label"
+            (click)="selectFilter(option.label)"
+          >
+            <span class="filter-option-icon">
+              <img [src]="option.icon" alt="" />
+            </span>
+
+            <span>{{ option.label }}</span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<section class="projects-grid">
+  @for (project of filteredProjects; track project.id) {
+    <article class="project-card">
+
+      <div class="project-cover">
+        <img
+          class="project-image"
+          [src]="project.image"
+          [alt]="project.name"
+        />
+
+        <div class="project-stage">
+          <img src="/assets/projects/stage-dot.svg" alt="" />
+          <span>{{ project.stage }}</span>
+        </div>
+      </div>
+
+      <div class="project-card-content">
+
+        <div class="project-card-header">
+          <div class="project-info">
+            <h2>{{ project.name }}</h2>
+
+            <div class="project-location">
+              <img src="/assets/projects/location.svg" alt="" />
+              <span>
+                {{ project.projectType }} · {{ project.city }}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="open-project"
+            disabled
+          >
+            <span>Open Project</span>
+            <img src="/assets/projects/arrow-right.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <div class="project-card-footer">
+
+          <div class="tracked-by">
+            <img
+              class="tracker-avatar"
+              [src]="project.avatar"
+              alt=""
+            />
+
+            <div class="project-detail">
+              <span class="detail-label">Tracked by</span>
+              <span class="tracker-name">
+                {{ project.trackedBy }}
+              </span>
+            </div>
+          </div>
+
+          <div class="vertical-divider">
+            <img
+              src="/assets/projects/vertical-divider.svg"
+              alt=""
+            />
+          </div>
+
+          <div class="project-cost">
+            <img src="/assets/projects/cost.svg" alt="" />
+
+            <div class="project-detail">
+              <span class="detail-label">Estimated cost</span>
+              <span class="cost-value">
+                {{ project.estimatedCost | currency:'USD':'symbol':'1.0-0' }}
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </article>
+  }
+</section>
+
+
+
+
+
+
+@if (projects.length > 0 && filteredProjects.length === 0) {
+  <div class="no-results">
+    <div class="no-results-icon">
+      <img src="/assets/projects/no-results.svg" alt="" />
+    </div>
+
+    @if (searchText.trim()) {
+      <h2>No projects match “{{ searchText.trim() }}”</h2>
+
+      <p>
+        Check the spelling, or try a project name, city or client.
+      </p>
+
+      <button
+        type="button"
+        class="clear-search"
+        (click)="searchText = ''"
+      >
+        Clear Search
+      </button>
+    } @else {
+      <h2>No projects match this filter</h2>
+
+      <p>Try selecting a different project status.</p>
+
+      <button
+        type="button"
+        class="clear-search"
+        (click)="selectFilter('All projects')"
+      >
+        Clear Filter
+      </button>
+    }
+  </div>
+}
+
+
+
+
+
+
+
+
+
+
+@if (projects.length === 0) {
+  <div class="no-projects">
+    <img
+      class="no-projects-image"
+      src="/assets/projects/no-projects.png"
+      alt=""
+    />
+
+    <div class="no-projects-text">
+      <h2>No projects yet</h2>
+
+      <p>
+        Once you make your first project it will appear here.
+      </p>
+    </div>
+
+    <a routerLink="/projects/new" class="new-project-button">
+      <img src="/assets/projects/new-project.svg" alt="" />
+      <span>New Project</span>
+    </a>
+  </div>
+}

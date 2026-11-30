@@ -6,11 +6,11 @@
 app-sidebar {
   width: 241px;
   flex-shrink: 0;
-
   position: sticky;
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  z-index: 10;
 }
 
 .page-content {

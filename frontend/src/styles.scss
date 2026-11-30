@@ -26,6 +26,7 @@
   --color-settings-active-bg: #cfdbde;
 
   /* Form & Input Colors */
+  --color-input-bg: #f5fafb;
   --color-disabled-bg: #f2f2f2;
   --color-input-focus: #d6ddd5;
 
@@ -35,4 +36,16 @@
   /* Status & Feedback Colors */
   --color-success-surface: #eaf1ed;
   --color-danger: #ff3333;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
