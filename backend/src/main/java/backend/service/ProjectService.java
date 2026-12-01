@@ -14,7 +14,6 @@ import backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.Set;
@@ -50,7 +49,7 @@ public class ProjectService  {
     public PageResponseDto<ProjectResponseDto> getProjects(
             Long ownerId, String search, ProjectStatus status, Pageable pageable) {
 
-        requireSortableProperties(pageable.getSort());
+        SortValidator.requireSortable(pageable.getSort(), SORTABLE_PROPERTIES);
         return PageResponseDto.from(
                 repository.searchAndFilter(ownerId, search, status, pageable).map(mapper::toResponse));
     }
@@ -161,13 +160,5 @@ public class ProjectService  {
     private ProjectEntity findProject(Long ownerId, Long id) {
         return repository.findByIdAndOwnerId(id, ownerId)
                 .orElseThrow(() -> new ApiException(ErrorCode.PROJECT_NOT_FOUND));
-    }
-
-    private static void requireSortableProperties(Sort sort) {
-        boolean unsupported = sort.stream()
-                .anyMatch(order -> !SORTABLE_PROPERTIES.contains(order.getProperty()));
-        if (unsupported) {
-            throw new ApiException(ErrorCode.INVALID_SORT_PROPERTY);
-        }
     }
 }
