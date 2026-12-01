@@ -1,1 +1,289 @@
-<p>new-project works!</p>
+<header class="new-project-header">
+  <h1>New project</h1>
+
+  <p>
+    Tell us about the project first. You can change any of this later in project settings.
+  </p>
+</header>
+
+<div class="new-project-content">
+  <form class="project-form" #projectForm="ngForm">
+
+    <div class="project-field">
+      <label for="projectName">
+        Project name <span class="required-mark">*</span>
+      </label>
+
+      <input
+        id="projectName"
+        name="projectName"
+        [(ngModel)]="projectName"
+        type="text"
+        placeholder="e.g. Green Valley Residence"
+        required
+        pattern=".*\S.*"
+        #nameField="ngModel"
+      />
+      @if (nameField.invalid && nameField.touched) {
+        <div class="field-error">
+          <img src="/assets/new-project/validation-error.svg" alt="" />
+          <span>Project name is required</span>
+        </div>
+      }
+
+    </div>
+
+    <div class="form-row two-columns">
+      <div class="project-field">
+        <label for="city">
+          City / Governorate <span class="required-mark">*</span>
+        </label>
+
+        <div class="select-container">
+          <img
+            class="select-icon"
+            src="/assets/new-project/location.svg"
+            alt=""
+          />
+
+          <select id="city"
+                  name="city"
+                  [(ngModel)]="city"
+                  required
+                  #cityField="ngModel">
+            <option value="" disabled>Select a city</option>
+            <option value="New Cairo">New Cairo, Cairo</option>
+            <option value="Alexandria">Alexandria</option>
+            <option value="Mansoura">Mansoura</option>
+            <option value="Giza">Giza</option>
+          </select>
+
+          <img
+            class="select-arrow"
+            src="/assets/new-project/dropdown-arrow.svg"
+            alt=""
+          />
+
+        </div>
+        @if (cityField.invalid && cityField.touched) {
+          <div class="field-error">
+            <img src="/assets/new-project/validation-error.svg" alt="" />
+            <span>Choose where the project is located</span>
+          </div>
+        }
+      </div>
+
+
+      <div class="project-field">
+        <label for="address">Address or area</label>
+
+        <input
+          id="address"
+          type="text"
+          placeholder="Street, district or plot number"
+          name="address"
+          [(ngModel)]="address"
+
+        />
+      </div>
+    </div>
+
+    <div class="form-row three-columns">
+      <div class="project-field">
+        <label for="projectType">
+          Project type <span class="required-mark">*</span>
+        </label>
+
+        <div class="select-container">
+          <select id="projectType" class="type-select"
+                  name="projectType"
+                  [(ngModel)]="projectType"
+                  required
+                  #typeField="ngModel">
+            <option value="" disabled>Select project type</option>
+            <option value="Residential Villa">Residential villa</option>
+            <option value="Residential Building">Residential building</option>
+            <option value="Commercial Building">Commercial building</option>
+          </select>
+
+          <img
+            class="select-arrow"
+            src="/assets/new-project/dropdown-arrow.svg"
+            alt=""
+          />
+        </div>
+
+        @if (typeField.invalid && typeField.touched) {
+          <div class="field-error">
+            <img src="/assets/new-project/validation-error.svg" alt="" />
+            <span>Select a project type</span>
+          </div>
+        }
+      </div>
+
+      <div class="project-field">
+        <label for="numberOfFloors">Number of floors</label>
+
+        <input
+          id="numberOfFloors"
+          type="number"
+          min="1"
+          step="1"
+          name="numberOfFloors"
+          [(ngModel)]="numberOfFloors"
+        />
+      </div>
+
+      <div class="project-field">
+        <label for="builtUpArea">Built-up area</label>
+
+        <div class="input-with-unit">
+          <input
+            id="builtUpArea"
+            type="number"
+            min="0"
+            step="any"
+            aria-describedby="areaUnit"
+            name="builtUpArea"
+            [(ngModel)]="builtUpArea"
+          />
+
+          <span class="input-unit" id="areaUnit">m²</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row three-columns"><div class="project-field">
+      <label for="startDate">Start date</label>
+
+      <div class="date-container">
+        <input id="startDate" type="date"
+               name="startDate"
+               [(ngModel)]="startDate"
+        />
+      </div>
+    </div>
+
+      <div class="project-field">
+        <label for="expectedFinishDate">Expected finish</label>
+
+        <div class="date-container">
+          <input id="expectedFinishDate" type="date"
+                 name="expectedFinishDate"
+                 [(ngModel)]="expectedFinishDate"
+                 [class.invalid-date]="isDateInvalid"
+          />
+        </div>
+        @if (isDateInvalid) {
+          <div class="field-error">
+            <img src="/assets/new-project/validation-error.svg" alt="" />
+            <span>Must be after the start date</span>
+          </div>
+        }
+      </div>
+
+      <div class="project-field">
+        <label for="client">Client</label>
+
+        <input
+          id="client"
+          type="text"
+          placeholder="Optional"
+          name="client"
+          [(ngModel)]="client"
+        />
+      </div>
+    </div>
+
+    <div class="project-field">
+      <label for="notes">Notes</label>
+
+      <textarea
+        id="notes"
+        placeholder="Anything the team should know about this project (optional)"
+        name="notes"
+        [(ngModel)]="notes"
+      ></textarea>
+    </div>
+
+
+
+
+
+    <div class="form-divider"></div>
+
+    <div class="form-footer">
+  <span class="required-note">
+    Required fields are marked *
+  </span>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-button">
+          Cancel
+        </button>
+
+        <button type="submit" class="create-button">
+          <span>Create & upload drawings</span>
+
+          <img
+            src="/assets/new-project/arrow-right.svg"
+            alt=""
+          />
+        </button>
+      </div>
+    </div>
+
+
+
+  </form>
+
+  <aside class="next-steps-card">
+
+    <h2>What happens next</h2>
+
+    <div class="next-step">
+      <span class="step-number">1</span>
+
+      <div class="step-text">
+        <h3>Upload drawings</h3>
+        <p>PDF, DWG, DXF, JPG, PNG or IFC</p>
+      </div>
+    </div>
+
+    <div class="next-step">
+      <span class="step-number">2</span>
+
+      <div class="step-text">
+        <h3>AI reads the plans</h3>
+        <p>Walls, doors, windows and rooms are detected</p>
+      </div>
+    </div>
+
+    <div class="next-step">
+      <span class="step-number">3</span>
+
+      <div class="step-text">
+        <h3>You review & confirm</h3>
+        <p>Answer a few questions to get exact quantities</p>
+      </div>
+    </div>
+
+    <div class="next-step">
+      <span class="step-number">4</span>
+
+      <div class="step-text">
+        <h3>Get cost and report</h3>
+        <p>BOQ, cost, carbon and a ready-to-share report</p>
+      </div>
+    </div>
+
+    <div class="next-steps-divider"></div>
+
+    <div class="draft-note">
+      <img src="/assets/new-project/info.svg" alt="" />
+      <p>Your project is saved as a draft as soon as you continue.</p>
+    </div>
+
+
+  </aside>
+</div>

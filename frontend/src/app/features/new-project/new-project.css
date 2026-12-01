@@ -1,0 +1,368 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 0;
+  margin: -24px;
+  padding: 32px 32px 24px 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+}
+
+.new-project-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.new-project-header h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.new-project-header p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-description);
+}
+
+.new-project-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.project-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 20px;
+  padding: 28px;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-surface-accent);
+  border-radius: 16px;
+}
+
+.next-steps-card {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 340px;
+  gap: 18px;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: var(--color-notification-unread-bg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+}
+
+
+
+
+.form-row {
+  display: grid;
+  gap: 20px;
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.three-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.project-field label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.required-mark {
+  color: var(--color-danger);
+}
+
+.project-field input,
+.project-field textarea,
+.project-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  background-color: var(--color-input-bg);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.project-field input {
+  height: 44px;
+}
+
+.project-field textarea {
+  height: 88px;
+  resize: vertical;
+}
+
+.project-field input::placeholder,
+.project-field textarea::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.input-with-unit {
+  position: relative;
+}
+
+.input-with-unit input {
+  padding-right: 44px;
+}
+
+.input-unit {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+
+
+
+.select-container {
+  position: relative;
+}
+
+.select-container select {
+  height: 44px;
+  appearance: none;
+  padding-left: 42px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.select-container select:invalid {
+  color: var(--color-text-secondary);
+}
+
+.select-icon,
+.select-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.select-icon {
+  left: 14px;
+}
+
+.select-arrow {
+  right: 14px;
+}
+
+
+
+
+.select-container .type-select {
+  padding-left: 14px;
+}
+
+
+
+
+.date-container {
+  position: relative;
+}
+
+.date-container input {
+  position: relative;
+  padding-left: 42px;
+}
+
+.date-container input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  background: url('/assets/new-project/calendar.svg') center no-repeat;
+  cursor: pointer;
+}
+
+
+
+
+
+.next-steps-card h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.next-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.step-text h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.step-text p,
+.draft-note p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--color-text-description);
+}
+
+.next-steps-divider {
+  height: 1px;
+  background-color: var(--color-border-subtle);
+}
+
+.draft-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.draft-note img {
+  flex-shrink: 0;
+  display: block;
+}
+
+
+
+
+
+
+
+.form-divider {
+  height: 1px;
+  background-color: var(--color-border-subtle);
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.required-note {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cancel-button,
+.create-button {
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cancel-button {
+  padding: 10px 8px;
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.create-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px 10px 24px;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.create-button img {
+  display: block;
+  flex-shrink: 0;
+}
+
+
+.field-error {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--color-danger);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-error img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.project-field input.ng-invalid.ng-touched,
+.project-field select.ng-invalid.ng-touched,
+.project-field input.invalid-date {
+  border: 2px solid var(--color-danger);
+  background-color: var(--color-surface);
+}

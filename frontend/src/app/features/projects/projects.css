@@ -587,3 +587,86 @@
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-height: 800px) {
+  .projects-header {
+    min-height: 80px;
+  }
+
+  .projects-header-text h1 {
+    font-size: 28px;
+  }
+
+  .projects-header-text p {
+    font-size: 16px;
+  }
+
+  .new-project-button {
+    width: 160px;
+    height: 40px;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .projects-toolbar {
+    margin-top: 16px;
+    min-height: 48px;
+    gap: 16px;
+  }
+
+  .projects-search,
+  .projects-filter {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .search-container {
+    max-width: none;
+  }
+
+  .filter-container {
+    width: 170px;
+  }
+
+  .projects-grid {
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .project-cover {
+    height: 150px;
+  }
+
+  .project-info h2 {
+    font-size: 20px;
+  }
+
+  .open-project {
+    font-size: 14px;
+  }
+
+  .cost-value {
+    font-size: 16px;
+  }
+}
+
+
+
+@media (max-width: 1150px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
