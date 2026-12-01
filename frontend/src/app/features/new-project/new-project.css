@@ -362,7 +362,71 @@
 
 .project-field input.ng-invalid.ng-touched,
 .project-field select.ng-invalid.ng-touched,
-.project-field input.invalid-date {
+.project-field input.invalid-date,
+.project-field input.invalid-number {
   border: 2px solid var(--color-danger);
   background-color: var(--color-surface);
+}
+
+
+
+
+.create-button:disabled {
+  background-color: var(--color-settings-active-bg);
+  border: 1px solid var(--color-primary-muted);
+  color: var(--color-primary-dark);
+  cursor: not-allowed;
+}
+
+
+
+
+
+
+@media (max-height: 800px) {
+  .new-project-header h1 {
+    font-size: 28px;
+  }
+
+  .new-project-content {
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .project-form {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .form-row {
+    gap: 16px;
+  }
+
+  .project-field input,
+  .project-field select {
+    height: 40px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .project-field input,
+  .project-field select,
+  .project-field textarea {
+    border-radius: 8px;
+  }
+
+  .project-field textarea {
+    height: 72px;
+  }
+
+  .next-steps-card {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .cancel-button,
+  .create-button {
+    height: 40px;
+    border-radius: 8px;
+  }
 }

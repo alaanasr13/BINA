@@ -7,7 +7,8 @@
 </header>
 
 <div class="new-project-content">
-  <form class="project-form" #projectForm="ngForm">
+  <form class="project-form" #projectForm="ngForm"
+        (ngSubmit)="createProject(projectForm)">
 
     <div class="project-field">
       <label for="projectName">
@@ -131,7 +132,14 @@
           step="1"
           name="numberOfFloors"
           [(ngModel)]="numberOfFloors"
+          [class.invalid-number]="isFloorsInvalid"
         />
+        @if (isFloorsInvalid) {
+          <div class="field-error">
+            <img src="/assets/new-project/validation-error.svg" alt="" />
+            <span>Enter a positive whole number</span>
+          </div>
+        }
       </div>
 
       <div class="project-field">
@@ -146,9 +154,16 @@
             aria-describedby="areaUnit"
             name="builtUpArea"
             [(ngModel)]="builtUpArea"
+            [class.invalid-number]="isAreaInvalid"
           />
 
           <span class="input-unit" id="areaUnit">m²</span>
+          @if (isAreaInvalid) {
+            <div class="field-error">
+              <img src="/assets/new-project/validation-error.svg" alt="" />
+              <span>Area cannot be negative</span>
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -218,15 +233,21 @@
   </span>
 
       <div class="form-actions">
-        <button type="button" class="cancel-button">
+        <button type="button" class="cancel-button"
+                (click)="cancelProject()">
           Cancel
         </button>
 
-        <button type="submit" class="create-button">
+        @let isCreateDisabled = projectForm.invalid || hasValidationErrors;
+        <button type="submit" class="create-button"
+                [disabled]="isCreateDisabled">
           <span>Create & upload drawings</span>
 
           <img
-            src="/assets/new-project/arrow-right.svg"
+            [src]="isCreateDisabled
+                  ? '/assets/new-project/arrow-right-disabled.svg'
+                  : '/assets/new-project/arrow-right.svg'"
+
             alt=""
           />
         </button>
