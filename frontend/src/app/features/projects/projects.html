@@ -271,24 +271,5 @@
 
 
 @if (projects.length === 0) {
-  <div class="no-projects">
-    <img
-      class="no-projects-image"
-      src="/assets/projects/no-projects.png"
-      alt=""
-    />
-
-    <div class="no-projects-text">
-      <h2>No projects yet</h2>
-
-      <p>
-        Once you make your first project it will appear here.
-      </p>
-    </div>
-
-    <a routerLink="/projects/new" class="new-project-button">
-      <img src="/assets/projects/new-project.svg" alt="" />
-      <span>New Project</span>
-    </a>
-  </div>
+  <app-empty-projects />
 }

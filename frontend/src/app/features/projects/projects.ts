@@ -2,10 +2,12 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { EmptyProjects } from '../shared/components/empty-projects/empty-projects';
+import { MOCK_PROJECTS } from '../shared/data/mock-projects';
 
 
 @Component({
-  imports: [RouterLink, CurrencyPipe, FormsModule],
+  imports: [RouterLink, CurrencyPipe, FormsModule , EmptyProjects],
   selector: 'app-projects',
   styleUrl: './projects.css',
   templateUrl: './projects.html',
@@ -14,60 +16,7 @@ export class Projects {
   searchText = '';
   isSearchOpen = false;
 
-  projects = [
-    {
-      id: 1,
-      name: 'Villa 01',
-      projectType: 'Residential Villa',
-      city: 'New Cairo',
-      client: 'Ahmed Hassan',
-      status: 'In progress',
-      stage: 'Take off',
-      trackedBy: 'Ahmed Hassan',
-      estimatedCost: 482759,
-      image: '/assets/projects/project-cover.png',
-      avatar: '/assets/projects/tracker-avatar.png',
-    },
-    {
-      id: 2,
-      name: 'Green Valley',
-      projectType: 'Residential Building',
-      city: 'Alexandria',
-      client: 'Sara Ahmed',
-      status: 'Draft',
-      stage: 'Upload',
-      trackedBy: 'Sara Ahmed',
-      estimatedCost: 0,
-      image: '/assets/projects/project-cover.png',
-      avatar: '/assets/projects/tracker-avatar.png',
-    },
-    {
-      id: 3,
-      name: 'Nile Tower',
-      projectType: 'Commercial Building',
-      city: 'Mansoura',
-      client: 'Mohamed Ali',
-      status: 'Completed',
-      stage: 'Report',
-      trackedBy: 'Mohamed Ali',
-      estimatedCost: 920000,
-      image: '/assets/projects/project-cover.png',
-      avatar: '/assets/projects/tracker-avatar.png',
-    },
-    {
-      id: 4,
-      name: 'Palm Residence',
-      projectType: 'Residential Villa',
-      city: 'Giza',
-      client: 'Omar Adel',
-      status: 'Archived',
-      stage: 'Report',
-      trackedBy: 'Omar Adel',
-      estimatedCost: 350000,
-      image: '/assets/projects/project-cover.png',
-      avatar: '/assets/projects/tracker-avatar.png',
-    },
-  ];
+projects = [...MOCK_PROJECTS];
 
   isFilterOpen = false;
 
