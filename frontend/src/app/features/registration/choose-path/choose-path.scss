@@ -1,0 +1,20 @@
+.path-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.path-footer {
+  margin: 28px 0 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-description);
+}
+
+.path-footer a {
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}

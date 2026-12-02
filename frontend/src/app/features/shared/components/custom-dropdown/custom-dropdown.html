@@ -1,0 +1,62 @@
+
+<div class="dropdown">
+
+  <!-- Dropdown Trigger -->
+  <button
+    type="button"
+    class="dropdown-trigger"
+    [class.dropdown-open]="isOpen"
+    [disabled]="disabled"
+    [attr.aria-expanded]="isOpen"
+    aria-haspopup="listbox"
+    (click)="toggleDropdown()"
+  >
+
+    <span class="selected-value">
+      {{ value || placeholder }}
+    </span>
+
+    <svg
+      class="dropdown-arrow"
+      [class.arrow-open]="isOpen"
+      viewBox="0 0 10 6"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M1 1L5 5L9 1"
+        stroke="currentColor"
+        stroke-width="1.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+  </button>
+
+
+  <!-- Dropdown Options -->
+  @if (isOpen) {
+
+    <div class="dropdown-menu" role="listbox">
+
+      @for (option of options; track option) {
+
+        <button
+          type="button"
+          class="dropdown-option"
+          [class.option-selected]="value === option"
+          role="option"
+          [attr.aria-selected]="value === option"
+          (click)="selectOption(option)"
+        >
+          {{ option }}
+        </button>
+
+      }
+
+    </div>
+
+  }
+
+</div>

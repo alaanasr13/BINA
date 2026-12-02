@@ -1,0 +1,67 @@
+<app-registration-layout eyebrow="Organization setup" title="Invite your team"
+    subtitle="Add the people who will work with you. You can do this later.">
+
+    <form class="invite-form" [formGroup]="inviteForm" (ngSubmit)="sendInvitations()" novalidate>
+
+        <!-- Invitation Rows -->
+        <div class="invitations-list">
+
+            @for (invitation of invitations.controls; track $index; let i = $index) {
+
+            <div class="invitation-row" [formGroup]="invitation">
+
+                <!-- Email Field -->
+                <app-form-field label="Email" [inputId]="'invite-email-' + i">
+
+                    <div class="invite-fields">
+
+                        <input [id]="'invite-email-' + i" class="bina-input" type="email" formControlName="email"
+                            placeholder="name@company.com" autocomplete="off" />
+
+                        <!-- Role Selection -->
+                        <app-custom-dropdown class="invite-role" formControlName="role" [options]="roles"
+                            placeholder="Select role" />
+
+                    </div>
+
+                    @if (invitation.controls.email.touched && invitation.controls.email.invalid) {
+
+                    @if (invitation.controls.email.errors?.['required']) {
+                    <p class="field-error">Please enter an email address.</p>
+                    } @else if (invitation.controls.email.errors?.['email']) {
+                    <p class="field-error">Please enter a valid email address.</p>
+                    }
+
+                    }
+
+                </app-form-field>
+
+            </div>
+
+            }
+
+        </div>
+
+
+        <!-- Add Another Invitation -->
+        <button type="button" class="add-another" (click)="addInvitation()">
+            + Add another
+        </button>
+
+
+        <!-- Form Actions -->
+        <div class="invite-actions">
+
+            <button type="submit" class="bina-btn-primary">
+                Send invitations
+            </button>
+
+            <button type="button" class="bina-btn-secondary" (click)="skipForNow()">
+                Skip for now
+            </button>
+
+        </div>
+
+    </form>
+
+</app-registration-layout>

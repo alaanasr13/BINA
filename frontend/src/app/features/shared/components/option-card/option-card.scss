@@ -1,0 +1,68 @@
+:host {
+  display: block;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 1px solid #114C5C;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.option-card:hover {
+  background-color: #eff7f9;
+}
+
+.option-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background-color: var(--color-surface-accent, #e8f3f5);
+}
+
+.option-icon img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.option-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.option-description {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-description);
+}
+
+.option-arrow {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}

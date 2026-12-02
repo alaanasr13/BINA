@@ -1,0 +1,67 @@
+/* Invitation details box (valid state) */
+.invitation-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-subtle, #cbe6eb);
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.invitation-row {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.invitation-row dt {
+  margin: 0;
+  color: var(--color-text-description);
+}
+
+.invitation-row dt::after {
+  content: ' ·';
+}
+
+.invitation-row dd {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+/* Error box (invalid state) */
+.invitation-alert {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border: 1px solid #f5c2c3;
+  border-radius: 8px;
+  background-color: #fdeeee;
+}
+
+.invitation-alert-title {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #f23639;
+}
+
+.invitation-alert-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-description);
+}
+
+/* Buttons area (both states) */
+.invitation-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}

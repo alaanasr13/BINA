@@ -1,0 +1,106 @@
+
+<app-registration-layout
+  eyebrow="Organization account"
+  title="Set up your organization"
+  subtitle="You will be the Owner. You can invite your team next."
+>
+
+  <form
+    class="details-form"
+    [formGroup]="organizationForm"
+    (ngSubmit)="continueToPlans()"
+    novalidate
+  >
+
+    <!-- Organization Name -->
+    <app-form-field
+      label="Organization name"
+      inputId="organization-name"
+    >
+      <input
+        id="organization-name"
+        class="bina-input"
+        type="text"
+        formControlName="organizationName"
+        placeholder="Nile Engineering Consultants"
+      />
+    </app-form-field>
+
+
+    <!-- Organization Type -->
+    <app-form-field
+      label="Organization type"
+      inputId="organization-type"
+    >
+      <select
+        id="organization-type"
+        class="bina-input bina-select"
+        formControlName="organizationType"
+      >
+        <option value="" disabled>Select organization type</option>
+        <option value="Engineering Consultancy">Engineering Consultancy</option>
+        <option value="Construction Company">Construction Company</option>
+        <option value="Architecture Firm">Architecture Firm</option>
+        <option value="Engineering Contractor">Engineering Contractor</option>
+        <option value="Other">Other</option>
+      </select>
+    </app-form-field>
+
+
+    <!-- Company Size -->
+    <app-form-field
+      label="Company size"
+      inputId="company-size"
+    >
+      <select
+        id="company-size"
+        class="bina-input bina-select"
+        formControlName="companySize"
+      >
+        <option value="" disabled>Select company size</option>
+        <option value="1-10">1–10 people</option>
+        <option value="11-50">11–50 people</option>
+        <option value="51-200">51–200 people</option>
+        <option value="201-500">201–500 people</option>
+        <option value="500+">500+ people</option>
+      </select>
+    </app-form-field>
+
+
+    <!-- Business Email -->
+    <app-form-field
+      label="Business email"
+      inputId="business-email"
+    >
+      <input
+        id="business-email"
+        class="bina-input"
+        type="email"
+        formControlName="businessEmail"
+        placeholder="info@company.com"
+      />
+    </app-form-field>
+
+
+    <!-- Actions -->
+    <div class="details-actions">
+
+      <button
+        type="submit"
+        class="bina-btn-primary"
+      >
+        Continue to plans
+      </button>
+
+      <a
+        routerLink="/register"
+        class="details-back"
+      >
+        Back
+      </a>
+
+    </div>
+
+  </form>
+
+</app-registration-layout>

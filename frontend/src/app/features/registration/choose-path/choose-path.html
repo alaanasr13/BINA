@@ -1,0 +1,40 @@
+<app-registration-layout
+  eyebrow="Get started"
+  title="How will you use BINA?"
+  subtitle="Choose the option that fits how you work."
+>
+
+  <!-- Path Options -->
+  <div class="path-options">
+
+    <app-option-card
+      icon="/assets/registration/user.svg"
+      title="Create as Individual"
+      description="Work on your own projects"
+      link="/register/individual"
+    />
+
+    <app-option-card
+      icon="/assets/registration/organization.svg"
+      title="Create an Organization"
+      description="Engineering office or construction company"
+      link="/register/organization"
+    />
+
+    <app-option-card
+      icon="/assets/registration/key.svg"
+      title="Join an Organization"
+      description="Use an invitation from your company"
+      link="/join"
+    />
+
+  </div>
+
+
+  <!-- Sign In Link -->
+  <p class="path-footer">
+    Already have an account?
+    <a routerLink="/login">Sign in</a>
+  </p>
+
+</app-registration-layout>

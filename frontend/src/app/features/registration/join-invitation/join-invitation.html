@@ -1,0 +1,72 @@
+@if (validInvitation(); as invitation) {
+
+  <!-- Valid invitation: details and actions -->
+  <app-registration-layout
+    eyebrow="You're invited"
+    title="Join {{ invitation.organizationShortName }}"
+    subtitle="{{ invitation.inviterName }} invited you to their BINA organization."
+  >
+
+    <dl class="invitation-details">
+
+      <div class="invitation-row">
+        <dt>Organization</dt>
+        <dd>{{ invitation.organizationName }}</dd>
+      </div>
+
+      <div class="invitation-row">
+        <dt>Your role</dt>
+        <dd>{{ invitation.role }}</dd>
+      </div>
+
+      <div class="invitation-row">
+        <dt>Invited email</dt>
+        <dd>{{ invitation.invitedEmail }}</dd>
+      </div>
+
+    </dl>
+
+    <div class="invitation-actions">
+
+      <button
+        type="button"
+        class="bina-btn-primary"
+        (click)="acceptInvitation()"
+      >
+        Accept &amp; join
+      </button>
+
+      <a routerLink="/register" class="bina-btn-secondary">Decline</a>
+
+    </div>
+
+  </app-registration-layout>
+
+} @else {
+
+  <!-- Invalid invitation: error and actions -->
+  <app-registration-layout
+    eyebrow="Invitation"
+    title="This invitation can't be used"
+    subtitle="It may have expired or been cancelled."
+  >
+
+    <div class="invitation-alert" role="alert">
+      <p class="invitation-alert-title">{{ invalidMessage().title }}</p>
+      <p class="invitation-alert-text">{{ invalidMessage().text }}</p>
+    </div>
+
+    <div class="invitation-actions">
+
+      <a routerLink="/join" class="bina-btn-primary">Enter another code</a>
+
+      <!-- Change this to your real support email or route -->
+      <a href="mailto:support&#64;bina.app" class="bina-btn-secondary">
+        Contact support
+      </a>
+
+    </div>
+
+  </app-registration-layout>
+
+}

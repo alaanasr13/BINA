@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field-label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+/* Styles for the input and select placed inside this component.
+   They only apply under this component, so nothing else in the project changes. */
+:host ::ng-deep {
+
+  .bina-input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-border, #cfe3e8);
+    border-radius: 8px;
+    background-color: #f5fafb;
+    color: var(--color-text-primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    line-height: 1.2;
+    outline: none;
+  }
+
+  .bina-input::placeholder {
+    color: #737373;
+  }
+
+  .bina-input:focus {
+    border-color: var(--color-primary);
+  }
+
+  .bina-input.ng-invalid.ng-touched {
+    border-color: #f23639;
+  }
+
+  .bina-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23111111'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 10px 6px;
+    cursor: pointer;
+  }
+
+}

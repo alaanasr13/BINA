@@ -1,0 +1,107 @@
+
+:host {
+  display: block;
+}
+
+/* 1. Invitation Form */
+
+.invite-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* 2. Invitation Rows */
+
+.invitations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invitation-row {
+  width: 100%;
+}
+
+/* Email input + Role select */
+
+.invite-fields {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.invite-fields .bina-input {
+  min-width: 0;
+}
+
+.invite-fields input {
+  flex: 1;
+}
+
+.invite-fields app-custom-dropdown {
+  flex: 0 0 40%;
+}
+
+/* 3. Add Another */
+
+.add-another {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.add-another:hover {
+  text-decoration: underline;
+}
+
+/* 4. Validation */
+
+.field-error {
+  margin: 6px 0 0;
+  color: #f23639;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* 5. Form Actions */
+
+.invite-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* 6. Compact Layout */
+
+@media (max-height: 800px) {
+
+  .invitations-list {
+    gap: 16px;
+  }
+
+  .invite-fields .bina-input {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .add-another {
+    margin-top: 8px;
+  }
+
+  .invite-actions {
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+}

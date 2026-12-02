@@ -1,0 +1,70 @@
+<app-registration-layout
+  eyebrow="Individual account"
+  title="Tell us about your work"
+  subtitle="This helps us set up BINA for you."
+>
+
+  <form
+    class="details-form"
+    [formGroup]="detailsForm"
+    (ngSubmit)="continueToPlans()"
+    novalidate
+  >
+
+    <!-- Specialty -->
+    <app-form-field label="Specialty" inputId="specialty">
+      <select
+        id="specialty"
+        class="bina-input bina-select"
+        formControlName="specialty"
+      >
+        <option value="" disabled>Select your specialty</option>
+        <option value="Quantity surveying">Quantity surveying</option>
+        <option value="Architecture">Architecture</option>
+        <option value="Civil engineering">Civil engineering</option>
+        <option value="Structural engineering">Structural engineering</option>
+        <option value="MEP engineering">MEP engineering</option>
+        <option value="Project management">Project management</option>
+        <option value="Other">Other</option>
+      </select>
+    </app-form-field>
+
+
+    <!-- Job title -->
+    <app-form-field label="Job title" inputId="job-title">
+      <input
+        id="job-title"
+        class="bina-input"
+        type="text"
+        formControlName="jobTitle"
+        placeholder="Quantity Surveyor"
+      />
+    </app-form-field>
+
+
+    <!-- Country -->
+    <app-form-field label="Country" inputId="country">
+      <input
+        id="country"
+        class="bina-input"
+        type="text"
+        formControlName="country"
+        placeholder="Egypt"
+      />
+    </app-form-field>
+
+
+    <!-- Actions -->
+    <div class="details-actions">
+
+      <button type="submit" class="bina-btn-primary">
+        Continue to plans
+      </button>
+
+      <a routerLink="/register" class="details-back">Back</a>
+
+    </div>
+
+  </form>
+
+</app-registration-layout>

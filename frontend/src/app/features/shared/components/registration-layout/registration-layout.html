@@ -1,0 +1,25 @@
+<main class="registration-page">
+
+  <section class="registration-card">
+
+    <img
+      src="/assets/shared/BINA logo.svg"
+      alt="BINA"
+      class="registration-logo"
+    />
+
+    @if (eyebrow) {
+      <p class="registration-eyebrow">{{ eyebrow }}</p>
+    }
+
+    <h1 class="registration-title">{{ title }}</h1>
+
+    @if (subtitle) {
+      <p class="registration-subtitle">{{ subtitle }}</p>
+    }
+
+    <ng-content></ng-content>
+
+  </section>
+
+</main>

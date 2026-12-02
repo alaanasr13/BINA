@@ -1,0 +1,170 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   1. Dropdown Container
+========================================= */
+
+.dropdown {
+  position: relative;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* =========================================
+   2. Dropdown Trigger
+========================================= */
+
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+
+  box-sizing: border-box;
+  border: 1px solid var(--color-border, #cfe3e8);
+  border-radius: 8px;
+
+  background-color: #f5fafb;
+  color: var(--color-text-primary, #0d0d0d);
+
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.dropdown-trigger:hover,
+.dropdown-trigger.dropdown-open {
+  border-color: var(--color-primary, #114c5c);
+}
+
+.dropdown-trigger:focus-visible {
+  outline: 2px solid var(--color-primary, #114c5c);
+  outline-offset: 2px;
+}
+
+.dropdown-trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Selected Value */
+
+.selected-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Arrow */
+
+.dropdown-arrow {
+  flex-shrink: 0;
+  width: 10px;
+  height: 6px;
+  color: #111111;
+  transition: transform 150ms ease;
+}
+
+.dropdown-arrow.arrow-open {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   3. Dropdown Menu
+========================================= */
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+
+  padding: 4px;
+  box-sizing: border-box;
+
+  border: 1px solid #cbe6eb;
+  border-radius: 8px;
+
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(17, 76, 92, 0.12);
+}
+
+/* =========================================
+   4. Dropdown Options
+========================================= */
+
+.dropdown-option {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+
+  border: none;
+  border-radius: 5px;
+
+  background-color: #ffffff;
+  color: #0d0d0d;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+/* Hover Background */
+
+.dropdown-option:hover {
+  background-color: #e5fafb;
+  color: #114c5c;
+}
+
+/* Selected Option */
+
+.dropdown-option.option-selected {
+  background-color: #cbe6eb;
+  color: #114c5c;
+  font-weight: 500;
+}
+
+/* =========================================
+   5. Compact Layout
+========================================= */
+
+@media (max-height: 800px) {
+
+  .dropdown-trigger {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .dropdown-option {
+    min-height: 32px;
+  }
+
+}

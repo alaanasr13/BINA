@@ -1,0 +1,52 @@
+<app-registration-layout
+  eyebrow="Join an organization"
+  title="Enter your invitation"
+  subtitle="Paste the invitation link or code from your email."
+>
+
+  <form
+    class="invitation-form"
+    [formGroup]="invitationForm"
+    (ngSubmit)="continueToInvitation()"
+    novalidate
+  >
+
+    <!-- Invitation link or code -->
+    <app-form-field
+      label="Invitation link or code"
+      inputId="invitation-code"
+    >
+      <input
+        id="invitation-code"
+        class="bina-input"
+        type="text"
+        formControlName="invitationCode"
+        placeholder="bina.app/join/NX7-4K9-2QF"
+      />
+
+      @if (invitationCode.invalid && invitationCode.touched) {
+        <p class="field-error">Please enter your invitation link or code.</p>
+      }
+    </app-form-field>
+
+
+    <!-- Actions -->
+    <div class="invitation-actions">
+
+      <button type="submit" class="bina-btn-primary">
+        Continue
+      </button>
+
+      <a routerLink="/register" class="invitation-back">Back</a>
+
+    </div>
+
+  </form>
+
+
+  <!-- Help text -->
+  <p class="invitation-help">
+    No invitation? Ask your organization admin to invite you.
+  </p>
+
+</app-registration-layout>

@@ -11,6 +11,14 @@ import { CheckoutSingle } from './features/billing/pages/checkout-single/checkou
 import { PaymentProcessing } from './features/billing/pages/payment-processing/payment-processing';
 import { PaymentSuccess } from './features/billing/pages/payment-success/payment-success';
 import { PaymentFailed } from './features/billing/pages/payment-failed/payment-failed';
+import { ChoosePath } from './features/registration/choose-path/choose-path';
+import { IndividualDetails } from './features/registration/individual-details/individual-details';
+import { OrganizationDetails } from './features/registration/organization-details/organization-details';
+import { JoinCode } from './features/registration/join-code/join-code';
+import { JoinInvitation } from './features/registration/join-invitation/join-invitation';
+import { JoinCreatePassword } from './features/registration/join-create-password/join-create-password';
+import { InviteTeam } from './features/registration/invite-team/invite-team';
+
 
 // Auth Components
 import { Login } from './auth/login/login';
@@ -143,6 +151,39 @@ export const routes: Routes = [
 {
   path: 'payment-failed',
   component: PaymentFailed,
+},
+
+{ path: 'register', 
+  component: ChoosePath, 
+},
+
+{ path: 'register/individual',
+  component: IndividualDetails,
+},
+
+
+{
+  path: 'register/organization',
+  component: OrganizationDetails,
+},
+
+
+{ path: 'join', 
+  component: JoinCode 
+},
+
+{ path: 'join/invitation',
+  component: JoinInvitation
+},
+
+
+{ path: 'join/create-password',
+ component: JoinCreatePassword,
+
+},
+
+{ path: 'invite-team',
+ component: InviteTeam,
 },
 
 ];

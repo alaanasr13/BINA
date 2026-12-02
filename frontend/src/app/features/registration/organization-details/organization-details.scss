@@ -1,0 +1,41 @@
+
+/* =========================================
+   Organization Details Form
+========================================= */
+
+.details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================
+   Form Actions
+========================================= */
+
+.details-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Back Link */
+
+.details-back {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* =========================================
+   Compact Layout
+========================================= */
+
+@media (max-height: 800px) {
+  .details-form {
+    gap: 16px;
+  }
+}
