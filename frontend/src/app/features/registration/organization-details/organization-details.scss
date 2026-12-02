@@ -1,7 +1,5 @@
 
-/* =========================================
-   Organization Details Form
-========================================= */
+/*  Organization Details Form */
 
 .details-form {
   display: flex;
@@ -9,9 +7,7 @@
   gap: 20px;
 }
 
-/* =========================================
-   Form Actions
-========================================= */
+/* Form Actions */
 
 .details-actions {
   display: flex;
@@ -30,9 +26,7 @@
   text-decoration: none;
 }
 
-/* =========================================
-   Compact Layout
-========================================= */
+/* Compact Layout */
 
 @media (max-height: 800px) {
   .details-form {

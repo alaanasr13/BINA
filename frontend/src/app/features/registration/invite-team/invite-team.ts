@@ -24,17 +24,16 @@ import { CustomDropdown } from '../../shared/components/custom-dropdown/custom-d
 })
 export class InviteTeam {
 
-  // =========================================
+
   // 1. Dependencies
-  // =========================================
+
 
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
 
 
-  // =========================================
   // 2. Available Roles
-  // =========================================
+ 
 
   roles = [
     'QS (Viewer)',
@@ -45,10 +44,10 @@ export class InviteTeam {
   ];
 
 
-  // =========================================
+
   // 3. Create Invitation Form Group
   // Each row contains an email and a role
-  // =========================================
+
 
   private createInvitation() {
     return this.formBuilder.nonNullable.group({
@@ -67,10 +66,9 @@ export class InviteTeam {
   }
 
 
-  // =========================================
   // 4. Main Form
   // Start with two invitation rows
-  // =========================================
+
 
   inviteForm = this.formBuilder.nonNullable.group({
 
@@ -82,30 +80,28 @@ export class InviteTeam {
   });
 
 
-  // =========================================
+
   // 5. Invitations FormArray
   // Gives access to all invitation rows
-  // =========================================
+
 
   get invitations() {
     return this.inviteForm.controls.invitations;
   }
 
 
-  // =========================================
+
   // 6. Add Another Invitation
   // Adds a new empty row
-  // =========================================
+
 
   addInvitation(): void {
     this.invitations.push(this.createInvitation());
   }
 
 
-  // =========================================
   // 7. Send Invitations
   // Temporary navigation until API integration
-  // =========================================
 
   sendInvitations(): void {
 
@@ -123,10 +119,7 @@ export class InviteTeam {
 
   }
 
-
-  // =========================================
   // 8. Skip for Now
-  // =========================================
 
   skipForNow(): void {
     this.router.navigate(['/dashboard']);

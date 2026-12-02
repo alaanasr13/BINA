@@ -25,19 +25,17 @@ import { findInvitationByCode } from '../../shared/data/mock-invitations';
 })
 export class JoinCreatePassword {
 
-  // =========================================
   // 1. Dependencies
-  // =========================================
 
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
 
-  // =========================================
+
   // 2. Invitation Data
   // Get the invitation using the code in the URL
-  // =========================================
+
 
   private invitationCode =
     this.route.snapshot.queryParamMap.get('code') ?? '';
@@ -45,17 +43,15 @@ export class JoinCreatePassword {
   invitation = findInvitationByCode(this.invitationCode);
 
 
-  // =========================================
   // 3. Password Visibility
-  // =========================================
 
   showPassword = false;
   showConfirmPassword = false;
 
 
-  // =========================================
+
   // 4. Registration Form
-  // =========================================
+ 
 
   passwordForm = this.formBuilder.nonNullable.group({
 
@@ -80,9 +76,7 @@ export class JoinCreatePassword {
   });
 
 
-  // =========================================
   // 5. Form Controls
-  // =========================================
 
   get fullName() {
     return this.passwordForm.controls.fullName;
@@ -101,18 +95,17 @@ export class JoinCreatePassword {
   }
 
 
-  // =========================================
   // 6. Password Matching
-  // =========================================
+
 
   get passwordMismatch(): boolean {
     return this.password.value !== this.confirmPassword.value;
   }
 
 
-  // =========================================
+ 
   // 7. Join Organization
-  // =========================================
+  
 
   joinOrganization(): void {
 
