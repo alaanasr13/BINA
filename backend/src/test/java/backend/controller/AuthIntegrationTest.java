@@ -55,7 +55,9 @@ class AuthIntegrationTest {
         String email = uniqueEmail();
         register(email).andExpect(status().isCreated());
 
-        register(email.toUpperCase()).andExpect(status().isConflict());
+        register(email.toUpperCase())
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("EMAIL_ALREADY_REGISTERED"));
     }
 
     @Test
@@ -63,7 +65,9 @@ class AuthIntegrationTest {
         postJson("/auth/register", """
                 {"fullName": "", "email": "not-an-email", "password": "short"}
                 """)
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+                .andExpect(jsonPath("$.errors.length()").value(3));
     }
 
     @Test
@@ -82,7 +86,9 @@ class AuthIntegrationTest {
     void login_rejectsWrongPassword() throws Exception {
         String email = registerUser();
 
-        login(email, "WrongPassword1").andExpect(status().isUnauthorized());
+        login(email, "WrongPassword1")
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("INVALID_CREDENTIALS"));
     }
 
     @Test
@@ -92,7 +98,9 @@ class AuthIntegrationTest {
 
     @Test
     void protectedEndpoints_requireAuthentication() throws Exception {
-        mockMvc.perform(get("/users/me")).andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/users/me"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("UNAUTHORIZED"));
         mockMvc.perform(get("/projects")).andExpect(status().isUnauthorized());
     }
 
@@ -146,7 +154,9 @@ class AuthIntegrationTest {
 
     @Test
     void refresh_rejectsUnknownToken() throws Exception {
-        refresh("unknown-token").andExpect(status().isUnauthorized());
+        refresh("unknown-token")
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("INVALID_REFRESH_TOKEN"));
     }
 
     @Test

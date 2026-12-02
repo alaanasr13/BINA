@@ -1,56 +1,66 @@
 package backend.service;
 
 
+import backend.dto.PageResponseDto;
 import backend.dto.ProjectRequestDto;
 import backend.dto.ProjectResponseDto;
 import backend.entity.ProjectEntity;
 import backend.entity.ProjectStatus;
+import backend.exception.ApiException;
+import backend.exception.ErrorCode;
 import backend.mapper.ProjectMapper;
 import backend.repository.ProjectRepository;
+import backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 public class ProjectService  {
 
+    private static final Set<String> SORTABLE_PROPERTIES = Set.of(
+            "name", "city", "client", "status", "createdAt", "updatedAt", "startDate", "expectedFinishDate"
+    );
+
     @Autowired
     private  ProjectRepository repository;
 
     @Autowired
+    private  UserRepository userRepository;
+
+    @Autowired
     private  ProjectMapper mapper;
 
+    @Autowired
+    private DrawingService drawingService;
 
 
-    public ProjectResponseDto createProject(ProjectRequestDto request) {
+
+    public ProjectResponseDto createProject(Long ownerId, ProjectRequestDto request) {
 
         ProjectEntity project = mapper.toEntity(request);
+        project.setOwner(userRepository.getReferenceById(ownerId));
         ProjectEntity savedProject = repository.save(project);
         return mapper.toResponse(savedProject);
     }
 
 
-    public List<ProjectResponseDto> getProjects(){
-        return getProjects(null, null);
+    public PageResponseDto<ProjectResponseDto> getProjects(
+            Long ownerId, String search, ProjectStatus status, Pageable pageable) {
+
+        SortValidator.requireSortable(pageable.getSort(), SORTABLE_PROPERTIES);
+        return PageResponseDto.from(
+                repository.searchAndFilter(ownerId, search, status, pageable).map(mapper::toResponse));
     }
 
-    public List<ProjectResponseDto> getProjects(String search , ProjectStatus status) {
 
-        List<ProjectEntity> projects = repository.searchAndFilter(search, status);
-        return mapper.toResponseList(projects);
-    }
-
-
-    public ProjectResponseDto getProjectById(Long id) {
-        ProjectEntity project = repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                "Project not found"
-        ));
+    public ProjectResponseDto getProjectById(Long ownerId, Long id) {
+        ProjectEntity project = findProject(ownerId, id);
 
 
         return mapper.toResponse(project);
@@ -58,11 +68,8 @@ public class ProjectService  {
     }
 
 
-    public ProjectResponseDto updateProject(Long id, ProjectRequestDto request) {
-        ProjectEntity project = repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                "Project not found"
-        ));
+    public ProjectResponseDto updateProject(Long ownerId, Long id, ProjectRequestDto request) {
+        ProjectEntity project = findProject(ownerId, id);
 
         project.setName(request.getName());
         project.setType(request.getType());
@@ -84,11 +91,8 @@ public class ProjectService  {
 
 
 
-    public ProjectResponseDto archiveProject(Long id) {
-        ProjectEntity project = repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                "Project not found"
-                ));
+    public ProjectResponseDto archiveProject(Long ownerId, Long id) {
+        ProjectEntity project = findProject(ownerId, id);
 
 
         if (project.getStatus() == ProjectStatus.ARCHIVED) {
@@ -105,28 +109,23 @@ public class ProjectService  {
 
 
 
-    public void deleteProject(Long id) {
-        ProjectEntity project = repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Project not found"
-                ));
+    public void deleteProject(Long ownerId, Long id) {
+        ProjectEntity project = findProject(ownerId, id);
+        List<String> drawingFiles = drawingService.findStorageKeys(project.getId());
 
         repository.delete(project);
+        drawingService.deleteStoredFiles(drawingFiles);
     }
 
 
 
 
-    public ProjectResponseDto duplicateProject(Long id) {
-        ProjectEntity original = repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Project not found"
-                ));
+    public ProjectResponseDto duplicateProject(Long ownerId, Long id) {
+        ProjectEntity original = findProject(ownerId, id);
 
 
         ProjectEntity copy = new ProjectEntity();
+        copy.setOwner(original.getOwner());
 
         String name = original.getName();
         copy.setName(name.substring(0, Math.min(name.length(), 143)) + " (Copy)");
@@ -153,13 +152,9 @@ public class ProjectService  {
 
 
 
-    public  ProjectResponseDto changeProjectStatus(Long id, ProjectStatus status) {
+    public  ProjectResponseDto changeProjectStatus(Long ownerId, Long id, ProjectStatus status) {
 
-        ProjectEntity project = repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Project not found"
-                ));
+        ProjectEntity project = findProject(ownerId, id);
 
 
         project.setStatus(status);
@@ -168,4 +163,8 @@ public class ProjectService  {
         return mapper.toResponse(savedproject);
     }
 
+    private ProjectEntity findProject(Long ownerId, Long id) {
+        return repository.findByIdAndOwnerId(id, ownerId)
+                .orElseThrow(() -> new ApiException(ErrorCode.PROJECT_NOT_FOUND));
+    }
 }

@@ -7,17 +7,15 @@ import backend.entity.ProjectEntity;
 
 
 import org.mapstruct.Mapper;
-import org.springframework.stereotype.Component;
-
-import java.util.List;
+import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface ProjectMapper {
 
 
+    @Mapping(target = "owner", ignore = true)
     ProjectEntity toEntity(ProjectRequestDto request);
 
+    @Mapping(target = "ownerId", source = "owner.id")
     ProjectResponseDto toResponse(ProjectEntity entity);
-
-    List<ProjectResponseDto> toResponseList(List<ProjectEntity> entities);
 }

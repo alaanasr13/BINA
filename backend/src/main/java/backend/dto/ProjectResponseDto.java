@@ -15,6 +15,7 @@ public class ProjectResponseDto {
 
 
     private Long id;
+    private Long ownerId;
     private String name;
     private String type;
     private String city;

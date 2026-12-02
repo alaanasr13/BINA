@@ -78,7 +78,7 @@ docker compose -f infrastructure/compose.yaml up -d mysql   # DB only
 
 ## Backend Architecture
 
-Code is organized **by layer**, with one top-level package per layer for the whole app (base package `backend`). Do **not** create per-feature folders or extra `dto`/`service` packages: put new classes in the existing layer package.
+Code is organized **by  layer**, with one top-level package per layer for the whole app (base package `backend`). Do **not** create per-feature folders or extra `dto`/`service` packages: put new classes in the existing layer package.
 
 ```
 backend/
@@ -87,9 +87,10 @@ backend/
   entity/       JPA entities + enums
   mapper/       MapStruct interfaces
   repository/   JpaRepository, JPQL @Query for search/filter
-  service/      all @Service classes incl. JwtService, DatabaseUserDetailsService; throws ResponseStatusException(NOT_FOUND, ...)
-  security/     JwtAuthenticationFilter, JwtProperties, AuthenticatedUser, AccessToken, InvalidRefreshTokenException
-  config/       all @Configuration classes (SecurityConfig, ClockConfig)
+  service/      all @Service classes incl. JwtService, DatabaseUserDetailsService; throws ApiException(ErrorCode.XXX)
+  security/     JwtAuthenticationFilter, JwtProperties, AuthenticatedUser, AccessToken
+  exception/    ErrorCode, ApiException (+ subclasses like InvalidRefreshTokenException), GlobalExceptionHandler
+  config/       all @Configuration classes + properties (SecurityConfig, ClockConfig, StorageConfig, StorageProperties)
 ```
 
 Tests mirror the same packages (`src/test/java/backend/controller`, `.../repository`, …).
@@ -99,7 +100,7 @@ Tests mirror the same packages (`src/test/java/backend/controller`, `.../reposit
 | Method | Path | Action |
 |---|---|---|
 | POST | `/projects` | create (201) |
-| GET | `/projects?search=&status=` | list, search name/city/client, filter by status, newest first |
+| GET | `/projects?search=&status=&page=&size=&sort=` | paged list (`PageResponseDto`), search name/city/client, filter by status, default `createdAt,desc`, size 20 (max 100) |
 | GET | `/projects/{id}` | get one |
 | PUT | `/projects/{id}` | full update |
 | PATCH | `/projects/{id}/archive` | archive (idempotent) |
@@ -110,6 +111,8 @@ Tests mirror the same packages (`src/test/java/backend/controller`, `.../reposit
 `ProjectStatus`: `DRAFT`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED` (default `DRAFT`).
 `createdAt` and `updatedAt` are set by `@PrePersist` / `@PreUpdate`.
 
+**Ownership** ✅: every project has an `owner` (`owner_id` → `users`, `ON DELETE CASCADE`), set from the logged-in user on create and kept on duplicate. Every service method takes `ownerId` and loads projects with `findByIdAndOwnerId`; another user's project returns **404 `PROJECT_NOT_FOUND`** (never 403, so IDs don't leak). Sorting is allowed only on the properties in `ProjectService.SORTABLE_PROPERTIES`; anything else returns 400 `INVALID_SORT_PROPERTY`.
+
 ## API Roadmap
 
 Phases are ordered by dependency. **Phase 2 (reference data) can be built in parallel with Phases 3–4.** When you implement an endpoint, mark it ✅.
@@ -118,18 +121,18 @@ Phases are ordered by dependency. **Phase 2 (reference data) can be built in par
 
 - **Async jobs** (preprocessing, analysis, exports): `POST` returns `202 Accepted` with `{ jobId, status }`; the client polls `GET` (SSE later). Statuses: `QUEUED`, `RUNNING`, `SUCCEEDED`, `FAILED`.
 - **Calculation traces**: every computed value in a response carries a `traceId`; `GET /calculations/{traceId}` returns the breakdown.
-- **Lists**: Spring `Pageable` (`page`, `size`, `sort`).
-- **Errors**: one global `@RestControllerAdvice` → RFC 7807 `ProblemDetail`, with stable error codes (e.g. `INVALID_FORMAT`, `FILE_TOO_LARGE`, `UNIT_MISMATCH`, `MODEL_NOT_APPROVED`).
-- **Authorization**: every `/projects/{id}/…` route checks ownership or membership.
+- **Lists** ✅: Spring `Pageable` (`page`, `size`, `sort`) wrapped in `PageResponseDto` (`content`, `page`, `size`, `totalElements`, `totalPages`); never return Spring's `Page` directly. Whitelist sortable properties with `SortValidator.requireSortable`.
+- **Errors** ✅: `GlobalExceptionHandler` returns every error as RFC 7807 `ProblemDetail` (`application/problem+json`) with a stable `code` property; validation errors add `errors: [{field, message}]`. To raise a business error, add a constant to `ErrorCode` (status + default message) and `throw new ApiException(ErrorCode.X)`. Never use `ResponseStatusException`. Spring MVC errors get the HTTP status name as code (`BAD_REQUEST`, `NOT_FOUND`, `METHOD_NOT_ALLOWED`, ...); 401/403 from the security filter chain go through the same handler (`UNAUTHORIZED`, `FORBIDDEN`). Unexpected exceptions are logged and return `INTERNAL_ERROR` without internal details. Planned codes: `UNIT_MISMATCH`, `MODEL_NOT_APPROVED`.
+- **Authorization**: every `/projects/{id}/…` route checks ownership or membership (load through the owner, 404 if not theirs).
 - **i18n/RTL**: the UI is Arabic and English, so return error codes plus localized messages based on `Accept-Language`.
 
 ---
 
 ### Phase 0: Foundations (no business endpoints)
-- Global exception handler + `ProblemDetail`
-- Pagination/sorting
+- ✅ Global exception handler + `ProblemDetail`
+- ✅ Pagination/sorting
 - One URL prefix everywhere (decide on `/api/...` vs. none)
-- File storage abstraction (local disk in dev, S3-compatible later), used by drawings, logos and exports
+- ✅ File storage abstraction: `FileStorage` + `LocalFileStorage` (local disk). S3-compatible/MinIO implementation later; logos and exports will reuse it
 - Generic **async job** entity/service
 - **Calculation trace** model + service (`CalculationTrace` with ordered steps), used from Phase 5 onward
 - `AiAnalysisClient` interface + stub
@@ -147,34 +150,50 @@ Phases are ordered by dependency. **Phase 2 (reference data) can be built in par
 
 **Auth design** (`backend.security`, `backend.config.SecurityConfig`, and `AuthService`/`RefreshTokenService`/`JwtService` in `backend.service`): stateless Spring Security with a custom `JwtAuthenticationFilter` (no OAuth2 / resource-server). Tokens are created and verified with **jjwt** in `JwtService`. Access tokens are HS256 JWTs (15 min) signed with `JWT_SECRET` (≥ 32 bytes); `sub` = user id, plus `email` and `role` claims → `ROLE_*` authority. Refresh tokens are random 32-byte values stored only as SHA-256 hashes in `refresh_tokens` (7 days, rotated on every use). In controllers, get the current user with `@AuthenticationPrincipal AuthenticatedUser currentUser` → `currentUser.getId()`. Public routes are listed in `SecurityConfig`; everything else requires a Bearer token (otherwise 401). HTTP Basic is disabled. Tests get a JWT secret from the surefire config in `pom.xml`.
 
-**Projects gaps** vs. the plan: sort + pagination on `GET /projects`; `PATCH /projects/{id}` (partial update; currently `PUT`); `POST /projects/{id}/archive` + `/restore` (currently `PATCH …/archive`, no restore); project `owner_id`.
+**Projects gaps** vs. the plan: `PATCH /projects/{id}` (partial update; currently `PUT`); `POST /projects/{id}/archive` + `/restore` (currently `PATCH …/archive`, no restore).
 
 **Members** (optional, if teams are in scope): `GET/POST /projects/{id}/members`, `PATCH/DELETE /projects/{id}/members/{userId}`.
 
-### Phase 2: Reference data / catalog (seeded through Flyway, admin-editable)
-This is the "internal databases" that F3–F7 depend on.
+### Phase 2: Reference data / catalog ✅ (read-only; seeded through Flyway)
+This is the "internal databases" that F3–F7 depend on. Tables in `V7__create_reference_data.sql`, sample data in `V8__seed_reference_data.sql` (every row's source says *sample / to be verified*). Change the data with **new** migrations, never by editing V8.
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/materials` | material catalog (filter by category) |
-| GET | `/materials/{id}` | material + unit |
-| GET | `/materials/{id}/prices` | unit price(s) in EGP (F4) |
-| GET | `/materials/{id}/carbon-factors` | kg CO₂e per unit + data source (F5) |
-| GET | `/materials/{id}/alternatives` | compatible alternatives (F7) |
-| GET | `/construction-rules` | element type → material, consumption rate, unit, formula, opening deductions (F3) |
-| GET | `/tile-types` | supported tile sizes/types + default grout (F6) |
-| POST/PATCH/DELETE | same resources | admin maintenance (requires an admin role) |
+| Method | Path | Purpose | Status |
+|---|---|---|---|
+| GET | `/materials?category=&search=&page=&size=&sort=` | paged active materials, search name/code, default `name,asc`; sortable: name, code, category, unit | ✅ |
+| GET | `/materials/{id}` | material + `currentPrice` + `currentCarbonFactor` | ✅ |
+| GET | `/materials/{id}/prices` | price history, newest first, `current` flag (F4) | ✅ |
+| GET | `/materials/{id}/carbon-factors` | carbon factor history + data source, `current` flag (F5) | ✅ |
+| GET | `/materials/{id}/alternatives` | compatible alternatives (F7) | ✅ |
+| GET | `/construction-rules?elementType=&classification=` | rules (F3), unpaged | ✅ |
+| GET | `/tile-types` | tile sizes + default grout + `rotatable` (F6), unpaged | ✅ |
+| POST/PATCH/DELETE | same resources | admin maintenance (`ADMIN` role); deferred until the team decides who maintains the data | planned |
 
-### Phase 3: Drawings — upload & preprocessing (F1)
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/projects/{id}/drawings` | multipart upload + optional notes (floor level, unit, focus/ignore); validates format (PDF/PNG/JPG/DWG/DXF, TIFF?) and size (≤ 50 MB) |
-| GET | `/projects/{id}/drawings` | list |
-| GET | `/drawings/{id}` | metadata: name, size, page count, detected scale, status (`UPLOADED → PREPROCESSING → READY / FAILED`) |
-| GET | `/drawings/{id}/preview` | processed canvas / page image |
-| DELETE | `/drawings/{id}` | delete the drawing + files |
+**Reference data rules**
+- `materials.code` (e.g. `RED_BRICK`) is the stable identifier; look materials up with `MaterialRepository.findByCode`.
+- **Units are explicit everywhere** (`MeasurementUnit`: PIECE, BAG, M, M2, M3, KG, TON, LITER). Prices and carbon factors are stored in the material's unit; alternatives must share the material's unit. `ReferenceDataSeedTest` enforces this.
+- **Prices and carbon factors keep history** (`effective_from`). The current one is the newest with `effective_from <= today`; use `MaterialService.findCurrentPrice(materialId, date)` / `findCurrentCarbonFactor(materialId, date)` in F4/F5 and store the id of the row actually used in the trace.
+- **Alternatives are directional** (`material_alternatives`, one row per direction, a material can't be its own alternative).
+- **Construction rules** = `classification` (the element's label in the verified model, e.g. `BRICK_WALL_25CM`) × `material` × `measure` (AREA/LENGTH/VOLUME/COUNT) × `consumption_rate` (material units per measure unit) × `waste_percent` × `deduct_openings`. One classification has one row per material it consumes. No formulas are stored as text; F3 applies `measure → deduct openings → × rate → × (1 + waste%)` in code.
+- `tile_types` is one-to-one with a `TILE` material; `rotatable` is derived (length ≠ width).
+- Small fixed lists (rules, tile types) are unpaged; the catalog (`/materials`) is paged. Validate sort fields with `SortValidator.requireSortable`.
 
-Preprocessing (deskew, denoise, DPI normalization) runs asynchronously, probably in the AI/processing service. When it reaches `READY`, it can trigger analysis.
+### Phase 3: Drawings — upload (F1) ✅ (PDF only, local disk)
+| Method | Path | Purpose | Status |
+|---|---|---|---|
+| POST | `/projects/{projectId}/drawings` | `multipart/form-data`: part `file` + optional fields `floorLevel`, `measurementUnit` (M/CM/MM), `notes` → 201 | ✅ |
+| GET | `/projects/{projectId}/drawings?page=&size=&sort=` | paged list, default `createdAt,desc`; sortable: createdAt, originalFileName, sizeBytes, pageCount | ✅ |
+| GET | `/drawings/{id}` | metadata: name, size, page count, notes, status | ✅ |
+| GET | `/drawings/{id}/file` | download the original file (`Content-Disposition: attachment`, UTF-8 file name) | ✅ |
+| DELETE | `/drawings/{id}` | delete the row, then the stored file (204) | ✅ |
+| GET | `/drawings/{id}/preview` | processed canvas from the AI service | Phase 4 |
+
+**Drawing rules**
+- **PDF only** for the MVP (matches the AI contract v0.2). Checks, in order: empty → `EMPTY_FILE`; size > `bina.storage.max-file-size` (50 MB) → `FILE_TOO_LARGE` (413); extension not `.pdf` or content doesn't start with `%PDF-` → `INVALID_FORMAT`; PDFBox can't open it (damaged, password-protected, 0 pages) → `CORRUPTED_FILE` (422). Spring's multipart limit also maps to `FILE_TOO_LARGE`.
+- `pageCount` comes from **Apache PDFBox**; a SHA-256 checksum is stored for every file.
+- Files are stored through the `FileStorage` interface (`LocalFileStorage` today, root = `STORAGE_ROOT`, default `./storage`, git-ignored). The DB keeps only metadata + `storage_key` (`drawings/{projectId}/{uuid}.pdf`); the user's file name is **never** used in the path. `LocalFileStorage` rejects keys that escape the root.
+- Ownership: drawings are loaded with `findByIdAndProjectOwnerId` → another user's drawing is **404 `DRAWING_NOT_FOUND`**.
+- Deleting a drawing or a project deletes the DB rows first, then the files (`DrawingService.deleteStoredFiles` logs and continues if a file can't be removed). Duplicating a project does **not** copy drawings.
+- `DrawingStatus` currently has only `UPLOADED`; Phase 4 adds the analysis statuses with a new migration. Preprocessing (deskew, denoise, DPI) is done by the AI service as the first stage of analysis.
 
 ### Phase 4: AI analysis, clarification & review (F2)
 | Method | Path | Purpose |
@@ -263,7 +282,7 @@ Sections: summary, BOQ, cost, tile waste, sustainability, what-if comparisons, t
 ### Open questions
 - What is the API contract with the AI service (sync vs. async callback/queue, request/response schema)? Who does preprocessing?
 - Is TIFF accepted (the spec is inconsistent)?
-- Who maintains reference data (prices, carbon factors, rules)? Is there an admin role?
+- Who maintains reference data (prices, carbon factors, rules)? Real values to replace the V8 samples? How is the first `ADMIN` user created?
 - Are teams/members in scope, and are company profiles shared between users?
 - Is tracking (in reports and Phase 12) specified anywhere? It isn't in FEATURES.md.
 

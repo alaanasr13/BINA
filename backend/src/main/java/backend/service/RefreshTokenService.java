@@ -3,7 +3,7 @@ package backend.service;
 import backend.entity.RefreshTokenEntity;
 import backend.entity.UserEntity;
 import backend.repository.RefreshTokenRepository;
-import backend.security.InvalidRefreshTokenException;
+import backend.exception.InvalidRefreshTokenException;
 import backend.security.JwtProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

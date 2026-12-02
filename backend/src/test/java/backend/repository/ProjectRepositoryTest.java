@@ -3,9 +3,11 @@ package backend.repository;
 
 import backend.entity.ProjectEntity;
 import backend.entity.ProjectStatus;
+import backend.entity.UserEntity;
 
 import jakarta.persistence.EntityManager;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -17,6 +19,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.mysql.MySQLContainer;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -31,15 +34,29 @@ class ProjectRepositoryTest {
             new MySQLContainer("mysql:8.4");
 
     private final ProjectRepository repository;
+    private final UserRepository userRepository;
     private final EntityManager entityManager;
+
+    private UserEntity owner;
 
     @Autowired
     ProjectRepositoryTest(
             ProjectRepository repository,
+            UserRepository userRepository,
             EntityManager entityManager
     ) {
         this.repository = repository;
+        this.userRepository = userRepository;
         this.entityManager = entityManager;
+    }
+
+    @BeforeEach
+    void createOwner() {
+        owner = new UserEntity();
+        owner.setFullName("Project Owner");
+        owner.setEmail("owner-" + UUID.randomUUID() + "@bina.test");
+        owner.setPasswordHash("{noop}unused");
+        userRepository.saveAndFlush(owner);
     }
 
     @Test
@@ -47,6 +64,8 @@ class ProjectRepositoryTest {
 
         // Arrange
         ProjectEntity project = new ProjectEntity();
+
+        project.setOwner(owner);
 
         project.setName("New Capital Hospital");
         project.setType("Hospital");
@@ -92,6 +111,8 @@ class ProjectRepositoryTest {
 
         // Arrange
         ProjectEntity project = new ProjectEntity();
+
+        project.setOwner(owner);
 
         project.setName("Original Project");
         project.setType("Residential");
