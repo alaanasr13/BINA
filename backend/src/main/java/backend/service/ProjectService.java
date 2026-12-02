@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -34,6 +35,9 @@ public class ProjectService  {
 
     @Autowired
     private  ProjectMapper mapper;
+
+    @Autowired
+    private DrawingService drawingService;
 
 
 
@@ -107,8 +111,10 @@ public class ProjectService  {
 
     public void deleteProject(Long ownerId, Long id) {
         ProjectEntity project = findProject(ownerId, id);
+        List<String> drawingFiles = drawingService.findStorageKeys(project.getId());
 
         repository.delete(project);
+        drawingService.deleteStoredFiles(drawingFiles);
     }
 
 

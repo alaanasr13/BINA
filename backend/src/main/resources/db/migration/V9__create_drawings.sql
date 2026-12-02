@@ -1,0 +1,22 @@
+CREATE TABLE drawings (
+    id                 BIGINT        NOT NULL AUTO_INCREMENT,
+    project_id         BIGINT        NOT NULL,
+    original_file_name VARCHAR(255)  NOT NULL,
+    content_type       VARCHAR(100)  NOT NULL,
+    size_bytes         BIGINT        NOT NULL,
+    page_count         INT           NOT NULL,
+    storage_key        VARCHAR(255)  NOT NULL,
+    checksum_sha256    CHAR(64)      NOT NULL,
+    floor_level        VARCHAR(50)   NULL,
+    measurement_unit   ENUM('M', 'CM', 'MM') NULL,
+    notes              VARCHAR(1000) NULL,
+    status             ENUM('UPLOADED') NOT NULL,
+    created_at         DATETIME(6)   NOT NULL,
+    updated_at         DATETIME(6)   NOT NULL,
+    PRIMARY KEY (id),
+    INDEX idx_drawings_project_created_at (project_id, created_at),
+    CONSTRAINT uk_drawings_storage_key UNIQUE (storage_key),
+    CONSTRAINT ck_drawings_size_positive CHECK (size_bytes > 0),
+    CONSTRAINT ck_drawings_page_count_positive CHECK (page_count > 0),
+    CONSTRAINT fk_drawings_project FOREIGN KEY (project_id) REFERENCES projects (id) ON DELETE CASCADE
+);
