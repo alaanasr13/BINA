@@ -1,0 +1,69 @@
+<main class="auth-page">
+
+  <!-- Left Side: Branding Panel (3 slides, they change every 5 seconds) -->
+  <section class="auth-hero">
+
+    <div class="hero-slides">
+
+      <!-- Slide 1 -->
+      <div class="hero-slide" [class.active]="activeIndex() === 0" [attr.aria-hidden]="activeIndex() !== 0">
+
+        <div class="hero-content">
+          <h2>From drawings to smarter decisions.</h2>
+          <p>AI-powered quantity takeoff, cost estimation and project tracking, all in one workspace.</p>
+        </div>
+
+        <div class="hero-visual hero-visual--1">
+          <img class="hero-image-main" src="/assets/auth/pic1.png" alt="" />
+          <img class="hero-image-secondary" src="/assets/auth/pic2.png" alt="" />
+        </div>
+
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide" [class.active]="activeIndex() === 1" [attr.aria-hidden]="activeIndex() !== 1">
+
+        <div class="hero-content">
+          <h2>Know your quantities. Control your costs.</h2>
+          <p>Turn validated drawings into detailed quantities, material breakdowns and cost estimates.</p>
+        </div>
+
+        <div class="hero-visual hero-visual--2">
+          <img class="hero-image-main" src="/assets/auth/pic1_2.png" alt="" />
+          <img class="hero-image-secondary" src="/assets/auth/pic2_2.png" alt="" />
+          <img class="hero-image-tertiary" src="/assets/auth/pic3_2.png" alt="" />
+        </div>
+
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide" [class.active]="activeIndex() === 2" [attr.aria-hidden]="activeIndex() !== 2">
+
+        <div class="hero-content">
+          <h2>Explore scenarios. Build with confidence.</h2>
+          <p>Compare alternatives, reduce material waste, and track progress from planning to execution.</p>
+        </div>
+
+        <div class="hero-visual hero-visual--3">
+          <img class="hero-image-main" src="/assets/auth/pic1_3.png" alt="" />
+          <img class="hero-image-secondary" src="/assets/auth/pic2_3.png" alt="" />
+          <img class="hero-image-tertiary" src="/assets/auth/pic3_3.png" alt="" />
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- White glow under the images -->
+    <div class="hero-glow"></div>
+
+    <div class="hero-decoration"></div>
+
+  </section>
+
+  <!-- Right Side: Page Content -->
+  <section class="auth-content" (focusin)="stopSlider()" (focusout)="startSlider()">
+    <ng-content></ng-content>
+  </section>
+
+</main>

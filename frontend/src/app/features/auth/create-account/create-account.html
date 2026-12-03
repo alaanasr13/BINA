@@ -1,0 +1,121 @@
+<app-auth-layout heroTitle="From drawings to smarter decisions."
+    heroDescription="AI-powered quantity takeoff, cost estimation and project tracking, all in one workspace."
+    heroImage="/assets/auth/pic1.png" secondaryHeroImage="/assets/auth/pic2.png">
+
+    <div class="create-account-content">
+
+        <!-- BINA Logo -->
+        <img src="/assets/shared/BINA logo.svg" alt="BINA" class="bina-logo" />
+
+        <!-- Workspace Label -->
+        <p class="workspace-label">CREATE YOUR WORKSPACE</p>
+
+        <!-- Heading -->
+        <div class="create-account-heading">
+            <h1>Create your account</h1>
+
+            <p>
+                Join a growing community of engineering and construction professionals.
+            </p>
+        </div>
+
+        <!-- Create Account Form -->
+        <form [formGroup]="createForm" (ngSubmit)="onSubmit()" novalidate>
+
+            <!-- Email already registered -->
+            @if (emailTaken()) {
+            <div class="form-alert" role="alert">
+                <p class="form-alert-title">This email is already registered</p>
+                <p class="form-alert-text">
+                    Sign in to your existing account, or reset your password if you've forgotten it.
+                </p>
+            </div>
+            }
+
+            <!-- Full name -->
+            <app-auth-form-field inputId="full-name" label="Full name" icon="user"
+                placeholder="Your full name" autocomplete="name"
+                [control]="createForm.controls.fullName"
+                [invalid]="showError('fullName')"
+                [errorText]="showError('fullName') ? 'Enter your full name.' : ''" />
+
+            <!-- Work email -->
+            <app-auth-form-field inputId="email" label="Work email" type="email" icon="email"
+                placeholder="name@company.com" autocomplete="email"
+                [control]="createForm.controls.email"
+                [invalid]="showError('email') || emailTaken()"
+                [errorText]="showError('email') ? 'Enter a valid email, like name@company.com.' : ''" />
+
+            <!-- Password -->
+            <app-auth-form-field inputId="password" label="Password" type="password" icon="lock"
+                placeholder="Enter your password" autocomplete="new-password"
+                [control]="createForm.controls.password"
+                [invalid]="showError('password')"
+                [errorText]="showError('password') ? 'Use 8+ characters, one letter and one number.' : ''">
+
+                <!-- Strength label (after typing) -->
+                @if (passwordStrength() !== 'none') {
+                <p class="password-strength" [class.strong]="passwordStrength() === 'strong'">
+                    {{ passwordStrength() === 'strong' ? 'Strong password' : 'Weak password' }}
+                </p>
+                }
+
+                <!-- Rules -->
+                <ul class="password-rules">
+                    @for (rule of passwordRules(); track rule.label) {
+                    <li [class.met]="rule.met" [class.unmet]="!rule.met && passwordStrength() !== 'none'">
+                        <span class="rule-mark" aria-hidden="true">{{
+                            rule.met ? '✓' : (passwordStrength() === 'none' ? '○' : '×')
+                        }}</span>
+                        {{ rule.label }}
+                    </li>
+                    }
+                </ul>
+
+            </app-auth-form-field>
+
+            <!-- Confirm password -->
+            <app-auth-form-field inputId="confirm-password" label="Confirm password" type="password"
+                icon="lock" placeholder="Repeat your password" autocomplete="new-password"
+                [control]="createForm.controls.confirmPassword"
+                [invalid]="showError('confirmPassword')"
+                [errorText]="showError('confirmPassword') ? 'Passwords don\'t match. Re-enter your password.' : ''" />
+
+            <!-- Terms -->
+            <div class="terms-group">
+
+                <label class="terms" [class.has-error]="showError('acceptTerms')">
+
+                    <input type="checkbox" formControlName="acceptTerms" />
+
+                    <span>
+                        I agree to the
+                        <a routerLink="/terms">Terms of Service</a>
+                        and
+                        <a routerLink="/privacy">Privacy Policy</a>.
+                    </span>
+
+                </label>
+
+                @if (showError('acceptTerms')) {
+                <small class="field-error">Please agree to continue.</small>
+                }
+
+            </div>
+
+            <!-- Create account button -->
+            <button type="submit" class="create-account-button" [disabled]="isSubmitting()">
+                {{ isSubmitting() ? 'Creating account...' : 'Create account' }}
+            </button>
+
+        </form>
+
+        <!-- Sign in link -->
+        <p class="sign-in-link">
+            Already have an account?
+            <a routerLink="/sign-in">Sign in</a>
+        </p>
+
+    </div>
+
+</app-auth-layout>

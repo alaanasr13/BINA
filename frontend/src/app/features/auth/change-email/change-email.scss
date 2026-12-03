@@ -1,0 +1,175 @@
+/* =========================================
+   1. Content, Logo, Heading
+========================================= */
+
+.change-email-content {
+  width: 100%;
+  max-width: 535px;
+
+  display: flex;
+  flex-direction: column;
+
+  font-family: 'Poppins', sans-serif;
+  color: #0d0d0d;
+}
+
+.bina-logo {
+  display: block;
+  align-self: flex-start;
+  height: 36px;
+  width: auto;
+
+  margin-bottom: 48px;
+
+  object-fit: contain;
+  object-position: left center;
+}
+
+.workspace-label {
+  margin: 0 0 4px;
+
+  color: #115362;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.change-email-heading {
+  margin-bottom: 24px;
+}
+
+.change-email-heading h1 {
+  margin: 0 0 4px;
+
+  color: #111111;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.change-email-heading p {
+  margin: 0;
+
+  color: #404040;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* =========================================
+   2. Form
+========================================= */
+
+.change-email-content form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================
+   3. Current Email Box
+========================================= */
+
+.current-email-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  padding: 10px 12px;
+  box-sizing: border-box;
+
+  border: 1px solid #cbe6eb;
+  border-radius: 8px;
+
+  background-color: #f5fafb;
+}
+
+.current-email-label {
+  color: #115362;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.current-email-value {
+  overflow: hidden;
+
+  color: #404040;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================
+   4. Send Button
+========================================= */
+
+.send-button {
+  width: 100%;
+  height: 48px;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: #115362;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.send-button:hover {
+  background-color: #0d414d;
+}
+
+.send-button:disabled {
+  border: 1px solid #115362;
+
+  background-color: #cbe6eb;
+  color: #115362;
+
+  cursor: not-allowed;
+}
+
+/* =========================================
+   5. Cancel Link
+========================================= */
+
+.cancel-link {
+  align-self: flex-start;
+
+  color: #115362;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cancel-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   6. Responsive
+========================================= */
+
+@media (max-width: 500px) {
+  .bina-logo {
+    margin-bottom: 26px;
+  }
+
+  .change-email-heading h1 {
+    font-size: 22px;
+  }
+
+  .change-email-content form {
+    gap: 16px;
+  }
+}

@@ -1,0 +1,59 @@
+<div class="form-group">
+
+  <!-- Label (+ optional link on the right, like "Forgot password?") -->
+  <div class="label-row">
+    <label [attr.for]="inputId">{{ label }}</label>
+    <ng-content select="[labelAction]"></ng-content>
+  </div>
+
+  <div class="input-wrapper" [class.has-error]="invalid">
+
+    @switch (icon) {
+    @case ('email') {
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </svg>
+    }
+    @case ('lock') {
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+    }
+    @case ('user') {
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" />
+      <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+    }
+    }
+
+    <input [id]="inputId" [type]="inputType" [formControl]="control" [placeholder]="placeholder"
+      [attr.autocomplete]="autocomplete" />
+
+    @if (type === 'password') {
+    <button type="button" class="password-toggle" (click)="togglePasswordVisibility()"
+      [attr.aria-label]="isPasswordVisible() ? 'Hide password' : 'Show password'">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor"
+          stroke-width="1.5" />
+        <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5" />
+        @if (isPasswordVisible()) {
+        <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        }
+      </svg>
+    </button>
+    }
+
+  </div>
+
+  @if (errorText) {
+  <small class="field-error">{{ errorText }}</small>
+  }
+
+  <!-- Extra content from the page (password strength and rules) -->
+  <ng-content></ng-content>
+
+</div>

@@ -1,0 +1,122 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.form-group {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+label {
+  color: #222222;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* =========================================
+   Input Wrapper
+========================================= */
+
+.input-wrapper {
+  width: 100%;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  border: 1px solid #cbe6eb;
+  border-radius: 8px;
+
+  background-color: #f5fafb;
+  color: #115362;
+
+  transition: border-color 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #115362;
+}
+
+.input-wrapper > svg {
+  flex: 0 0 16px;
+
+  width: 16px;
+  height: 16px;
+}
+
+.input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+
+  padding: 0;
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #222222;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.input-wrapper input::placeholder {
+  color: #737373;
+  opacity: 1;
+}
+
+.password-toggle {
+  width: 22px;
+  height: 24px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 0;
+  border: none;
+
+  background: transparent;
+  color: #115362;
+
+  cursor: pointer;
+}
+
+.password-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* =========================================
+   Errors
+========================================= */
+
+.input-wrapper.has-error,
+.input-wrapper.has-error:focus-within {
+  border-color: #d93036;
+  box-shadow: 0 0 0 3px rgba(217, 48, 54, 0.15);
+}
+
+.input-wrapper.has-error .password-toggle {
+  color: #d93036;
+}
+
+.field-error {
+  color: #d93036;
+  font-size: 11px;
+  line-height: 1.4;
+}

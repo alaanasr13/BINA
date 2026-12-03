@@ -1,0 +1,360 @@
+/* =========================================
+   1. Content, Logo, Heading
+========================================= */
+
+.recovery-content {
+  width: 100%;
+  max-width: 535px;
+
+  display: flex;
+  flex-direction: column;
+
+  font-family: 'Poppins', sans-serif;
+  color: #0d0d0d;
+}
+
+.bina-logo {
+  display: block;
+  align-self: flex-start;
+  height: 36px;
+  width: auto;
+
+  margin-bottom: 48px;
+
+  object-fit: contain;
+  object-position: left center;
+}
+
+.workspace-label {
+  margin: 0 0 4px;
+
+  color: #115362;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.recovery-heading {
+  margin-bottom: 24px;
+}
+
+.recovery-heading h1 {
+  margin: 0 0 4px;
+
+  color: #111111;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.recovery-heading p {
+  margin: 0;
+
+  color: #404040;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* =========================================
+   2. Form
+========================================= */
+
+.recovery-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* =========================================
+   3. Email Box
+========================================= */
+
+.email-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 12px 16px;
+  box-sizing: border-box;
+
+  border-radius: 8px;
+  background-color: #edf2f3;
+}
+
+.email-box-text {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.email-box-label {
+  color: #737373;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.email-box-value {
+  overflow: hidden;
+
+  color: #111111;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.change-email {
+  flex-shrink: 0;
+
+  color: #115362;
+  font-size: 10px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.change-email:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   4. Code Boxes
+========================================= */
+
+.code-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.code-label {
+  color: #222222;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.code-inputs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.code-box {
+  width: 100%;
+  height: 72px;
+
+  padding: 0;
+  box-sizing: border-box;
+
+  border: 1px solid #cbe6eb;
+  border-radius: 8px;
+  outline: none;
+
+  background-color: #f5fafb;
+  color: #111111;
+
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 500;
+  text-align: center;
+
+  transition: border-color 0.2s ease;
+}
+
+/* Filled boxes get the dark border (Code entered state) */
+.code-box.filled {
+  border-color: #115362;
+  background-color: #ffffff;
+}
+
+.code-box:focus {
+  border-color: #115362;
+  background-color: #ffffff;
+}
+
+.code-box.has-error,
+.code-box.has-error:focus {
+  border-color: #d93036;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(217, 48, 54, 0.15);
+}
+
+/* Temporary lockout: boxes are disabled */
+.code-box:disabled {
+  border-color: #b9cdd2;
+  background-color: #edf2f3;
+  color: #737373;
+
+  cursor: not-allowed;
+}
+
+/* =========================================
+   5. Alerts
+========================================= */
+
+.form-alert {
+  padding: 10px 12px;
+  box-sizing: border-box;
+
+  border: 1px solid #f5c2c3;
+  border-radius: 8px;
+
+  background-color: #fdeeee;
+}
+
+.form-alert-title {
+  margin: 0 0 2px;
+
+  color: #d93036;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.form-alert-text {
+  margin: 0;
+
+  color: #404040;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Light alert: new code requested and temporary lockout */
+.form-alert-info {
+  border-color: #8baeb6;
+  background-color: #f5fafb;
+}
+
+.form-alert-info .form-alert-title {
+  color: #115362;
+}
+
+/* =========================================
+   6. Notes Under The Boxes
+========================================= */
+
+.code-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.code-note {
+  margin: 0;
+
+  color: #404040;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.resend-note {
+  margin: 0 0 0 auto;
+
+  color: #737373;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.resend-link {
+  padding: 0;
+  border: none;
+
+  background: transparent;
+  color: #115362;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.resend-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   7. Actions
+========================================= */
+
+.recovery-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recovery-button {
+  width: 100%;
+  height: 48px;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: #115362;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.recovery-button:hover {
+  background-color: #0d414d;
+}
+
+.recovery-button:disabled {
+  border: 1px solid #b9cdd2;
+
+  background-color: #dce8ea;
+  color: #115362;
+
+  cursor: not-allowed;
+}
+
+.back-to-sign-in {
+  align-self: flex-start;
+
+  color: #115362;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-to-sign-in:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   8. Responsive
+========================================= */
+
+@media (max-width: 500px) {
+  .bina-logo {
+    margin-bottom: 26px;
+  }
+
+  .recovery-heading h1 {
+    font-size: 22px;
+  }
+
+  .code-inputs {
+    gap: 8px;
+  }
+
+  .code-box {
+    height: 56px;
+    font-size: 20px;
+  }
+}

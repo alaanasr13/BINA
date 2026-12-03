@@ -1,0 +1,163 @@
+<app-auth-layout heroTitle="From drawings to smarter decisions."
+    heroDescription="AI-powered quantity takeoff, cost estimation and project tracking, all in one workspace."
+    heroImage="/assets/auth/pic1.png" secondaryHeroImage="/assets/auth/pic2.png">
+
+    @if (view() === 'google-redirecting') {
+
+    <!-- Google redirect screen -->
+    <div class="sign-in-content">
+
+        <!-- BINA Logo -->
+        <img src="/assets/shared/BINA logo.svg" alt="BINA" class="bina-logo" />
+
+        <div class="redirecting" role="status" aria-live="polite">
+
+            <span class="redirect-spinner" aria-hidden="true"></span>
+
+            <p class="redirect-eyebrow">SECURE SIGN IN</p>
+
+            <h1 class="redirect-title">Redirecting to Google…</h1>
+
+            <p class="redirect-description">
+                You're being redirected to Google to sign in securely.
+                We never see or store your Google password.
+            </p>
+
+            <div class="form-alert form-alert-info redirect-status">
+                <p class="form-alert-title">Opening secure sign-in</p>
+                <p class="form-alert-text">Please wait while we connect you to Google.</p>
+            </div>
+
+            <p class="redirect-note">
+                New to BINA? You'll choose a workspace after sign-in.
+                Returning users go to their last-used workspace.
+            </p>
+
+            <button type="button" class="back-to-sign-in" (click)="cancelGoogleRedirect()">
+                Cancel and return
+            </button>
+
+        </div>
+
+    </div>
+
+    } @else {
+
+    <div class="sign-in-content">
+
+        <!-- BINA Logo -->
+        <img src="/assets/shared/BINA logo.svg" alt="BINA" class="bina-logo" />
+
+        <!-- Workspace Label -->
+        <p class="workspace-label">BINA WORKSPACE</p>
+
+        <!-- Heading -->
+        <div class="sign-in-heading">
+            <h1>Welcome back</h1>
+
+            <p>
+                {{ view() === 'google-link'
+                ? 'Sign in to your existing account to link Google securely.'
+                : 'Sign in to your workspace and continue building with clarity.' }}
+            </p>
+        </div>
+
+        <!-- Sign In Form -->
+        <form [formGroup]="signInForm" (ngSubmit)="onSubmit()" novalidate>
+
+            <!-- Alert (errors, Google link message) -->
+            @if (alertMessage(); as message) {
+            <div class="form-alert" [class.form-alert-error]="message.tone === 'error'"
+                [class.form-alert-info]="message.tone === 'info'" role="alert">
+                <p class="form-alert-title">{{ message.title }}</p>
+                <p class="form-alert-text">{{ message.text }}</p>
+            </div>
+            }
+
+            <!-- Email -->
+            <app-auth-form-field inputId="email" label="Email" type="email" icon="email"
+                placeholder="Your Email" autocomplete="email"
+                [control]="signInForm.controls.email"
+                [invalid]="error() === 'incorrect-credentials'"
+                [errorText]="emailError" />
+
+            <!-- Password -->
+            <app-auth-form-field inputId="password" label="Password" type="password" icon="lock"
+                placeholder="Enter your password" autocomplete="current-password"
+                [control]="signInForm.controls.password"
+                [invalid]="error() === 'incorrect-credentials'"
+                [errorText]="passwordError">
+
+                <a labelAction routerLink="/forget-password" class="forgot-link">
+                    Forgot password?
+                </a>
+
+            </app-auth-form-field>
+
+            <!-- Keep Me Signed In / Loading status -->
+            @if (isSubmitting()) {
+
+            <div class="submitting-status" role="status" aria-live="polite">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Checking your details. Please wait.</span>
+            </div>
+
+            } @else {
+
+            <label class="remember-me">
+
+                <input type="checkbox" formControlName="rememberMe" />
+
+                <span>Keep me signed in</span>
+
+            </label>
+
+            }
+
+            <!-- Main Button (Sign in / Try again / Resend verification / Sign in and link Google) -->
+            <button type="submit" class="sign-in-button" [disabled]="isSubmitting()">
+                {{ submitLabel() }}
+            </button>
+
+            <!-- Back to sign in (email not verified only) -->
+            @if (error() === 'email-not-verified') {
+            <button type="button" class="back-to-sign-in" (click)="backToSignIn()">
+                Back to sign in
+            </button>
+            }
+
+        </form>
+
+        <!-- Divider -->
+        <div class="divider">
+            <span></span>
+            <p>OR</p>
+            <span></span>
+        </div>
+
+        <!-- Google Sign In -->
+        <button type="button" class="google-button" (click)="signInWithGoogle()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4"
+                    d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.81z" />
+                <path fill="#34A853"
+                    d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.94H1.28v3.1A12 12 0 0 0 12 24z" />
+                <path fill="#FBBC05"
+                    d="M5.29 14.3A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.39-2.3v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.4l4.01-3.1z" />
+                <path fill="#EA4335"
+                    d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.6l4.01 3.1C6.23 6.86 8.88 4.75 12 4.75z" />
+            </svg>
+            {{ error() === 'google-cancelled' ? 'Try Google again' : 'Continue with Google' }}
+        </button>
+
+        <!-- Create Account -->
+        <p class="create-account">
+            Don't have an account?
+            <a routerLink="/create-account">Create an account</a>
+        </p>
+
+    </div>
+
+    }
+
+</app-auth-layout>

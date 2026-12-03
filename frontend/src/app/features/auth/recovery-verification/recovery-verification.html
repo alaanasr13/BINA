@@ -1,0 +1,111 @@
+<app-auth-layout heroTitle="From drawings to smarter decisions."
+    heroDescription="AI-powered quantity takeoff, cost estimation and project tracking, all in one workspace."
+    heroImage="/assets/auth/pic1.png" secondaryHeroImage="/assets/auth/pic2.png">
+
+    <div class="recovery-content">
+
+        <!-- BINA Logo -->
+        <img src="/assets/shared/BINA logo.svg" alt="BINA" class="bina-logo" />
+
+        <!-- Label -->
+        <p class="workspace-label">PASSWORD RECOVERY</p>
+
+        <!-- Heading -->
+        <div class="recovery-heading">
+            <h1>Enter the verification code</h1>
+
+            <p>Enter the 6-digit code to reset your password.</p>
+        </div>
+
+        <form class="recovery-form" (submit)="$event.preventDefault(); onSubmit()" novalidate>
+
+            <!-- Info alert (new code requested / temporary lockout) -->
+            @if (infoAlert(); as info) {
+            <div class="form-alert form-alert-info" role="status">
+                <p class="form-alert-title">{{ info.title }}</p>
+                <p class="form-alert-text">{{ info.text }}</p>
+            </div>
+            }
+
+            <!-- Email address -->
+            <div class="email-box">
+
+                <div class="email-box-text">
+                    <span class="email-box-label">Email address</span>
+                    <span class="email-box-value">{{ email }}</span>
+                </div>
+
+                <a routerLink="/forget-password" class="change-email">Change email</a>
+
+            </div>
+
+            <!-- Verification code -->
+            <div class="code-group">
+
+                <span class="code-label" id="code-label">Verification code</span>
+
+                <div class="code-inputs" role="group" aria-labelledby="code-label" (paste)="onPaste($event)">
+                    @for (index of codeIndexes; track index) {
+                    <input #codeInput class="code-box" [class.filled]="digits()[index]"
+                        [class.has-error]="status() === 'incorrect' || status() === 'expired'"
+                        type="text" inputmode="numeric" maxlength="1"
+                        [attr.autocomplete]="index === 0 ? 'one-time-code' : 'off'"
+                        [attr.aria-label]="'Digit ' + (index + 1)"
+                        [attr.aria-invalid]="status() === 'incorrect' || status() === 'expired'"
+                        [disabled]="status() === 'lockout'"
+                        [value]="digits()[index]" (input)="onDigitInput(index, $event)"
+                        (keydown)="onKeydown(index, $event)" (focus)="$any($event.target).select()" />
+                    }
+                </div>
+
+                <!-- Error alert (incorrect code, expired code, too many attempts) -->
+                @if (alertMessage(); as message) {
+                <div class="form-alert" role="alert">
+                    <p class="form-alert-title">{{ message.title }}</p>
+                    <p class="form-alert-text">{{ message.text }}</p>
+                </div>
+                }
+
+                <!-- Notes under the boxes -->
+                <div class="code-footer">
+
+                    <!-- Left: new code note -->
+                    <p class="code-note">
+                        @if (resent()) {
+                        New code requested. Check your inbox and spam folder.
+                        }
+                    </p>
+
+                    <!-- Right: resend countdown / link -->
+                    <p class="resend-note">
+                        @if (status() === 'lockout') {
+                        Resend available after the temporary lockout.
+                        } @else if (status() === 'expired') {
+                        You can request a new code now.
+                        } @else if (secondsLeft() > 0) {
+                        Resend code in {{ countdownText() }}
+                        } @else {
+                        <button type="button" class="resend-link" (click)="resendCode()">Resend code</button>
+                        }
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="recovery-actions">
+
+                <button type="submit" class="recovery-button" [disabled]="isSubmitDisabled()">
+                    {{ submitLabel() }}
+                </button>
+
+                <a routerLink="/sign-in" class="back-to-sign-in">Back to sign in</a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</app-auth-layout>

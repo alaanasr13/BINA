@@ -1,0 +1,50 @@
+<app-auth-layout heroTitle="From drawings to smarter decisions."
+    heroDescription="AI-powered quantity takeoff, cost estimation and project tracking, all in one workspace."
+    heroImage="/assets/auth/pic1.png" secondaryHeroImage="/assets/auth/pic2.png">
+
+    <div class="change-email-content">
+
+        <!-- BINA Logo -->
+        <img src="/assets/shared/BINA logo.svg" alt="BINA" class="bina-logo" />
+
+        <!-- Label -->
+        <p class="workspace-label">SECURE VERIFICATION</p>
+
+        <!-- Heading -->
+        <div class="change-email-heading">
+            <h1>Change your email</h1>
+
+            <p>We'll send a new verification code to your replacement email address.</p>
+        </div>
+
+        <!-- Change Email Form -->
+        <form [formGroup]="changeForm" (ngSubmit)="onSubmit()" novalidate>
+
+            <!-- Current email -->
+            <div class="current-email-box">
+                <span class="current-email-label">Current email</span>
+                <span class="current-email-value">{{ currentEmail }}</span>
+            </div>
+
+            <!-- New email -->
+            <app-auth-form-field inputId="new-email" label="New email address" type="email" icon="email"
+                placeholder="sara.ahmed@company.com" autocomplete="email"
+                [control]="changeForm.controls.newEmail"
+                [invalid]="newEmailError !== ''"
+                [errorText]="newEmailError" />
+
+            <!-- Send new code button -->
+            <button type="submit" class="send-button" [disabled]="isSubmitting()">
+                {{ isSubmitting() ? 'Sending...' : 'Send new code' }}
+            </button>
+
+            <!-- Cancel -->
+            <a [routerLink]="['/verify-email']" [queryParams]="{ email: currentEmail }" class="cancel-link">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</app-auth-layout>

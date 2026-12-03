@@ -1,0 +1,117 @@
+<app-auth-layout heroTitle="From drawings to smarter decisions."
+    heroDescription="AI-powered quantity takeoff, cost estimation and project tracking, all in one workspace."
+    heroImage="/assets/auth/pic1.png" secondaryHeroImage="/assets/auth/pic2.png">
+
+    <div class="verify-content">
+
+        <!-- BINA Logo -->
+        <img src="/assets/shared/BINA logo.svg" alt="BINA" class="bina-logo" />
+
+        @if (isVerified()) {
+
+        <!-- Account verified -->
+        <div class="verified" role="status">
+
+            <span class="verified-ring" aria-hidden="true">
+                <span class="verified-circle">
+                    <img src="/assets/auth/verified-check.svg" alt="" />
+                </span>
+            </span>
+
+            <p class="verified-eyebrow">WELCOME TO BINA</p>
+
+            <h1 class="verified-title">You're all set!</h1>
+
+            <p class="verified-text">
+                Your account has been verified successfully. Welcome to a clearer way to build.
+            </p>
+
+            <button type="button" class="verify-button" (click)="continueToWorkspace()">
+                Choose workspace
+            </button>
+
+        </div>
+
+        } @else {
+
+        <!-- Label -->
+        <p class="workspace-label">SECURE VERIFICATION</p>
+
+        <!-- Heading -->
+        <div class="verify-heading">
+            <h1>Verify your email</h1>
+
+            <p>We've sent a 6-digit verification code to your email address.</p>
+        </div>
+
+        <form class="verify-form" (submit)="$event.preventDefault(); onSubmit()" novalidate>
+
+            <!-- Email address -->
+            <div class="email-box">
+
+                <div class="email-box-text">
+                    <span class="email-box-label">Email address</span>
+                    <span class="email-box-value">{{ email }}</span>
+                </div>
+
+                <a routerLink="/change-email" [queryParams]="{ email: email }" class="change-email">Change email</a>
+
+            </div>
+
+
+            <!-- Verification code -->
+            <div class="code-group">
+
+                <span class="code-label" id="code-label">Verification code</span>
+
+                <div class="code-inputs" role="group" aria-labelledby="code-label" (paste)="onPaste($event)">
+                    @for (index of codeIndexes; track index) {
+                    <input #codeInput class="code-box" [class.filled]="digits()[index]"
+                        [class.has-error]="status() !== 'idle'" type="text" inputmode="numeric" maxlength="1"
+                        [attr.autocomplete]="index === 0 ? 'one-time-code' : 'off'"
+                        [attr.aria-label]="'Digit ' + (index + 1)" [attr.aria-invalid]="status() !== 'idle'"
+                        [value]="digits()[index]" (input)="onDigitInput(index, $event)"
+                        (keydown)="onKeydown(index, $event)" (focus)="$any($event.target).select()" />
+                    }
+                </div>
+
+                <!-- Error alert (incorrect or expired code) -->
+                @if (alertMessage(); as message) {
+                <div class="form-alert" role="alert">
+                    <p class="form-alert-title">{{ message.title }}</p>
+                    <p class="form-alert-text">{{ message.text }}</p>
+                </div>
+                }
+
+                <!-- Resend note -->
+                <p class="resend-note">
+                    @if (status() === 'expired') {
+                    You can request a new code now.
+                    } @else if (secondsLeft() > 0) {
+                    Resend code in {{ countdownText() }}
+                    } @else {
+                    <button type="button" class="resend-link" (click)="resendCode()">Resend code</button>
+                    }
+                </p>
+
+            </div>
+
+
+            <!-- Actions -->
+            <div class="verify-actions">
+
+                <button type="submit" class="verify-button" [disabled]="isSubmitDisabled()">
+                    {{ submitLabel() }}
+                </button>
+
+                <a routerLink="/login" class="back-to-sign-in">Back to sign in</a>
+
+            </div>
+
+        </form>
+
+        }
+
+    </div>
+
+</app-auth-layout>

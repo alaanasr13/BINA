@@ -21,15 +21,14 @@ import { InviteTeam } from './features/registration/invite-team/invite-team';
 
 
 // Auth Components
-import { Login } from './auth/login/login';
-import { CreateAccount } from './auth/create-account/create-account';
-import { ChangeEmail } from './auth/change-email/change-email';
-import { ForgetPassword } from './auth/forget-password/forget-password';
-import { NewPassword } from './auth/new-password/new-password';
-import { PassUpdated } from './auth/pass-updated/pass-updated';
-import { Redirect } from './auth/redirect/redirect';
-import { VerfiedSuccess } from './auth/verfied-success/verfied-success';
-import { VerifyEmail } from './auth/verify-email/verify-email';
+import { SignIn } from './features/auth/sign-in/sign-in';
+import { CreateAccount } from './features/auth/create-account/create-account';
+import { ChangeEmail } from './features/auth/change-email/change-email';
+import { ForgetPassword } from './features/auth/forget-password/forget-password';
+import { RecoveryVerification } from './features/auth/recovery-verification/recovery-verification';
+import { NewPassword } from './features/auth/new-password/new-password';
+import { PassUpdated } from './features/auth/pass-updated/pass-updated';
+import { VerifyEmail } from './features/auth/verify-email/verify-email';
 import { Workspace } from './workspace/workspace';
 import { Projects } from './features/projects/projects';
 import { NewProject } from './features/new-project/new-project';
@@ -72,13 +71,14 @@ export const routes: Routes = [
     ],
   },
 
+
   {
-    path: 'login',
-    component: Login,
+    path: 'sign-in',
+    component: SignIn,
   },
   {
     path: 'create-account',
-    component: CreateAccount,
+    component: CreateAccount
   },
   {
     path: 'change-email',
@@ -89,6 +89,10 @@ export const routes: Routes = [
     component: ForgetPassword,
   },
   {
+    path: 'recovery-verification',
+    component: RecoveryVerification
+  },
+  {
     path: 'new-password',
     component: NewPassword,
   },
@@ -97,16 +101,8 @@ export const routes: Routes = [
     component: PassUpdated,
   },
   {
-    path: 'redirect',
-    component: Redirect,
-  },
-  {
-    path: 'verfied-success',
-    component: VerfiedSuccess,
-  },
-  {
     path: 'verify-email',
-    component: VerifyEmail,
+    component: VerifyEmail
   },
   {
     path: 'workspace',
@@ -119,72 +115,78 @@ export const routes: Routes = [
   },
 
   {
-  path: 'organization-plans',
-  component: OrganizationPlans,
-},
+    path: 'organization-plans',
+    component: OrganizationPlans,
+  },
 
-{
-  path: 'enterprise-contact',
-  component: EnterpriseContact,
-},
+  {
+    path: 'enterprise-contact',
+    component: EnterpriseContact,
+  },
 
-{
-  path: 'checkout-subscription',
-  component: CheckoutSubscription,
-},
+  {
+    path: 'checkout-subscription',
+    component: CheckoutSubscription,
+  },
 
-{
-  path: 'checkout-single',
-  component: CheckoutSingle,
-},
+  {
+    path: 'checkout-single',
+    component: CheckoutSingle,
+  },
 
-{
-  path: 'payment-processing',
-  component: PaymentProcessing,
-},
+  {
+    path: 'payment-processing',
+    component: PaymentProcessing,
+  },
 
-{
-  path: 'payment-success',
-  component: PaymentSuccess,
-},
+  {
+    path: 'payment-success',
+    component: PaymentSuccess,
+  },
 
-{
-  path: 'payment-failed',
-  component: PaymentFailed,
-},
+  {
+    path: 'payment-failed',
+    component: PaymentFailed,
+  },
 
-{ path: 'register', 
-  component: ChoosePath, 
-},
+  {
+    path: 'register',
+    component: ChoosePath,
+  },
 
-{ path: 'register/individual',
-  component: IndividualDetails,
-},
-
-
-{
-  path: 'register/organization',
-  component: OrganizationDetails,
-},
+  {
+    path: 'register/individual',
+    component: IndividualDetails,
+  },
 
 
-{ path: 'join', 
-  component: JoinCode 
-},
-
-{ path: 'join/invitation',
-  component: JoinInvitation
-},
+  {
+    path: 'register/organization',
+    component: OrganizationDetails,
+  },
 
 
-{ path: 'join/create-password',
- component: JoinCreatePassword,
+  {
+    path: 'join',
+    component: JoinCode
+  },
 
-},
+  {
+    path: 'join/invitation',
+    component: JoinInvitation
+  },
 
-{ path: 'invite-team',
- component: InviteTeam,
-},
+
+  {
+    path: 'join/create-password',
+    component: JoinCreatePassword,
+
+  },
+
+  {
+    path: 'invite-team',
+    component: InviteTeam,
+  },
 
 ];
 
