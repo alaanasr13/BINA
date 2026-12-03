@@ -1,0 +1,131 @@
+<div class="upload-layout">
+  <section class="upload-area">
+    <div
+      class="upload-box"
+      [class.dragging]="isDragging"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
+      <div class="upload-content">
+        <img src="/assets/upload-drawings/upload.svg" alt="" />
+
+        <h2>Drag & Drop your files here</h2>
+
+        <p>or</p>
+
+        <input
+          #fileInput
+          type="file"
+          accept=".pdf"
+          multiple
+          (change)="onFileSelected($event)"
+          hidden
+        />
+
+        <button
+          type="button"
+          class="browse-button"
+          (click)="fileInput.click()"
+        >
+          <img src="/assets/upload-drawings/browse.svg" alt="" />
+          <span>Browse Files</span>
+        </button>
+
+        @if (fileError) {
+          <span class="file-error" role="alert">{{ fileError }}</span>
+        }
+      </div>
+
+      <div class="supported-formats">
+        <span>Supported Formats:</span>
+        <span class="format-label">PDF</span>
+      </div>
+    </div>
+
+    <div class="upload-info">
+      <img src="/assets/upload-drawings/info.svg" alt="" />
+
+      <p>
+        Larger files may take a few moments to process.
+      </p>
+    </div>
+  </section>
+
+  <aside class="files-preview" [class.has-file]="selectedFiles().length > 0">
+    @if (selectedFiles().length > 0) {
+      <h3 class="files-count">
+        {{ selectedFiles().length }}
+        {{ selectedFiles().length === 1 ? 'file' : 'files' }}
+      </h3>
+
+      @for (item of selectedFiles(); track item.id) {
+        <div class="file-card">
+          <div class="file-row">
+            <div class="file-icon">
+              <img src="/assets/upload-drawings/file.svg" alt="" />
+            </div>
+
+            <div class="file-details">
+              <p class="file-name">{{ item.file.name }}</p>
+              <p class="file-size">
+                {{ (item.file.size / (1024 * 1024)).toFixed(2) }} MB
+              </p>
+            </div>
+
+
+            <button
+              type="button"
+              class="remove-file"
+              aria-label="Remove file"
+              (click)="removeFile(item.id)"
+            >
+              &times;
+            </button>
+          </div>
+
+          @if (item.isUploading) {
+            <div class="upload-progress">
+              <div class="progress-track">
+                <div
+                  class="progress-fill"
+                  [style.width.%]="item.progress"
+                ></div>
+              </div>
+
+              <span class="progress-text">{{ item.progress }}%</span>
+            </div>
+          }
+        </div>
+      }
+
+
+
+      <div class="analysis-action">
+        <div class="analysis-info">
+          <img src="/assets/upload-drawings/analysis-info.svg" alt="" />
+          <p>Analysis starts once at least one file is uploaded.</p>
+        </div>
+
+        <button type="button" class="analysis-button" disabled>
+          <span>Start analysis</span>
+          <img src="/assets/upload-drawings/arrow.svg" alt="" />
+        </button>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <img src="/assets/upload-drawings/no-files.png" alt="" />
+
+        <div class="empty-state-text">
+          <h3>No Files uploaded yet</h3>
+
+          <p>
+            Once you upload your drawings,
+            they will appear here with a preview
+            and file details.
+          </p>
+        </div>
+      </div>
+    }
+  </aside>
+</div>
