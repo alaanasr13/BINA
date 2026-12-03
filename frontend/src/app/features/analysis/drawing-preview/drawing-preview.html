@@ -1,0 +1,22 @@
+<div class="drawing-preview">
+  <svg class="progress-ring" viewBox="0 0 666 666" aria-hidden="true">
+    <circle class="ring-track" cx="333" cy="333" [attr.r]="radius" />
+    <circle
+      class="ring-progress"
+      cx="333"
+      cy="333"
+      [attr.r]="radius"
+      [attr.stroke-dasharray]="circumference"
+      [attr.stroke-dashoffset]="dashOffset()"
+    />
+  </svg>
+
+  <div class="drawing-frame">
+    <span class="file-badge">PDF</span>
+    <img
+      class="drawing-image"
+      [src]="imageSrc()"
+      alt="Preview of the uploaded architectural drawing"
+    />
+  </div>
+</div>

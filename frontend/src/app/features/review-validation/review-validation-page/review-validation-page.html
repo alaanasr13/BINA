@@ -1,0 +1,9 @@
+<div class="review-layout">
+  <app-drawing-viewer
+    originalSrc="/assets/analysis/floor-plan.png"
+    analysisSrc="/assets/analysis/floor-plan.png"
+    [room]="room"
+  />
+
+  <app-ai-questions-panel (confirmed)="goToTakeoff()" />
+</div>

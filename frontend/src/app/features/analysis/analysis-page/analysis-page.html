@@ -1,0 +1,19 @@
+<div class="analysis-layout">
+  <div class="analysis-main">
+    <app-drawing-preview
+      imageSrc="/assets/analysis/floor-plan.png"
+      [progress]="progress()"
+    />
+
+    <app-preprocessing-card [completedSteps]="completedSteps()" />
+  </div>
+
+  <div class="analysis-info">
+    <img src="/assets/upload-drawings/info.svg" alt="" />
+
+    <p>
+      The AI will automatically detect and extract key elements from your
+      drawings, including walls, doors, windows, rooms, dimensions and more.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="step" [class.done]="status() === 'done'" [class.last]="isLast()">
+  <div class="step-marker">
+    @if (status() === 'pending') {
+      <img src="/assets/analysis/pending.svg" alt="" />
+    }
+  </div>
+
+  <div class="step-text">
+    <h4 class="step-title">{{ title() }}</h4>
+    <p class="step-description">{{ description() }}</p>
+  </div>
+</div>

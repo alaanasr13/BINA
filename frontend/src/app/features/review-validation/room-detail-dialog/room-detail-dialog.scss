@@ -1,0 +1,167 @@
+:host {
+  display: contents;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.dialog {
+  width: min(1426px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: clamp(24px, 5vh, 60px) clamp(24px, 3vw, 40px);
+  box-sizing: border-box;
+  border-radius: 8px;
+  background-color: var(--color-input-bg);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.room-name {
+  margin: 0;
+  font-size: clamp(20px, 3.4vh, 32px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.edit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 10px 24px 10px 16px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-button img {
+  display: block;
+}
+
+/* عرض الرسمة بيتحدد بارتفاع الشاشة: الحد الأقصى 686px زي فيجما */
+.plan {
+  display: grid;
+  grid-template-columns: auto minmax(0, min(686px, 52vh)) auto;
+  gap: clamp(16px, 2.8vh, 28px);
+  justify-content: center;
+  margin-top: clamp(16px, 3vh, 32px);
+}
+
+.plan-image {
+  grid-column: 2;
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dim {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3.2vh, 32px);
+  color: var(--color-text-primary);
+}
+
+.dim::before,
+.dim::after {
+  content: '';
+  flex: 1;
+  background-color: var(--color-text-primary);
+}
+
+.dim-label {
+  font-size: clamp(18px, 3.4vh, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dim-h::before,
+.dim-h::after {
+  height: 1px;
+}
+
+.dim-top {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.dim-bottom {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.dim-v {
+  flex-direction: column;
+}
+
+.dim-v::before,
+.dim-v::after {
+  width: 1px;
+}
+
+.dim-v .dim-label {
+  writing-mode: vertical-rl;
+}
+
+.dim-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.dim-left .dim-label {
+  transform: rotate(180deg);
+}
+
+.dim-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.4vh, 24px);
+  margin: clamp(24px, 4.8vh, 48px) 0 0;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(24px, 4vh, 40px);
+  font-size: clamp(18px, 3.4vh, 32px);
+  line-height: 1.2;
+}
+
+.stat dt {
+  margin: 0;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.stat dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}

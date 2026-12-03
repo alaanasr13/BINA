@@ -1,0 +1,43 @@
+<div class="backdrop" (click)="onBackdropClick($event)">
+  <section class="dialog" role="dialog" aria-modal="true" [attr.aria-label]="room().name">
+    <header class="dialog-header">
+      <h2 class="room-name">{{ room().name }}</h2>
+
+      <button type="button" class="edit-button" (click)="edit.emit()">
+        <img src="/assets/review-validation/edit.svg" alt="" />
+        <span>Edit</span>
+      </button>
+    </header>
+
+    <div class="plan">
+      <div class="dim dim-h dim-top">
+        <span class="dim-label">{{ room().width }}</span>
+      </div>
+
+      <div class="dim dim-v dim-left">
+        <span class="dim-label">{{ room().length }}</span>
+      </div>
+
+      <img class="plan-image" [src]="room().imageSrc" [alt]="room().name + ' drawing'" />
+
+      <div class="dim dim-v dim-right">
+        <span class="dim-label">{{ room().length }}</span>
+      </div>
+
+      <div class="dim dim-h dim-bottom">
+        <span class="dim-label">{{ room().width }}</span>
+      </div>
+    </div>
+
+    <dl class="stats">
+      <div class="stat">
+        <dt>Confidence</dt>
+        <dd>{{ room().confidence }}%</dd>
+      </div>
+      <div class="stat">
+        <dt>Area</dt>
+        <dd>{{ room().area }}</dd>
+      </div>
+    </dl>
+  </section>
+</div>

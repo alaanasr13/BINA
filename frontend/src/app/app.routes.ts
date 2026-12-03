@@ -13,8 +13,8 @@ import { PaymentSuccess } from './features/billing/pages/payment-success/payment
 import { PaymentFailed } from './features/billing/pages/payment-failed/payment-failed';
 import { ProjectLayout } from './layouts/project-layout/project-layout';
 import { UploadDrawings } from './features/upload-drawings/upload-drawings';
-import { Analysis } from './features/analysis/analysis';
-import { ReviewValidation } from './features/review-validation/review-validation';
+import { AnalysisPage } from './features/analysis/analysis-page/analysis-page';
+import { ReviewValidationPage } from './features/review-validation/review-validation-page/review-validation-page';
 import { Takeoff } from './features/takeoff/takeoff';
 import { Cost } from './features/cost/cost';
 import { Optimization } from './features/optimization/optimization';
@@ -78,8 +78,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'upload', pathMatch: 'full' },
       { path: 'upload', component: UploadDrawings },
-      { path: 'analysis', component: Analysis },
-      { path: 'review-validation', component: ReviewValidation },
+      { path: 'analysis', component: AnalysisPage },
+      { path: 'review-validation', component: ReviewValidationPage },
       { path: 'takeoff', component: Takeoff },
       { path: 'cost', component: Cost },
       { path: 'optimization', component: Optimization },

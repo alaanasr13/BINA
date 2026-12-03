@@ -1,0 +1,63 @@
+<section class="drawing-viewer">
+    <div class="viewer-toolbar">
+        <div class="viewer-tabs" role="tablist">
+            <button type="button" role="tab" class="tab-button" [class.active]="activeTab() === 'original'"
+                [attr.aria-selected]="activeTab() === 'original'" (click)="activeTab.set('original')">
+                <img src="/assets/review-validation/drawing.svg" alt="" />
+                <span>Original Drawing</span>
+            </button>
+
+            <button type="button" role="tab" class="tab-button" [class.active]="activeTab() === 'ai'"
+                [attr.aria-selected]="activeTab() === 'ai'" (click)="activeTab.set('ai')">
+                <img src="/assets/review-validation/ai.svg" alt="" />
+                <span>AI Analysis</span>
+            </button>
+        </div>
+
+        <button type="button" class="expand-button" aria-label="Expand drawing" aria-haspopup="dialog"
+            (click)="expanded.set(true)">
+            <img src="/assets/review-validation/scaling.svg" alt="" />
+        </button>
+    </div>
+
+    <div class="viewer-canvas">
+        <div class="drawing-scroll">
+            <img class="drawing-image" [style.--zoom]="zoom() / 100"
+                [src]="activeTab() === 'ai' ? analysisSrc() : originalSrc()" alt="Architectural drawing" />
+        </div>
+
+        <div class="zoom" #zoomBox>
+            @if (zoomMenuOpen()) {
+            <div class="zoom-menu" role="menu">
+                <button type="button" role="menuitem" class="zoom-item" [disabled]="!canZoomIn()" (click)="zoomIn()">
+                    Zoom in
+                </button>
+                <button type="button" role="menuitem" class="zoom-item" [disabled]="!canZoomOut()" (click)="zoomOut()">
+                    Zoom out
+                </button>
+
+                <hr class="zoom-divider" />
+
+                @for (level of zoomLevels; track level) {
+                <button type="button" role="menuitemradio" class="zoom-item" [class.selected]="zoom() === level"
+                    [attr.aria-checked]="zoom() === level" (click)="setZoom(level)">
+                    {{ level }}%
+                </button>
+                }
+            </div>
+            }
+
+            <button type="button" class="zoom-control" aria-label="Zoom level" aria-haspopup="menu"
+                [attr.aria-expanded]="zoomMenuOpen()" (click)="toggleZoomMenu()">
+                <img src="/assets/review-validation/zoom-in.svg" alt="" />
+                <span>{{ zoom() }}%</span>
+                <img class="zoom-arrow" [class.open]="zoomMenuOpen()" src="/assets/review-validation/round-arrow.svg"
+                    alt="" />
+            </button>
+        </div>
+    </div>
+</section>
+
+@if (expanded()) {
+<app-room-detail-dialog [room]="room()" (closed)="expanded.set(false)" />
+}

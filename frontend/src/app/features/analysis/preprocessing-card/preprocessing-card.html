@@ -1,0 +1,49 @@
+<section class="preprocessing-card">
+    <div class="card-top">
+        <header class="card-header">
+            <h3>Preprocessing</h3>
+
+            @if (isCompleted()) {
+            <span class="header-done" role="img" aria-label="Completed"></span>
+            } @else {
+            <span class="header-spinner" role="status" aria-label="In progress"></span>
+            } 
+        </header>
+
+        <div class="steps">
+            <app-preprocessing-step title="Validate format and size"
+                description="PDF (vector) · 2.4 MB · under the 50 MB limit"
+                [status]="completedSteps() >= 1 ? 'done' : 'pending'" />
+
+            <app-preprocessing-step title="Detect orientation and deskew" description="Rotated 0.8° — corrected"
+                [status]="completedSteps() >= 2 ? 'done' : 'pending'" />
+
+            <app-preprocessing-step title="Reduce noise and binarise"
+                [description]="completedSteps() >= 3 ? 'Completed' : 'Pending'"
+                [status]="completedSteps() >= 3 ? 'done' : 'pending'" />
+
+            <app-preprocessing-step title="Standardise to 300 DPI"
+                [description]="completedSteps() >= 4 ? 'Completed' : 'Pending'"
+                [status]="completedSteps() >= 4 ? 'done' : 'pending'" />
+
+            <app-preprocessing-step title="Build processed canvas"
+                [description]="completedSteps() >= 5 ? 'Completed' : 'Pending'"
+                [status]="completedSteps() >= 5 ? 'done' : 'pending'" />
+
+            <app-preprocessing-step title="Hand off to AI analysis"
+                [description]="completedSteps() >= 6 ? 'Completed' : 'Pending'"
+                [status]="completedSteps() >= 6 ? 'done' : 'pending'" [isLast]="true" />
+        </div>
+    </div>
+
+    <dl class="card-meta">
+        <dt>Project</dt>
+        <dd>{{ project() }}</dd>
+
+        <dt>Files</dt>
+        <dd>{{ filesCount() }}</dd>
+
+        <dt>Resolution</dt>
+        <dd>{{ resolution() }}</dd>
+    </dl>
+</section>

@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.analysis-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px 32px 48px;
+  box-sizing: border-box;
+}
+
+.analysis-main {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 48px;
+}
+
+.analysis-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 95%;
+  padding: 8px 24px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background-color: var(--color-border-subtle);
+}
+
+.analysis-info img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.analysis-info p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  text-align: center;
+}

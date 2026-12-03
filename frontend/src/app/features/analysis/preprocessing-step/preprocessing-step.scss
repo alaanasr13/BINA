@@ -1,0 +1,103 @@
+:host {
+  display: block;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.step.last {
+  padding-bottom: 0;
+}
+
+.step-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1.5px solid var(--color-border-subtle);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  position: relative;
+  z-index: 1;
+}
+
+.step.done .step-marker {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+/* في حالة Pending الصورة هي الدايرة نفسها، فنشيل الحد والخلفية */
+.step:not(.done) .step-marker {
+  border: none;
+  background-color: transparent;
+}
+
+.step-marker img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* علامة الصح */
+.step.done .step-marker::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  box-sizing: border-box;
+  border: solid var(--color-surface);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+
+
+/* الخط الرأسي اللي بيوصل بين الدواير */
+.step::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 0;
+  left: 11.5px;
+  width: 1px;
+  background-color: var(--color-border-subtle);
+}
+
+.step.done::before {
+  background-color: var(--color-primary);
+}
+
+.step.last::before {
+  display: none;
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.step-description {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}

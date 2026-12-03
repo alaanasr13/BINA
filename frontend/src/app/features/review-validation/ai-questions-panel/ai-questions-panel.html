@@ -1,0 +1,147 @@
+<section class="ai-questions-panel">
+  <header class="panel-header">
+    <h3>AI Questions</h3>
+    <p>
+      The AI found some unclear or missing information. Please confirm or
+      provide the details.
+    </p>
+  </header>
+
+  <div class="questions">
+    <app-question-card
+      icon="/assets/review-validation/wall.svg"
+      heading="Wall height is unclear."
+      description="The drawing shows different wall heights (2.80 m and 3.00 m). What height should we use ?"
+    >
+      <div class="options options-row" role="radiogroup" aria-label="Wall height">
+        <label class="option">
+          <input
+            type="radio"
+            name="wall-height"
+            [checked]="wallHeight() === '2.80 m'"
+            (change)="wallHeight.set('2.80 m')"
+          />
+          <span>2.80 m</span>
+        </label>
+
+        <label class="option">
+          <input
+            type="radio"
+            name="wall-height"
+            [checked]="wallHeight() === '3.00 m'"
+            (change)="wallHeight.set('3.00 m')"
+          />
+          <span>3.00 m</span>
+        </label>
+
+        <label class="option">
+          <input
+            type="radio"
+            name="wall-height"
+            [checked]="wallHeight() === 'Custom'"
+            (change)="wallHeight.set('Custom')"
+          />
+          <span>Custom</span>
+        </label>
+      </div>
+
+      @if (wallHeight() === 'Custom') {
+        <input
+          #wallCustom
+          class="text-field"
+          type="text"
+          aria-label="Custom wall height"
+          [value]="wallHeightCustom()"
+          (input)="wallHeightCustom.set(wallCustom.value)"
+        />
+      }
+    </app-question-card>
+
+    <app-question-card
+      icon="/assets/review-validation/brick.svg"
+      heading="Brick type is not specified."
+      description="Please select the type of brick to be used in this project."
+    >
+      <div class="options" role="radiogroup" aria-label="Brick type">
+        <label class="option">
+          <input
+            type="radio"
+            name="brick-type"
+            [checked]="brickType() === 'Red Brick'"
+            (change)="brickType.set('Red Brick')"
+          />
+          <span>Red Brick</span>
+        </label>
+
+        <label class="option">
+          <input
+            type="radio"
+            name="brick-type"
+            [checked]="brickType() === 'Concrete Block'"
+            (change)="brickType.set('Concrete Block')"
+          />
+          <span>Concrete Block</span>
+        </label>
+
+        <label class="option">
+          <input
+            type="radio"
+            name="brick-type"
+            [checked]="brickType() === 'Other'"
+            (change)="brickType.set('Other')"
+          />
+          <span>Other</span>
+        </label>
+      </div>
+
+      @if (brickType() === 'Other') {
+        <input
+          #brickOther
+          class="text-field"
+          type="text"
+          aria-label="Other brick type"
+          [value]="brickTypeOther()"
+          (input)="brickTypeOther.set(brickOther.value)"
+        />
+      }
+    </app-question-card>
+
+    <app-question-card
+      icon="/assets/review-validation/window.svg"
+      heading="Window type is unclear."
+      description="The window type (wood / uPVC) is not specified."
+    >
+      <div class="options" role="radiogroup" aria-label="Window type">
+        <label class="option">
+          <input
+            type="radio"
+            name="window-type"
+            [checked]="windowType() === 'Wood'"
+            (change)="windowType.set('Wood')"
+          />
+          <span>Wood</span>
+        </label>
+
+        <label class="option">
+          <input
+            type="radio"
+            name="window-type"
+            [checked]="windowType() === 'uPVC'"
+            (change)="windowType.set('uPVC')"
+          />
+          <span>uPVC</span>
+        </label>
+      </div>
+    </app-question-card>
+  </div>
+
+  <button
+    type="button"
+    class="confirm-button"
+    [disabled]="!canContinue()"
+    (click)="onConfirm()"
+  >
+    <span>Confirm & Continue</span>
+    <img src="/assets/review-validation/arrow.svg" alt="" />
+  </button>
+</section>

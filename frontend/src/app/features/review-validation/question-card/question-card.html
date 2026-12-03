@@ -1,0 +1,10 @@
+<article class="question-card">
+  <img class="question-icon" [src]="icon()" alt="" />
+
+  <div class="question-body">
+    <h4 class="question-heading">{{ heading() }}</h4>
+    <p class="question-description">{{ description() }}</p>
+
+    <ng-content />
+  </div>
+</article>
