@@ -1,0 +1,24 @@
+<div class="project-layout">
+  @if (!isSidebarCollapsed) {
+    <app-project-sidebar (collapseSidebar)="toggleSidebar()" />
+  }
+
+  <main class="project-content">
+    <div class="project-header">
+      @if (isSidebarCollapsed) {
+        <button
+          type="button"
+          class="sidebar-open"
+          aria-label="Open sidebar"
+          (click)="toggleSidebar()"
+        >
+          <img src="/assets/project-layout/sidebar-open.svg" alt="" />
+        </button>
+      }
+
+      <app-project-stepper />
+    </div>
+
+    <router-outlet />
+  </main>
+</div>

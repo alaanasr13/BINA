@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Sidebar open/close">
+<rect x="1" y="1" width="48" height="48" rx="24" fill="#EFF7F9"/>
+<rect x="1" y="1" width="48" height="48" rx="24" stroke="#E5F2F5" stroke-width="2"/>
+<path id="Vector" d="M17 22.3329L19.6667 25L17 27.6671M23.6667 15.665V34.335M14.3333 34.335H35.6667C36.0203 34.335 36.3594 34.1945 36.6095 33.9444C36.8595 33.6943 37 33.3551 37 33.0014V16.9986C37 16.6449 36.8595 16.3057 36.6095 16.0556C36.3594 15.8055 36.0203 15.665 35.6667 15.665H14.3333C13.9797 15.665 13.6406 15.8055 13.3905 16.0556C13.1405 16.3057 13 16.6449 13 16.9986V33.0014C13 33.3551 13.1405 33.6943 13.3905 33.9444C13.6406 34.1945 13.9797 34.335 14.3333 34.335Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="#0E404E"/>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<div class="project-stepper">
+  @for (step of steps; track step.path; let i = $index) {
+    <a
+      class="step"
+      [routerLink]="['/project', step.path]"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="step"
+    >
+      <div class="step-circle">
+        {{ i + 1 }}
+      </div>
+
+      <span class="step-label">{{ step.label }}</span>
+    </a>
+  }
+</div>

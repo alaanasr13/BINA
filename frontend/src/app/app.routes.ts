@@ -11,7 +11,15 @@ import { CheckoutSingle } from './features/billing/pages/checkout-single/checkou
 import { PaymentProcessing } from './features/billing/pages/payment-processing/payment-processing';
 import { PaymentSuccess } from './features/billing/pages/payment-success/payment-success';
 import { PaymentFailed } from './features/billing/pages/payment-failed/payment-failed';
-
+import { ProjectLayout } from './layouts/project-layout/project-layout';
+import { UploadDrawings } from './features/upload-drawings/upload-drawings';
+import { Analysis } from './features/analysis/analysis';
+import { ReviewValidation } from './features/review-validation/review-validation';
+import { Takeoff } from './features/takeoff/takeoff';
+import { Cost } from './features/cost/cost';
+import { Optimization } from './features/optimization/optimization';
+import { Report } from './features/report/report';
+import { Tracking } from './features/tracking/tracking';
 // Auth Components
 import { Login } from './auth/login/login';
 import { CreateAccount } from './auth/create-account/create-account';
@@ -33,6 +41,7 @@ export const routes: Routes = [
     redirectTo: 'dashboard',
     pathMatch: 'full',
   },
+
   {
     path: '',
     component: DashboardLayoutComponent,
@@ -61,6 +70,21 @@ export const routes: Routes = [
         path: 'help-support',
         component: HelpSupport,
       },
+    ],
+  },
+  {
+    path: 'project',
+    component: ProjectLayout,
+    children: [
+      { path: '', redirectTo: 'upload', pathMatch: 'full' },
+      { path: 'upload', component: UploadDrawings },
+      { path: 'analysis', component: Analysis },
+      { path: 'review-validation', component: ReviewValidation },
+      { path: 'takeoff', component: Takeoff },
+      { path: 'cost', component: Cost },
+      { path: 'optimization', component: Optimization },
+      { path: 'report', component: Report },
+      { path: 'tracking', component: Tracking },
     ],
   },
 
@@ -111,40 +135,39 @@ export const routes: Routes = [
   },
 
   {
-  path: 'organization-plans',
-  component: OrganizationPlans,
-},
+    path: 'organization-plans',
+    component: OrganizationPlans,
+  },
 
-{
-  path: 'enterprise-contact',
-  component: EnterpriseContact,
-},
+  {
+    path: 'enterprise-contact',
+    component: EnterpriseContact,
+  },
 
-{
-  path: 'checkout-subscription',
-  component: CheckoutSubscription,
-},
+  {
+    path: 'checkout-subscription',
+    component: CheckoutSubscription,
+  },
 
-{
-  path: 'checkout-single',
-  component: CheckoutSingle,
-},
+  {
+    path: 'checkout-single',
+    component: CheckoutSingle,
+  },
 
-{
-  path: 'payment-processing',
-  component: PaymentProcessing,
-},
+  {
+    path: 'payment-processing',
+    component: PaymentProcessing,
+  },
 
-{
-  path: 'payment-success',
-  component: PaymentSuccess,
-},
+  {
+    path: 'payment-success',
+    component: PaymentSuccess,
+  },
 
-{
-  path: 'payment-failed',
-  component: PaymentFailed,
-},
-
+  {
+    path: 'payment-failed',
+    component: PaymentFailed,
+  },
 ];
 
 

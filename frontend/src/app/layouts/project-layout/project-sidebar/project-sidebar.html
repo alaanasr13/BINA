@@ -1,0 +1,24 @@
+<aside class="project-sidebar">
+  <div class="sidebar-content">
+    <header class="sidebar-header">
+      <h2>Green Valley</h2>
+
+      <button
+        type="button"
+        class="sidebar-toggle"
+        aria-label="Collapse sidebar"
+        (click)="collapseSidebar.emit()"
+      >
+        <img
+          src="/assets/project-layout/sidebar-toggle.svg"
+          alt=""
+        />
+      </button>
+    </header>
+  </div>
+
+  <a class="dashboard-button" routerLink="/dashboard">
+    <img src="/assets/project-layout/back-dashboard.svg" alt="" />
+    <span>Dashboard</span>
+  </a>
+</aside>
