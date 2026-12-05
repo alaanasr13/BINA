@@ -1,0 +1,37 @@
+<div class="view-switcher" role="tablist" aria-label="Quantities view">
+  <button
+    type="button"
+    role="tab"
+    class="view-button"
+    [class.active]="activeView() === 'boq'"
+    [attr.aria-selected]="activeView() === 'boq'"
+    (click)="activeView.set('boq')"
+  >
+    <img src="/assets/takeoff/list.svg" alt="" />
+    <span>By BOQ</span>
+  </button>
+
+  <button
+    type="button"
+    role="tab"
+    class="view-button"
+    [class.active]="activeView() === 'element'"
+    [attr.aria-selected]="activeView() === 'element'"
+    (click)="activeView.set('element')"
+  >
+    <img src="/assets/takeoff/layers.svg" alt="" />
+    <span>By Element</span>
+  </button>
+
+  <button
+    type="button"
+    role="tab"
+    class="view-button"
+    [class.active]="activeView() === 'material'"
+    [attr.aria-selected]="activeView() === 'material'"
+    (click)="activeView.set('material')"
+  >
+    <img src="/assets/takeoff/material6.svg" alt="" />
+    <span>By Material</span>
+  </button>
+</div>

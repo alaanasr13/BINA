@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+.takeoff-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 16px 32px 48px;
+  box-sizing: border-box;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.explore {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.explore-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.explore-text h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.explore-text p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-description);
+}

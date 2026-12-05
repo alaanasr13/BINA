@@ -1,0 +1,36 @@
+<div class="trace-overlay" (click)="closed.emit()"></div>
+
+<section class="trace-panel" role="dialog" aria-modal="true" aria-labelledby="trace-title">
+  <header class="trace-header">
+    <div class="trace-heading">
+      <p class="trace-label">Calculation trace</p>
+      <h2 id="trace-title">{{ trace().title }}</h2>
+    </div>
+
+    <button type="button" class="close-button" aria-label="Close" (click)="closed.emit()">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="trace-body">
+    <p class="trace-intro">
+      Every value in BINA can be traced back to its inputs, rates and formula.
+    </p>
+
+    <ol class="steps">
+      @for (step of trace().steps; track step.title; let last = $last) {
+        <li class="step" [class.last]="last">
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-formula">{{ step.formula }}</p>
+          <p class="step-result">{{ step.result }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+
+  <footer class="trace-footer">
+    <p>{{ trace().note }}</p>
+  </footer>
+</section>

@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.view-switcher {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.view-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 8px 24px 8px 16px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.view-button img {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.view-button.active {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* أيقونة الزرار الشغال بيضا */
+.view-button.active img {
+  filter: brightness(0) invert(1);
+}

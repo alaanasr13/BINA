@@ -15,7 +15,7 @@ import { ProjectLayout } from './layouts/project-layout/project-layout';
 import { UploadDrawings } from './features/upload-drawings/upload-drawings';
 import { AnalysisPage } from './features/analysis/analysis-page/analysis-page';
 import { ReviewValidationPage } from './features/review-validation/review-validation-page/review-validation-page';
-import { Takeoff } from './features/takeoff/takeoff';
+import { TakeoffPage } from './features/takeoff/takeoff-page/takeoff-page';
 import { Cost } from './features/cost/cost';
 import { Optimization } from './features/optimization/optimization';
 import { Report } from './features/report/report';
@@ -72,7 +72,7 @@ export const routes: Routes = [
       { path: 'upload', component: UploadDrawings },
       { path: 'analysis', component: AnalysisPage },
       { path: 'review-validation', component: ReviewValidationPage },
-      { path: 'takeoff', component: Takeoff },
+      { path: 'takeoff', component: TakeoffPage },
       { path: 'cost', component: Cost },
       { path: 'optimization', component: Optimization },
       { path: 'report', component: Report },

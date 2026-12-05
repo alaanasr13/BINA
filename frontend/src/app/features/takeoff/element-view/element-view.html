@@ -1,0 +1,99 @@
+<div class="element-layout">
+  <aside class="elements-panel">
+    <header class="panel-header">
+      <img src="/assets/takeoff/element.svg" alt="" />
+      <h3>Elements</h3>
+    </header>
+
+    <div class="panel-list" role="tablist" aria-orientation="vertical" aria-label="Elements">
+      @for (category of categories; track category.id) {
+        <button
+          type="button"
+          role="tab"
+          class="element-option"
+          [class.active]="category.id === activeId()"
+          [attr.aria-selected]="category.id === activeId()"
+          (click)="select(category.id)"
+        >
+          <img [src]="category.icon" alt="" />
+          <span class="option-label">{{ category.label }}</span>
+          <span class="option-count">{{ category.items.length }}</span>
+        </button>
+      }
+    </div>
+  </aside>
+
+  <app-quantities-card
+    [icon]="activeCategory().cardIcon"
+    [heading]="activeCategory().label"
+    [description]="activeCategory().description"
+    [shownCount]="filteredItems().length"
+    [totalCount]="activeCategory().items.length"
+    [totalPages]="totalPages()"
+    [filterActive]="sourceFilter() !== 'all'"
+    [(currentPage)]="currentPage"
+    (searchChange)="onSearch($event)"
+  >
+    <div filter-menu class="filter-list">
+      <p class="filter-title">Source</p>
+
+      <button
+        type="button"
+        class="filter-option"
+        [class.active]="sourceFilter() === 'all'"
+        (click)="setSource('all')"
+      >
+        All sources
+      </button>
+
+      <button
+        type="button"
+        class="filter-option"
+        [class.active]="sourceFilter() === 'ai-rules'"
+        (click)="setSource('ai-rules')"
+      >
+        AI + Rules
+      </button>
+
+      <button
+        type="button"
+        class="filter-option"
+        [class.active]="sourceFilter() === 'ai'"
+        (click)="setSource('ai')"
+      >
+        AI only
+      </button>
+    </div>
+
+    <div class="element-scroll">
+      <div class="element-table" role="table" [attr.aria-label]="activeCategory().label">
+        <div class="element-head" role="row">
+          <span class="head-cell" role="columnheader">Item</span>
+          <span class="head-cell" role="columnheader">Description</span>
+          <span class="head-cell" role="columnheader">Quantity</span>
+          <span class="head-cell" role="columnheader">Unit</span>
+          <span class="head-cell" role="columnheader">Source</span>
+        </div>
+
+        <div class="element-body" role="rowgroup">
+          @for (row of pagedItems(); track row.item) {
+            <app-boq-row
+              [item]="row.item"
+              [description]="row.description"
+              [quantity]="row.quantity"
+              [unit]="row.unit"
+              [source]="row.source"
+              (rowSelect)="openTrace(row)"
+            />
+          } @empty {
+            <p class="empty-message">No items match your search.</p>
+          }
+        </div>
+      </div>
+    </div>
+  </app-quantities-card>
+</div>
+
+@if (selectedTrace(); as trace) {
+  <app-calculation-trace [trace]="trace" (closed)="closeTrace()" />
+}

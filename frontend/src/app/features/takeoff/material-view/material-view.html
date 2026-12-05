@@ -1,0 +1,65 @@
+<div class="material-layout">
+  <app-category-sidebar heading="Materials" icon="/assets/takeoff/material6.svg" [options]="options"
+    [activeId]="activeId()" (activeIdChange)="select($event)" />
+
+  <app-quantities-card [icon]="activeCategory().cardIcon" [heading]="activeCategory().label"
+    [description]="activeCategory().description" [shownCount]="filteredItems().length"
+    [totalCount]="activeCategory().items.length" [totalPages]="totalPages()" [filterActive]="sourceFilter() !== 'all'"
+    [(currentPage)]="currentPage" (searchChange)="onSearch($event)">
+    <div filter-menu class="filter-list">
+      <p class="filter-title">Source</p>
+
+      <button type="button" class="filter-option" [class.active]="sourceFilter() === 'all'" (click)="setSource('all')">
+        All sources
+      </button>
+      <button type="button" class="filter-option" [class.active]="sourceFilter() === 'ai-rules'"
+        (click)="setSource('ai-rules')">
+        AI + Rules
+      </button>
+      <button type="button" class="filter-option" [class.active]="sourceFilter() === 'ai'" (click)="setSource('ai')">
+        AI only
+      </button>
+    </div>
+
+    <div class="material-scroll">
+      <div class="material-table" role="table" [attr.aria-label]="activeCategory().label">
+        <div class="material-head" role="row">
+          <span class="head-cell" role="columnheader">Element</span>
+          <span class="head-cell" role="columnheader">Quantity</span>
+          <span class="head-cell" role="columnheader">Specification</span>
+          <span class="head-cell" role="columnheader">Source</span>
+        </div>
+
+        <div role="rowgroup">
+          @for (row of pagedItems(); track row.element) {
+          <div class="material-row" role="row" tabindex="0" (click)="openTrace(row)" (keydown.enter)="openTrace(row)">
+            <span class="cell" role="cell">{{ row.element }}</span>
+            <span class="cell" role="cell">{{ row.quantity | number }} {{ activeCategory().unit }}</span>
+            <span class="cell cell-specification" role="cell">{{ row.specification }}</span>
+            <span class="cell cell-source" role="cell">
+              <span class="source-dot" [class.ai-only]="row.source === 'ai'"></span>
+              <span>{{ row.source === 'ai' ? 'AI' : 'AI + Rules' }}</span>
+            </span>
+          </div>
+          } @empty {
+          <p class="empty-message">No items match your search.</p>
+          }
+        </div>
+
+        @if (filteredItems().length > 0) {
+        <div class="material-total" role="row">
+          <span role="cell">Total Quantity</span>
+          <span class="total-value" role="cell">
+            {{ totalQuantity() | number }}
+            <span class="total-unit">{{ activeCategory().unit }}</span>
+          </span>
+        </div>
+        }
+      </div>
+    </div>
+  </app-quantities-card>
+</div>
+
+@if (selectedTrace(); as trace) {
+  <app-calculation-trace [trace]="trace" (closed)="closeTrace()" />
+}

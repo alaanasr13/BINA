@@ -1,0 +1,91 @@
+:host {
+  display: block;
+}
+
+/* لو الكارت ضاق أكتر من الحد الأدنى للجدول، الجدول بيعمل scroll أفقي جواه */
+.boq-scroll {
+  overflow-x: auto;
+}
+
+/* أعمدة الجدول: الصفوف بتاخدها من هنا */
+.boq-table {
+  --boq-columns: 80px minmax(150px, 2fr) minmax(270px, 3.5fr)
+    minmax(80px, 1.4fr) minmax(72px, 0.9fr) minmax(120px, 1.9fr);
+  min-width: 772px;
+}
+
+.boq-head {
+  display: grid;
+  grid-template-columns: var(--boq-columns);
+  align-items: center;
+  height: 72px;
+  border-radius: 8px 8px 0 0;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.head-cell {
+  min-width: 0;
+  padding: 0 8px 0 24px;
+}
+
+.head-number {
+  padding: 0;
+  text-align: center;
+}
+
+/* رسالة لما مفيش نتايج */
+.empty-message {
+  margin: 0;
+  padding: 48px 24px;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* قايمة الفلتر (بتظهر جوه الكارت) */
+.filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-title {
+  margin: 0;
+  padding: 6px 12px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter-option:hover,
+.filter-option.active {
+  background-color: var(--color-surface-accent);
+}
+
+.filter-option.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}

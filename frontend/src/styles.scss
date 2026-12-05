@@ -38,6 +38,11 @@
   /* Status & Feedback Colors */
   --color-success-surface: #eaf1ed;
   --color-danger: #ff3333;
+
+  /* status color */
+  --color-status-success: #2e9e5b;
+  --color-status-warning: #f5b82e;
+
 }
 
 /*
@@ -68,3 +73,5 @@ select,
 textarea {
   font-family: inherit;
 }
+
+

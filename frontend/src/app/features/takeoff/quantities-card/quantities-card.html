@@ -1,0 +1,49 @@
+<section class="quantities-card">
+  <header class="card-header">
+    <div class="card-title">
+      <span class="card-icon">
+        <img [src]="icon()" alt="" />
+      </span>
+
+      <div class="card-title-text">
+        <h3>{{ heading() }}</h3>
+        <p>{{ description() }}</p>
+      </div>
+    </div>
+
+    <div class="card-tools">
+      <div class="search-field">
+        <img class="search-icon" src="/assets/takeoff/search.svg" alt="" />
+
+        <input #searchInput type="search" class="search-input" placeholder="Search items..." aria-label="Search items"
+          (input)="searchChange.emit(searchInput.value)" />
+      </div>
+
+      <div class="filter-wrapper" (keydown.escape)="filterOpen.set(false)">
+        @if (filterOpen()) {
+        <div class="filter-overlay" (click)="filterOpen.set(false)"></div>
+        }
+
+        <button type="button" class="filter-button" [class.open]="filterOpen()" [class.has-filter]="filterActive()"
+          aria-label="Filter items" aria-haspopup="true" [attr.aria-expanded]="filterOpen()" (click)="toggleFilter()">
+          <img src="/assets/takeoff/search-sort.svg" alt="" />
+        </button>
+
+        @if (filterOpen()) {
+        <div class="filter-menu" (click)="filterOpen.set(false)">
+          <ng-content select="[filter-menu]" />
+        </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <div class="card-content">
+    <ng-content />
+  </div>
+
+  <footer class="card-footer">
+    <app-pagination [shown]="shownCount()" [total]="totalCount()" [totalPages]="totalPages()"
+      [(currentPage)]="currentPage" />
+  </footer>
+</section>

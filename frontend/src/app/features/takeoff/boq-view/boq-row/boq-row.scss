@@ -1,0 +1,61 @@
+:host {
+  display: grid;
+  grid-template-columns: var(--boq-columns);
+  align-items: center;
+  min-height: 72px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+:host(:last-child) {
+  border-bottom: none;
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+
+.cell {
+  min-width: 0;
+  padding: 0 8px 0 24px;
+  overflow-wrap: anywhere;
+}
+
+.cell-number {
+  padding: 0;
+  text-align: center;
+}
+
+
+/* الوصف على سطر واحد، ولو زاد عن العمود يظهر ... بدل ما يدخل في العمود اللي بعده */
+.cell-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.cell-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.source-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-status-success, #2e9e5b);
+}
+
+.source-dot.ai-only {
+  background-color: var(--color-status-warning, #f5b82e);
+}

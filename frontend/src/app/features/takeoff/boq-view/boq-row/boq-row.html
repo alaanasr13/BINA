@@ -1,0 +1,13 @@
+<!-- boq-row.html -->
+@if (number()) {
+  <span class="cell cell-number" role="cell">{{ number() }}</span>
+}
+<span class="cell" role="cell">{{ item() }}</span>
+<span class="cell cell-description" role="cell">{{ description() }}</span>
+<span class="cell" role="cell">{{ quantity() }}</span>
+<span class="cell" role="cell">{{ unit() }}</span>
+
+<span class="cell cell-source" role="cell">
+  <span class="source-dot" [class.ai-only]="source() === 'ai'"></span>
+  <span>{{ source() === 'ai' ? 'AI' : 'AI + Rules' }}</span>
+</span>

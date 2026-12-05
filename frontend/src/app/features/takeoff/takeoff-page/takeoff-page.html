@@ -1,0 +1,31 @@
+<div class="takeoff-layout">
+  <app-takeoff-header (exportClick)="exportQuantities()" (costClick)="goToCost()" />
+
+  <section class="stats" aria-label="Takeoff summary">
+    <app-stat-card icon="/assets/takeoff/block.svg" label="Material Types" value="12" caption="Identified materials" />
+
+    <app-stat-card icon="/assets/takeoff/block.svg" label="Total Elements" value="128"
+      caption="Across all categories" />
+
+    <app-stat-card icon="/assets/takeoff/block.svg" label="Review Status" value="96%" caption="Reviewed quantities" />
+
+    <app-stat-card icon="/assets/takeoff/block.svg" label="BOQ Items" value="36" caption="Calculated items" />
+  </section>
+
+  <section class="explore">
+    <div class="explore-text">
+      <h2>Explore your quantities</h2>
+      <p>Choose how you'd like to view the results.</p>
+    </div>
+
+    <app-view-switcher [(activeView)]="activeView" />
+
+@if (activeView() === 'boq') {
+  <app-boq-view />
+} @else if (activeView() === 'element') {
+  <app-element-view />
+} @else {
+  <app-material-view />
+}
+  </section>
+</div>

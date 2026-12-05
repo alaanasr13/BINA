@@ -1,0 +1,56 @@
+<app-quantities-card
+  icon="/assets/takeoff/block.svg"
+  heading="Bill of Quantities"
+  description="All items, quantities and units in one table."
+  [shownCount]="filteredItems().length"
+  [filterActive]="sourceFilter() !== 'all'"
+  [(currentPage)]="currentPage"
+  (searchChange)="onSearch($event)"
+>
+  <div filter-menu class="filter-list">
+    <p class="filter-title">Source</p>
+
+    <button type="button" class="filter-option" [class.active]="sourceFilter() === 'all'" (click)="setSource('all')">
+      All sources
+    </button>
+    <button type="button" class="filter-option" [class.active]="sourceFilter() === 'ai-rules'" (click)="setSource('ai-rules')">
+      AI + Rules
+    </button>
+    <button type="button" class="filter-option" [class.active]="sourceFilter() === 'ai'" (click)="setSource('ai')">
+      AI only
+    </button>
+  </div>
+
+  <div class="boq-scroll">
+    <div class="boq-table" role="table" aria-label="Bill of Quantities">
+      <div class="boq-head" role="row">
+        <span class="head-cell head-number" role="columnheader">#</span>
+        <span class="head-cell" role="columnheader">Item</span>
+        <span class="head-cell" role="columnheader">Description</span>
+        <span class="head-cell" role="columnheader">Quantity</span>
+        <span class="head-cell" role="columnheader">Unit</span>
+        <span class="head-cell" role="columnheader">Source</span>
+      </div>
+
+      <div class="boq-body" role="rowgroup">
+        @for (row of filteredItems(); track row.number) {
+          <app-boq-row
+            [number]="row.number"
+            [item]="row.item"
+            [description]="row.description"
+            [quantity]="row.quantity"
+            [unit]="row.unit"
+            [source]="row.source"
+            (rowSelect)="openTrace(row)"
+          />
+        } @empty {
+          <p class="empty-message">No items match your search.</p>
+        }
+      </div>
+    </div>
+  </div>
+</app-quantities-card>
+
+@if (selectedTrace(); as trace) {
+  <app-calculation-trace [trace]="trace" (closed)="closeTrace()" />
+}
