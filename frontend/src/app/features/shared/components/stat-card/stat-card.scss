@@ -14,6 +14,7 @@
   background-color: var(--color-input-bg);
 }
 
+
 .stat-icon {
   display: flex;
   align-items: center;
@@ -58,4 +59,42 @@
   font-weight: 400;
   line-height: 1.2;
   color: var(--color-text-secondary);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.stat-card.outlined {
+  border: 1px solid var(--color-text-primary);
+  background-color: var(--color-surface);
+}
+
+.stat-card.green {
+  background-color: var(--color-carbon, #4f8a6b);
+}
+
+.stat-card.green .stat-icon {
+  background-color: color-mix(in srgb, #fff 24%, transparent);
+}
+
+.stat-card.green .stat-icon img {
+  filter: brightness(0) invert(1);
+}
+
+.stat-card.green .stat-label,
+.stat-card.green .stat-value,
+.stat-card.green .stat-caption {
+  color: var(--color-surface);
 }

@@ -1,5 +1,14 @@
 <div class="takeoff-layout">
-  <app-takeoff-header (exportClick)="exportQuantities()" (costClick)="goToCost()" />
+  <app-takeoff-header
+  title="Validated geometry x local consumption rates = purchasable quantities."
+  subtitle="All quantities are based on the analyzed and reviewed drawing."
+  secondaryLabel="Export Quantities"
+  secondaryIcon="/assets/takeoff/downloade.svg"
+  primaryLabel="Go to Cost"
+  primaryIcon="/assets/takeoff/next-outline.svg"
+  (secondaryClick)="exportQuantities()"
+  (primaryClick)="goToCost()"
+/>
 
   <section class="stats" aria-label="Takeoff summary">
     <app-stat-card icon="/assets/takeoff/block.svg" label="Material Types" value="12" caption="Identified materials" />

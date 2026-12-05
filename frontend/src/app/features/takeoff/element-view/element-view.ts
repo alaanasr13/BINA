@@ -1,7 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { QuantitiesCard } from '../quantities-card/quantities-card';
 import { BoqRow, BoqSource } from '../boq-view/boq-row/boq-row';
-import { CalculationTracePanel } from '../calculation-trace/calculation-trace';
+import { CalculationTracePanel } from '../../shared/components/calculation-trace/calculation-trace';
 import { ELEMENT_CATEGORIES, ElementItem } from '../../shared/data/mock-element-data';
 import { CalculationTrace, getTrace } from '../../shared/data/mock-trace-data';
 import { CategorySidebar } from '../category-sidebar/category-sidebar';

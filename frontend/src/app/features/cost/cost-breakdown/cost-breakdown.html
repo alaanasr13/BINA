@@ -1,0 +1,48 @@
+<section class="breakdown">
+  <h3 class="breakdown-title">Material Cost Breakdown</h3>
+
+  <div class="breakdown-chart">
+    <div class="donut" [style.background]="donut()" role="img" aria-label="Cost share by material category">
+      <div class="donut-center">
+        <span>{{ total() | number: '1.0-0' }}</span>
+        <span>EGP</span>
+      </div>
+    </div>
+
+    <ul class="legend">
+      @for (segment of segments(); track segment.label) {
+      <li class="legend-item">
+        <span class="legend-dot" [style.background-color]="segment.color"></span>
+        <span class="legend-label">{{ segment.label }}</span>
+        <span class="legend-percent">{{ segment.percent | number: '1.1-1' }}%</span>
+      </li>
+      }
+    </ul>
+  </div>
+
+  <div class="overhead">
+    <div class="overhead-head">
+      <label for="overhead-rate">Taxes &amp; overhead</label>
+      <span>{{ rate() }}%</span>
+    </div>
+
+    <input id="overhead-rate" type="range" class="overhead-slider" min="0" [max]="maxRate" step="1" [value]="rate()"
+      [style.--fill]="rateFill() + '%'" (input)="onRate($event)" />
+
+    <div class="overhead-line">
+      <span>Subtotal</span>
+      <strong>{{ subtotal() | number: '1.0-0' }} EGP</strong>
+    </div>
+
+    <div class="overhead-line">
+      <span>Additional {{ rate() }}%</span>
+      <strong>{{ additional() | number: '1.0-0' }} EGP</strong>
+    </div>
+  </div>
+
+  <div class="total-card">
+    <p class="total-label">Total estimated material cost</p>
+    <p class="total-value">{{ total() | number: '1.0-0' }} EGP</p>
+    <p class="total-caption">{{ perSquareMeter() | number: '1.0-0' }} EGP \ m² floor</p>
+  </div>
+</section>

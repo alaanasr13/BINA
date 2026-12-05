@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.cost-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 32px 48px;
+  box-sizing: border-box;
+}
+
+.cost-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.summary-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summary-cards app-stat-card {
+  flex: 1;
+}

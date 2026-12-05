@@ -10,7 +10,7 @@ export interface CalculationTrace {
   note: string;
 }
 
-const NOTE =
+export const NOTE =
   'Rates from the localized knowledge base (Egypt). Geometry from the validated building model.';
 
 // المفتاح = رقم الصف في جدول BOQ

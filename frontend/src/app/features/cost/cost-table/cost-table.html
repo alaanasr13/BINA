@@ -1,0 +1,64 @@
+<div class="cost-table" role="table" aria-label="Material costs">
+  <div class="cost-head" role="row">
+    <span class="head-cell" role="columnheader">Material</span>
+    <span class="head-cell" role="columnheader">Quantity</span>
+    <span class="head-cell" role="columnheader">Unit price (EGP)</span>
+    <span class="head-cell" role="columnheader">Source</span>
+    <span class="head-cell" role="columnheader">Cost</span>
+    <span class="head-cell head-carbon" role="columnheader">
+      Carbon emission
+      <img src="/assets/cost/sustainabilty.svg" alt="" />
+    </span>
+  </div>
+
+  <div role="rowgroup">
+    @for (row of rows(); track row.id) {
+      <div
+        class="cost-row"
+        role="row"
+        tabindex="0"
+        (click)="rowSelect.emit(row.id)"
+        (keydown.enter)="rowSelect.emit(row.id)"
+      >
+        <span class="cell" role="cell">{{ row.material }}</span>
+
+        <span class="cell" role="cell">
+          {{ row.quantity | number: '1.0-2' }}
+          <span class="unit">{{ row.unit }}</span>
+        </span>
+
+        <span class="cell" role="cell">
+          <input
+            type="number"
+            class="price-input"
+            min="0"
+            step="any"
+            [value]="row.price"
+            [attr.aria-label]="row.material + ' unit price'"
+            (input)="onPrice(row.id, $event)"
+            (click)="$event.stopPropagation()"
+            (keydown.enter)="$event.stopPropagation()"
+          />
+        </span>
+
+        <span class="cell" role="cell">
+          <span class="source-pill" [class.edited]="row.edited">
+            {{ row.edited ? 'Edited' : 'Market' }}
+          </span>
+        </span>
+
+        <span class="cell" role="cell">{{ row.cost | number: '1.0-0' }}</span>
+
+        <span class="cell cell-carbon" role="cell">
+          <span>{{ row.carbon | number: '1.1-1' }}</span>
+          <span class="carbon-unit">Kg CO₂e</span>
+        </span>
+      </div>
+    }
+  </div>
+
+  <div class="cost-subtotal" role="row">
+    <span class="subtotal-label" role="cell">Subtotal</span>
+    <span class="subtotal-value" role="cell">{{ subtotal() | number: '1.0-0' }}</span>
+  </div>
+</div>

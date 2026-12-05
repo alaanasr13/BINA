@@ -1,4 +1,8 @@
-<article class="stat-card">
+<article
+  class="stat-card"
+  [class.outlined]="variant() === 'outlined'"
+  [class.green]="variant() === 'green'"
+>
   <span class="stat-icon">
     <img [src]="icon()" alt="" />
   </span>
@@ -6,6 +10,8 @@
   <div class="stat-text">
     <h3 class="stat-label">{{ label() }}</h3>
     <p class="stat-value">{{ value() }}</p>
-    <p class="stat-caption">{{ caption() }}</p>
+    @if (caption()) {
+      <p class="stat-caption">{{ caption() }}</p>
+    }
   </div>
 </article>

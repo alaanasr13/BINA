@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import type { CalculationTrace } from '../../shared/data/mock-trace-data';
+import type { CalculationTrace } from '../../data/mock-trace-data';
 
 @Component({
   selector: 'app-calculation-trace',

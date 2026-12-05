@@ -1,0 +1,151 @@
+:host {
+  display: block;
+}
+
+.cost-table {
+--cost-columns: minmax(0, 2.2fr) minmax(0, 1.3fr) minmax(0, 1.4fr)
+  minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.7fr);
+  overflow: hidden;
+  border: 1px solid var(--color-text-primary);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+}
+
+.cost-head,
+.cost-row,
+.cost-subtotal {
+  display: grid;
+  grid-template-columns: var(--cost-columns);
+  align-items: center;
+}
+
+.cost-head {
+  height: 48px;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.head-cell,
+.cell {
+  min-width: 0;
+  padding: 0 8px 0 24px;
+}
+
+.head-carbon {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.head-carbon img {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1); /* الأيقونة بيضا */
+}
+
+.cost-row {
+  min-height: 64px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.cost-row:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.cell {
+  overflow-wrap: anywhere;
+}
+
+.unit {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.price-input {
+  display: block;
+  width: 100%;
+  max-width: 112px;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  background-color: var(--color-input-bg);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* أسهم الزيادة والنقصان ظاهرة دايماً */
+.price-input::-webkit-inner-spin-button {
+  opacity: 1;
+}
+
+.price-input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.source-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 32px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.source-pill.edited {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.cell-carbon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.carbon-unit {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.cost-subtotal {
+  min-height: 48px;
+  background-color: var(--color-surface-accent);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.subtotal-label {
+  grid-column: 1 / 5;
+  padding: 0 8px 0 24px;
+}
+
+.subtotal-value {
+  padding: 0 8px 0 24px;
+}

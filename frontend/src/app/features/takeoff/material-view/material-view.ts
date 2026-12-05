@@ -3,7 +3,7 @@ import { Component, computed, signal } from '@angular/core';
 import { CategorySidebar } from '../category-sidebar/category-sidebar';
 import { QuantitiesCard } from '../quantities-card/quantities-card';
 import { BoqSource } from '../boq-view/boq-row/boq-row';
-import { CalculationTracePanel } from '../calculation-trace/calculation-trace';
+import { CalculationTracePanel } from '../../shared/components/calculation-trace/calculation-trace';
 import { MATERIAL_CATEGORIES, MaterialItem } from '../../shared/data/mock-material-data';
 import { CalculationTrace, getTrace } from '../../shared/data/mock-trace-data'
 

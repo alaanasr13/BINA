@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { BoqView } from '../boq-view/boq-view';
-import { StatCard } from '../stat-card/stat-card';
-import { TakeoffHeader } from '../takeoff-header/takeoff-header';
+import { StatCard } from '../../shared/components/stat-card/stat-card';
+import { TakeoffHeader } from '../../shared/components/takeoff-header/takeoff-header';
 import { TakeoffView, ViewSwitcher } from '../view-switcher/view-switcher';
 import { ElementView } from '../element-view/element-view';
 import { MaterialView } from '../material-view/material-view';

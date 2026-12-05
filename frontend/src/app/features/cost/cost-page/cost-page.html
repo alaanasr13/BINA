@@ -1,0 +1,66 @@
+<div class="cost-layout">
+  <app-takeoff-header
+    title="Prices load from the Alexandria market index. Change any unit price to match your supplier — edits are marked and kept with the project."
+    secondaryLabel="Reset Prices"
+    secondaryIcon="/assets/cost/reset.svg"
+    primaryLabel="Make optimization"
+    primaryIcon="/assets/takeoff/next-outline.svg"
+    (secondaryClick)="resetPrices()"
+    (primaryClick)="goToOptimization()"
+  />
+
+  <app-cost-table
+    [rows]="rows()"
+    [subtotal]="subtotal()"
+    (priceChange)="setPrice($event)"
+    (rowSelect)="openTrace($event)"
+  />
+
+  <section class="cost-summary">
+    <app-cost-breakdown
+      [segments]="segments()"
+      [subtotal]="subtotal()"
+      [additional]="additional()"
+      [total]="total()"
+      [perSquareMeter]="perSquareMeter()"
+      [(rate)]="additionalRate"
+    />
+
+    <div class="summary-cards">
+      <app-stat-card
+        variant="outlined"
+        icon="/assets/cost/money.svg"
+        label="Total Material Cost"
+        [value]="(subtotal() | number: '1.0-0') + ' EGP'"
+      />
+
+      <app-stat-card
+        variant="green"
+        icon="/assets/cost/plant.svg"
+        label="Total Carbon Footprint"
+        [value]="(totalCarbon | number: '1.1-1') + ' tCO₂e'"
+        caption="Based on emission factors"
+      />
+
+      <app-stat-card
+        variant="outlined"
+        icon="/assets/cost/tracking.svg"
+        [label]="'Delivery Cost (' + deliveryRate + '%)'"
+        [value]="(delivery() | number: '1.0-0') + ' EGP'"
+        caption="Adjustable in settings"
+      />
+
+      <app-stat-card
+        variant="outlined"
+        icon="/assets/cost/tax.svg"
+        [label]="'Tax (' + taxRate + '%)'"
+        [value]="(tax() | number: '1.0-0') + ' EGP'"
+        caption="Adjustable in settings"
+      />
+    </div>
+  </section>
+</div>
+
+@if (selectedTrace(); as trace) {
+  <app-calculation-trace [trace]="trace" (closed)="closeTrace()" />
+}
