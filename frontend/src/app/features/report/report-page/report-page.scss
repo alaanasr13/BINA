@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.report-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 32px 48px;
+  box-sizing: border-box;
+}
+
+.report-body {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.report-body app-export-panel {
+  align-self: start;
+}
+
+.report-body.finished {
+  grid-template-columns: minmax(0, 1fr);
+}

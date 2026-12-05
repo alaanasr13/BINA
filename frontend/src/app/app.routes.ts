@@ -18,7 +18,7 @@ import { ReviewValidationPage } from './features/review-validation/review-valida
 import { TakeoffPage } from './features/takeoff/takeoff-page/takeoff-page';
 import { CostPage } from './features/cost/cost-page/cost-page';
 import { Optimization } from './features/optimization/optimization';
-import { Report } from './features/report/report';
+import { ReportPage } from './features/report/report-page/report-page';
 import { Tracking } from './features/tracking/tracking';
 // Auth Components
 
@@ -75,7 +75,7 @@ export const routes: Routes = [
       { path: 'takeoff', component: TakeoffPage },
       { path: 'cost', component: CostPage },
       { path: 'optimization', component: Optimization },
-      { path: 'report', component: Report },
+      { path: 'report', component: ReportPage, data: { hideSidebar: true } },
       { path: 'tracking', component: Tracking },
     ],
   },

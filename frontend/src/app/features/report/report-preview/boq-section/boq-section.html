@@ -1,0 +1,21 @@
+<section class="boq-section">
+  <h4 class="section-title">{{ number() }}. Bill of quantities</h4>
+
+  <div class="boq-table" role="table" aria-label="Bill of quantities">
+    <div class="boq-head" role="row">
+      <span class="head-cell" role="columnheader">Material</span>
+      <span class="head-cell" role="columnheader">Qty</span>
+      <span class="head-cell" role="columnheader">Unit</span>
+    </div>
+
+    <div role="rowgroup">
+      @for (row of rows(); track row.material) {
+        <div class="boq-row" role="row">
+          <span class="cell" role="cell">{{ row.material }}</span>
+          <span class="cell" role="cell">{{ row.quantity | number: '1.0-2' }}</span>
+          <span class="cell" role="cell">{{ row.unit }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

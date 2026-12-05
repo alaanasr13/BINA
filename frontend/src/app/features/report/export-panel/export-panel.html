@@ -1,0 +1,86 @@
+<aside class="export-panel">
+  <section class="panel-block">
+    <h3 class="panel-title">Sections</h3>
+
+    <ul class="section-list">
+      @for (section of sections(); track section.id) {
+        <li class="section-item">
+          <label class="section-option">
+            <input
+              type="checkbox"
+              class="checkbox"
+              [checked]="selected().includes(section.id)"
+              (change)="onToggle(section.id, $event)"
+            />
+            <span>{{ section.label }}</span>
+          </label>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="panel-block">
+    <label class="panel-title" for="company-profile">Company profile</label>
+
+    <div class="select-wrap">
+      <select
+        id="company-profile"
+        class="select"
+        [value]="company()"
+        (change)="onCompany($event)"
+      >
+        @for (name of companies(); track name) {
+          <option [value]="name">{{ name }}</option>
+        }
+      </select>
+    </div>
+  </section>
+
+  <section class="panel-block">
+    <h3 class="panel-title">Format</h3>
+
+    <div class="format-switch" role="radiogroup" aria-label="Export format">
+      <button
+        type="button"
+        role="radio"
+        class="format-option"
+        [class.active]="format() === 'pdf'"
+        [attr.aria-checked]="format() === 'pdf'"
+        (click)="format.set('pdf')"
+      >
+        PDF
+      </button>
+
+      <button
+        type="button"
+        role="radio"
+        class="format-option"
+        [class.active]="format() === 'excel'"
+        [attr.aria-checked]="format() === 'excel'"
+        (click)="format.set('excel')"
+      >
+        Excel
+      </button>
+    </div>
+  </section>
+
+  <div class="export-block">
+    <button type="button" class="export-button" (click)="exportClick.emit()">
+      <img src="/assets/report/Print.svg" alt="" />
+      <span>Export {{ format() === 'pdf' ? 'PDF' : 'Excel' }}</span>
+    </button>
+
+    <p class="export-note">{{ exportNote() }}</p>
+  </div>
+</aside>
+
+
+@if (saved()) {
+  <p class="saved-message" role="status">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+      <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M10 9v5M10 6.5v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+    <span>File is saved</span>
+  </p>
+}

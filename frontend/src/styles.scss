@@ -75,3 +75,22 @@ textarea {
 }
 
 
+/* for print */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  app-report-preview,
+  app-report-preview * {
+    visibility: visible;
+  }
+
+  app-report-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}

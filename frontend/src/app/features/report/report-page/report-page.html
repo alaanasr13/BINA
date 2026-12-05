@@ -1,0 +1,34 @@
+<div class="report-layout">
+  <app-takeoff-header
+    [large]="true"
+    title="Reports &amp; export"
+    subtitle="Choose sections, letterhead and format. The preview updates as you go."
+    secondaryLabel="Go to overview"
+    primaryLabel="Material Tracking"
+    primaryIcon="/assets/report/tracking.svg"
+    (secondaryClick)="goToOverview()"
+    (primaryClick)="goToTracking()"
+  />
+
+<div class="report-body" [class.finished]="finished()">
+  @if (!finished()) {
+    <app-export-panel
+      [sections]="sections"
+      [companies]="companies"
+      [saved]="saved()"
+      [(selected)]="selectedSections"
+      [(company)]="company"
+      [(format)]="format"
+      (exportClick)="exportReport()"
+    />
+  }
+
+  <app-report-preview
+    [loading]="loading()"
+    [project]="project"
+    [selected]="selectedSections()"
+    [finished]="finished()"
+    (edit)="editReport()"
+  />
+</div>
+</div>

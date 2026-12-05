@@ -1,4 +1,4 @@
-<header class="takeoff-header">
+<header class="takeoff-header" [class.large]="large()">
   <div class="header-text">
     <h2>{{ title() }}</h2>
     @if (subtitle()) {
@@ -8,7 +8,9 @@
 
   <div class="header-actions">
     <button type="button" class="export-button" (click)="secondaryClick.emit()">
-      <img [src]="secondaryIcon()" alt="" />
+      @if (secondaryIcon()) {
+        <img [src]="secondaryIcon()" alt="" />
+      }
       <span>{{ secondaryLabel() }}</span>
     </button>
 

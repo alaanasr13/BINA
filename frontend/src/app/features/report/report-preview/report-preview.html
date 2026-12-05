@@ -1,0 +1,59 @@
+@if (loading()) {
+  <div class="loading" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p class="loading-text">Data is Loading</p>
+  </div>
+} @else {
+  <article class="paper" aria-label="Report preview">
+    <header class="paper-header">
+      <img class="paper-logo" src="/assets/shared/BINA logo.svg" alt="BINA" />
+
+      <div class="paper-meta">
+        <span>Ref. {{ project().reference }}</span>
+        <span>{{ project().date }}</span>
+      </div>
+    </header>
+
+    <div class="paper-project">
+      <h3>{{ project().title }}</h3>
+      <p>{{ project().details }}</p>
+    </div>
+
+    @if (visibleSections().length > 0) {
+      <div class="paper-body">
+        @for (id of visibleSections(); track id; let i = $index) {
+          @switch (id) {
+            @case ('summary') {
+              <app-summary-section [number]="i + 1" [stats]="summary" />
+            }
+            @case ('boq') {
+              <app-boq-section [number]="i + 1" [rows]="boqRows" />
+            }
+          }
+        }
+      </div>
+    }
+
+    <footer class="paper-footer">
+      <span>Generated with BINA · every figure traceable</span>
+      <span>Page 1 of 1</span>
+    </footer>
+
+    @if (finished()) {
+      <div class="paper-actions">
+        <button type="button" class="edit-button" (click)="edit.emit()">
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+            <path
+              d="M3 17l1-4 9.5-9.5a1.4 1.4 0 012 0l1 1a1.4 1.4 0 010 2L7 16l-4 1z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Edit</span>
+        </button>
+      </div>
+    }
+  </article>
+}
