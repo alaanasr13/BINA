@@ -15,11 +15,11 @@ import { TrackerOverview } from '../tracker-overview/tracker-overview';
   templateUrl: './tracking-page.html',
 })
 export class TrackingPage {
-  // المتتبّع المعيّن (فاضي لحد ما المستخدم يعمل Accept)
+  
   assignment = signal<TrackerAssignment | null>(null);
-  // true لما المستخدم يضغط Change Tracker
+  
   editing = signal(false);
-  // سجل النشاط. خليه [] عشان تشوفي حالة "no activity yet"
+ 
   activity = signal<ActivityEntry[]>(ACTIVITY_LOG);
 
   assign(choice: { memberId: string; scope: TrackingScope }): void {
