@@ -20,6 +20,7 @@ import { CostPage } from './features/cost/cost-page/cost-page';
 import { Optimization } from './features/optimization/optimization';
 import { ReportPage } from './features/report/report-page/report-page';
 import { TrackingPage } from './features/tracking/tracking-page/tracking-page';
+import { ProjectOverviewPage } from './features/project-overview/project-overview-page/project-overview-page'
 // Auth Components
 
 import { Workspace } from './workspace/workspace';
@@ -62,6 +63,8 @@ export const routes: Routes = [
         path: 'help-support',
         component: HelpSupport,
       },
+
+      { path: 'projects/:id', component: ProjectOverviewPage },
     ],
   },
   {
@@ -80,6 +83,7 @@ export const routes: Routes = [
     ],
   },
 
+  
 
   {
     path: 'workspace',

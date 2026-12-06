@@ -1,0 +1,45 @@
+<section class="progress-card" aria-labelledby="progress-title">
+  <h2 id="progress-title" class="card-title">Project progress</h2>
+
+  <ol class="steps">
+    @for (step of steps(); track step.id) {
+      <li
+        class="step"
+        [class.done]="step.state === 'done'"
+        [class.current]="step.state === 'current'"
+        [attr.aria-current]="step.state === 'current' ? 'step' : null"
+      >
+        <span class="step-circle">
+          @if (step.state === 'done') {
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          } @else {
+            {{ step.number }}
+          }
+        </span>
+
+        <span class="step-label">{{ step.label }}</span>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="stats" aria-label="Project summary">
+  @for (stat of stats(); track stat.label) {
+    <article class="stat" [class.available]="stat.available">
+      <h3 class="stat-label">{{ stat.label }}</h3>
+
+      <p class="stat-value">
+        @if (stat.available) {
+          {{ stat.value }}
+          <span class="stat-unit">{{ stat.unit }}</span>
+        } @else {
+          —
+        }
+      </p>
+
+      <p class="stat-caption">{{ stat.caption }}</p>
+    </article>
+  }
+</section>

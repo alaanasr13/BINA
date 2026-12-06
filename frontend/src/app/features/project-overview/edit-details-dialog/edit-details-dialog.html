@@ -1,0 +1,173 @@
+<app-dialog label="Edit details" width="1120px" (closed)="closed.emit()">
+  <form class="edit" (submit)="save($event)" novalidate>
+    <div class="field">
+      <label class="label" for="project-name">
+        Project name <span class="required" aria-hidden="true">*</span>
+      </label>
+
+      <input
+        id="project-name"
+        type="text"
+        class="input"
+        required
+        [class.invalid]="nameInvalid()"
+        [attr.aria-invalid]="nameInvalid()"
+        [value]="name()"
+        (input)="setText(name, $event)"
+      />
+    </div>
+
+    <div class="row two">
+      <div class="field">
+        <span class="label">
+          City / Governorate <span class="required" aria-hidden="true">*</span>
+        </span>
+
+        <app-dropdown
+          label="City / Governorate"
+          [options]="locations"
+          [invalid]="locationInvalid()"
+          [(value)]="location"
+        >
+          <svg leading viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M8 14s4.5-4 4.5-7.5a4.5 4.5 0 10-9 0C3.5 10 8 14 8 14z" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <circle cx="8" cy="6.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.3" />
+          </svg>
+        </app-dropdown>
+      </div>
+
+      <div class="field">
+        <label class="label" for="address">Address or area</label>
+
+        <input
+          id="address"
+          type="text"
+          class="input"
+          [value]="address()"
+          (input)="setText(address, $event)"
+        />
+      </div>
+    </div>
+
+    <div class="row three">
+      <div class="field">
+        <span class="label">
+          Project type <span class="required" aria-hidden="true">*</span>
+        </span>
+
+        <app-dropdown
+          label="Project type"
+          [options]="types"
+          [invalid]="typeInvalid()"
+          [(value)]="type"
+        />
+      </div>
+
+      <div class="field">
+        <label class="label" for="floors">Number of floors</label>
+
+        <input
+          id="floors"
+          type="number"
+          min="1"
+          class="input"
+          [value]="floors()"
+          (input)="setText(floors, $event)"
+        />
+      </div>
+
+      <div class="field">
+        <label class="label" for="area">Built-up area</label>
+
+        <div class="icon-field">
+          <input
+            id="area"
+            type="text"
+            inputmode="decimal"
+            class="input has-suffix"
+            [value]="area()"
+            (input)="setText(area, $event)"
+          />
+          <span class="suffix">m²</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row three">
+      <div class="field">
+        <label class="label" for="start-date">Start date</label>
+
+        <div class="icon-field">
+          <svg class="field-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+
+          <input
+            id="start-date"
+            type="month"
+            class="input has-icon"
+            [value]="startDate()"
+            (input)="setText(startDate, $event)"
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="finish-date">Expected finish</label>
+
+        <div class="icon-field">
+          <svg class="field-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+
+          <input
+            id="finish-date"
+            type="month"
+            class="input has-icon"
+            [value]="finishDate()"
+            (input)="setText(finishDate, $event)"
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="client">Client</label>
+
+        <input
+          id="client"
+          type="text"
+          class="input"
+          placeholder="Optional"
+          [value]="client()"
+          (input)="setText(client, $event)"
+        />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="notes">Notes</label>
+
+      <textarea
+        id="notes"
+        class="input textarea"
+        rows="3"
+        placeholder="Anything the team should know about this project (optional)"
+        [value]="notes()"
+        (input)="setText(notes, $event)"
+      ></textarea>
+    </div>
+
+    <footer class="edit-footer">
+      <p class="hint">
+        Required fields are marked <span class="required" aria-hidden="true">*</span>
+      </p>
+
+      <div class="edit-actions">
+        <button type="button" class="cancel-button" (click)="closed.emit()">Cancel</button>
+        <button type="submit" class="save-button">Save changes</button>
+      </div>
+    </footer>
+  </form>
+</app-dialog>

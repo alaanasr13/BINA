@@ -1,0 +1,11 @@
+<div class="overlay" (click)="closed.emit()"></div>
+
+<div
+  class="dialog"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="label()"
+  [style.width]="width()"
+>
+  <ng-content />
+</div>

@@ -1,0 +1,44 @@
+<app-dialog label="Invite your team" width="660px" (closed)="closed.emit()">
+  <form class="invite" (submit)="send($event)" novalidate>
+    <header class="invite-head">
+      <h2>Invite your team</h2>
+      <p>Add the people who will work with you. You can do this later.</p>
+    </header>
+
+    <div class="invite-fields">
+      <span class="field-label">Email</span>
+
+      @for (row of rows(); track row.id) {
+        <div class="invite-row">
+          <input
+            type="email"
+            class="input"
+            placeholder="ahmed.h@nile-eng.com"
+            autocomplete="email"
+            aria-label="Email address"
+            [value]="row.email"
+            (input)="setEmail(row.id, $event)"
+          />
+
+          <app-dropdown
+            label="Role"
+            [options]="roles"
+            [value]="row.role"
+            (valueChange)="setRole(row.id, $event)"
+          />
+        </div>
+      }
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      <button type="button" class="add-another" (click)="addRow()">+ Add another</button>
+    </div>
+
+    <div class="invite-actions">
+      <button type="submit" class="send-button">Send invitation</button>
+      <button type="button" class="skip-button" (click)="closed.emit()">Skip for now</button>
+    </div>
+  </form>
+</app-dialog>

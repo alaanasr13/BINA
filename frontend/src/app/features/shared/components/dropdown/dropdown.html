@@ -1,0 +1,40 @@
+<div class="dropdown" (focusout)="onFocusOut($event)">
+  <button
+    type="button"
+    class="trigger"
+    [class.open]="open()"
+    [class.invalid]="invalid()"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="label() || null"
+    [attr.aria-invalid]="invalid()"
+    (click)="toggle()"
+    (keydown)="onKeydown($event)"
+  >
+    <ng-content select="[leading]" />
+
+    <span class="trigger-text" [class.placeholder]="!value()">
+      {{ value() || placeholder() }}
+    </span>
+
+    <span class="caret" aria-hidden="true"></span>
+  </button>
+
+  @if (open()) {
+    <ul class="listbox" role="listbox" [attr.aria-label]="label() || null">
+      @for (option of options(); track option; let i = $index) {
+        <li
+          role="option"
+          class="option"
+          [class.selected]="option === value()"
+          [class.active]="i === activeIndex()"
+          [attr.aria-selected]="option === value()"
+          (mousedown)="$event.preventDefault()"
+          (click)="select(option)"
+        >
+          {{ option }}
+        </li>
+      }
+    </ul>
+  }
+</div>
