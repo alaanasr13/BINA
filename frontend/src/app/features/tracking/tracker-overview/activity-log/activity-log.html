@@ -1,0 +1,63 @@
+<section class="activity-card" aria-labelledby="activity-title">
+    <header class="activity-head">
+        <h3 id="activity-title">Activity log</h3>
+
+        <div class="activity-tools">
+            <div class="search-field">
+                <img class="search-icon" src="/assets/takeoff/search.svg" alt="" />
+
+                <input #searchInput type="search" class="search-input" placeholder="Search activity..."
+                    aria-label="Search activity" (input)="searchTerm.set(searchInput.value)" />
+            </div>
+
+            <div class="filter-wrapper" (keydown.escape)="filterOpen.set(false)">
+                @if (filterOpen()) {
+                <div class="filter-overlay" (click)="filterOpen.set(false)"></div>
+                }
+
+                <button type="button" class="filter-button" [class.open]="filterOpen()"
+                    [class.has-filter]="filter() !== 'all'" aria-label="Filter activity" aria-haspopup="true"
+                    [attr.aria-expanded]="filterOpen()" (click)="filterOpen.set(!filterOpen())">
+                    <img src="/assets/takeoff/search-sort.svg" alt="" />
+                </button>
+
+                @if (filterOpen()) {
+                <div class="filter-menu">
+                    @for (option of filterOptions; track option.id) {
+                    <button type="button" class="filter-option" [class.active]="filter() === option.id"
+                        (click)="setFilter(option.id)">
+                        {{ option.label }}
+                    </button>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+    </header>
+
+    <ul class="activity-list">
+        @for (entry of visible(); track entry.id) {
+        <li class="activity-item">
+            <span class="activity-icon">
+                @if (entry.action === 'used') {
+                <img [src]="usedIcon" alt="" />
+                } @else {
+                <span class="icon-mask" [style.--icon]="'url(' + receivedIcon + ')'"></span>
+                }
+            </span>
+
+            <div class="activity-text">
+                <p class="activity-title">
+                    <strong>{{ entry.actor }}</strong> {{ entry.action }}
+                    <strong>{{ entry.amount }}</strong> of {{ entry.material }}
+                </p>
+                <p class="activity-detail">{{ entry.detail }}</p>
+            </div>
+
+            <span class="activity-time">{{ entry.time }}</span>
+        </li>
+        } @empty {
+        <li class="activity-empty">No activity matches your search.</li>
+        }
+    </ul>
+</section>

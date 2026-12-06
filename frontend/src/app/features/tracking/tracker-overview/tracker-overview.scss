@@ -1,0 +1,234 @@
+:host {
+  display: block;
+}
+
+.overview-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 32px 48px;
+  box-sizing: border-box;
+}
+
+/* كارت المتتبّع */
+.assignee-card {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  border: 1px solid var(--color-text-primary);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+.assignee,
+.meta {
+  position: relative;
+  display: flex;
+  padding: 0 24px;
+}
+
+.assignee {
+  align-items: center;
+  gap: 12px;
+  padding-left: 0;
+}
+
+.meta {
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* خط فاصل بين الأجزاء */
+.assignee-card > div + div::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 32px;
+  background-color: var(--color-border-subtle);
+  transform: translateY(-50%);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.assignee-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.assignee-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.assignee-role {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.meta-label {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.meta-value {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}
+
+.change-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.change-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* الكروت الأربعة */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-text-primary);
+}
+
+.stat.green {
+  background-color: var(--color-carbon, #4f8a6b);
+  color: var(--color-surface);
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stat-unit {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.stat-caption {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.stat.green .stat-caption {
+  color: var(--color-surface);
+}
+
+/* بانر الانتظار */
+.waiting-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-primary);
+}
+
+.waiting-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banner-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.banner-description {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+}

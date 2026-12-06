@@ -1,0 +1,91 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tracking-table {
+  --tracking-columns: minmax(0, 2.4fr) minmax(0, 1.3fr) minmax(0, 1.3fr)
+    minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  overflow: hidden;
+  border: 1px solid var(--color-text-primary);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+}
+
+.tracking-head,
+.tracking-row {
+  display: grid;
+  grid-template-columns: var(--tracking-columns);
+  align-items: center;
+}
+
+.tracking-head {
+  height: 48px;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.head-cell,
+.cell {
+  min-width: 0;
+  padding: 0 8px 0 24px;
+}
+
+.num {
+  padding: 0 16px 0 8px;
+  text-align: right;
+}
+
+.tracking-row {
+  min-height: 52px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.tracking-row:last-child {
+  border-bottom: none;
+}
+
+.unit {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.dash {
+  color: var(--color-text-secondary);
+}
+
+.cell-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--color-border-subtle);
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+}
+
+.percent {
+  min-width: 28px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}

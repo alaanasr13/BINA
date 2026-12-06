@@ -1,0 +1,9 @@
+@if (!assignment() || editing()) {
+  <app-assign-tracker [current]="assignment()" (confirmed)="assign($event)" />
+} @else {
+  <app-tracker-overview
+    [assignment]="assignment()!"
+    [activity]="activity()"
+    (changeTracker)="editing.set(true)"
+  />
+}

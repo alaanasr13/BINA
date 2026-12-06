@@ -1,0 +1,78 @@
+<div class="overview-layout">
+  <app-takeoff-header
+    [large]="true"
+    title="Material Tracking"
+    subtitle="Planned vs actual deliveries, usage and waste for Green Valley."
+    secondaryLabel="Go to overview"
+    (secondaryClick)="goToOverview()"
+  />
+
+  <section class="assignee-card" aria-label="Assigned tracker">
+    <div class="assignee">
+      <span class="avatar">{{ member().initials }}</span>
+
+      <span class="assignee-text">
+        <span class="assignee-name">{{ member().name }}</span>
+        <span class="assignee-role">{{ member().role }}</span>
+      </span>
+    </div>
+
+    <div class="meta">
+      <span class="meta-label">Assigned on</span>
+      <span class="meta-value">{{ assignment().assignedOn }}</span>
+    </div>
+
+    <div class="meta">
+      <span class="meta-label">Tracking scope</span>
+      <span class="meta-value">{{ scope().title }}</span>
+    </div>
+
+    <div class="meta">
+      <span class="meta-label">Status</span>
+      <span class="status"><span class="status-dot"></span>Active</span>
+    </div>
+
+    <button type="button" class="change-button" (click)="changeTracker.emit()">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <path d="M2 5.5h10M9.5 3l2.5 2.5L9.5 8M14 10.5H4M6.5 8L4 10.5 6.5 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Change Tracker</span>
+    </button>
+  </section>
+
+  <section class="stats" aria-label="Tracking summary">
+    @for (stat of stats; track stat.label) {
+      <article class="stat" [class.green]="stat.green">
+        <h3 class="stat-label">{{ stat.label }}</h3>
+
+        <p class="stat-value">
+          {{ stat.value }}
+          <span class="stat-unit">{{ stat.unit }}</span>
+        </p>
+
+        <p class="stat-caption">{{ stat.caption }}</p>
+      </article>
+    }
+  </section>
+
+  <app-tracking-table [rows]="rows()" />
+
+  @if (hasActivity()) {
+    <app-activity-log [entries]="activity()" />
+  } @else {
+    <div class="waiting-banner" role="status">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M10 9v5M10 6.5v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+
+      <div class="banner-text">
+        <p class="banner-title">Waiting for the first site entry</p>
+        <p class="banner-description">
+          Actual quantities and costs will appear here once {{ member().name }} logs a delivery
+          or usage. Until then, planned values are shown.
+        </p>
+      </div>
+    </div>
+  }
+</div>

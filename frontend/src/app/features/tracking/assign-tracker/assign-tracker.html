@@ -1,0 +1,127 @@
+<div class="assign-layout">
+  <app-takeoff-header
+    [large]="true"
+    title="Assign Material Tracker"
+    subtitle="Assign a team member to monitor material deliveries, usage and waste for this project."
+    secondaryLabel="Go to overview"
+    (secondaryClick)="goToOverview()"
+  />
+
+  <section class="project-bar" aria-label="Project details">
+    @for (item of projectItems; track item.label) {
+      <div class="project-item">
+        <span class="project-icon">
+          <img [src]="item.icon" alt="" />
+        </span>
+
+        <span class="project-text">
+          <span class="project-label">{{ item.label }}</span>
+          <span class="project-value">{{ item.value }}</span>
+        </span>
+      </div>
+    }
+  </section>
+
+  <div class="columns">
+    <section class="column" aria-labelledby="tracker-heading">
+      <header class="column-head">
+        <span class="step-number">1</span>
+
+        <div class="column-text">
+          <h3 id="tracker-heading">Select tracker</h3>
+          <p>Who will log deliveries, usage and waste?</p>
+        </div>
+      </header>
+
+      <div class="choices" role="radiogroup" aria-labelledby="tracker-heading">
+        @for (member of members; track member.id) {
+          <label class="choice" [class.selected]="memberId() === member.id">
+            <input
+              type="radio"
+              class="visually-hidden"
+              name="tracker"
+              [value]="member.id"
+              [checked]="memberId() === member.id"
+              (change)="memberId.set(member.id)"
+            />
+
+            <span class="avatar">{{ member.initials }}</span>
+
+            <span class="choice-text">
+              <span class="choice-title">{{ member.name }}</span>
+              <span class="choice-sub">{{ member.role }}</span>
+            </span>
+
+            <span class="radio" aria-hidden="true"></span>
+          </label>
+        }
+      </div>
+    </section>
+
+    <section class="column" aria-labelledby="scope-heading">
+      <header class="column-head">
+        <span class="step-number">2</span>
+
+        <div class="column-text">
+          <h3 id="scope-heading">Tracking scope</h3>
+          <p>What should this person monitor?</p>
+        </div>
+      </header>
+
+      <div class="choices" role="radiogroup" aria-labelledby="scope-heading">
+        @for (option of scopes; track option.id) {
+          <label class="choice" [class.selected]="scope() === option.id">
+            <input
+              type="radio"
+              class="visually-hidden"
+              name="scope"
+              [value]="option.id"
+              [checked]="scope() === option.id"
+              (change)="scope.set(option.id)"
+            />
+
+            <span class="scope-icon">
+              <img [src]="option.icon" alt="" />
+            </span>
+
+            <span class="choice-text">
+              <span class="choice-title">{{ option.title }}</span>
+              <span class="choice-sub">{{ option.description }}</span>
+            </span>
+
+            <span class="radio" aria-hidden="true"></span>
+          </label>
+        }
+      </div>
+    </section>
+  </div>
+
+  <footer class="assign-footer">
+    <p class="footer-note">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M10 9v5M10 6.5v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <span>You can change this anytime from Project settings.</span>
+    </p>
+
+    <div class="footer-action">
+      <p class="footer-selected">
+        <span class="selected-label">Selected</span>
+        <span class="selected-value">{{ summary() }}</span>
+      </p>
+
+      <button
+        type="button"
+        class="accept-button"
+        [disabled]="!memberId()"
+        (click)="accept()"
+      >
+        <span>Accept &amp; Continue</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+</div>

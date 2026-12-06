@@ -14,9 +14,13 @@
       <span>{{ secondaryLabel() }}</span>
     </button>
 
-    <button type="button" class="cost-button" (click)="primaryClick.emit()">
-      <span>{{ primaryLabel() }}</span>
-      <img [src]="primaryIcon()" alt="" />
-    </button>
+    @if (primaryLabel()) {
+      <button type="button" class="cost-button" (click)="primaryClick.emit()">
+        <span>{{ primaryLabel() }}</span>
+        @if (primaryIcon()) {
+          <img [src]="primaryIcon()" alt="" />
+        }
+      </button>
+    }
   </div>
 </header>

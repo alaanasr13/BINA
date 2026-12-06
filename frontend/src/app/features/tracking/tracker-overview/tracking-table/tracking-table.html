@@ -1,0 +1,63 @@
+<div class="tracking-table" role="table" aria-label="Planned vs actual materials">
+  <div class="tracking-head" role="row">
+    <span class="head-cell" role="columnheader">Material</span>
+    <span class="head-cell num" role="columnheader">Planned qty</span>
+    <span class="head-cell num" role="columnheader">Actual qty</span>
+    <span class="head-cell" role="columnheader">Progress</span>
+    <span class="head-cell num" role="columnheader">Planned cost</span>
+    <span class="head-cell num" role="columnheader">Actual cost</span>
+  </div>
+
+  <div role="rowgroup">
+    @for (row of rows(); track row.id) {
+      <div class="tracking-row" role="row">
+        <span class="cell" role="cell">{{ row.material }}</span>
+
+        <span class="cell num" role="cell">
+          {{ row.plannedQuantity | number: '1.0-2' }}
+          <span class="unit">{{ row.unit }}</span>
+        </span>
+
+        <span class="cell num" role="cell">
+          @if (row.actualQuantity !== null) {
+            {{ row.actualQuantity | number: '1.0-2' }}
+            <span class="unit">{{ row.unit }}</span>
+          } @else {
+            <span class="dash">–</span>
+          }
+        </span>
+
+        <span class="cell cell-progress" role="cell">
+          <span
+            class="bar"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-valuenow]="row.progress"
+            [attr.aria-label]="row.material + ' progress'"
+          >
+            <span class="bar-fill" [style.width.%]="row.progress"></span>
+          </span>
+          <span class="percent">{{ row.progress }}%</span>
+        </span>
+
+        <span class="cell num" role="cell">{{ row.plannedCost | number: '1.0-0' }}</span>
+
+        <span class="cell num" role="cell">
+          @if (row.actualCost !== null) {
+            {{ row.actualCost | number: '1.0-0' }}
+          } @else {
+            <span class="dash">–</span>
+          }
+        </span>
+      </div>
+    }
+  </div>
+</div>
+
+<app-pagination
+  [shown]="rows().length"
+  [total]="rows().length"
+  [totalPages]="1"
+  [(currentPage)]="currentPage"
+/>

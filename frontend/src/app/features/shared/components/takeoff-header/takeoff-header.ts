@@ -8,16 +8,13 @@ import { Component, input, output } from '@angular/core';
 export class TakeoffHeader {
   title = input.required<string>();
   subtitle = input('');
-
+  large = input(false);
 
   secondaryLabel = input.required<string>();
+  secondaryIcon = input('');
 
-
-  secondaryIcon = input('');   // بقت اختيارية
-  large = input(false);        // عنوان كبير (صفحة الـ Report)
-
-  primaryLabel = input.required<string>();
-  primaryIcon = input.required<string>();
+  primaryLabel = input('');
+  primaryIcon = input('');
 
   secondaryClick = output<void>();
   primaryClick = output<void>();

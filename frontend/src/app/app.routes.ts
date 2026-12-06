@@ -19,7 +19,7 @@ import { TakeoffPage } from './features/takeoff/takeoff-page/takeoff-page';
 import { CostPage } from './features/cost/cost-page/cost-page';
 import { Optimization } from './features/optimization/optimization';
 import { ReportPage } from './features/report/report-page/report-page';
-import { Tracking } from './features/tracking/tracking';
+import { TrackingPage } from './features/tracking/tracking-page/tracking-page';
 // Auth Components
 
 import { Workspace } from './workspace/workspace';
@@ -75,8 +75,8 @@ export const routes: Routes = [
       { path: 'takeoff', component: TakeoffPage },
       { path: 'cost', component: CostPage },
       { path: 'optimization', component: Optimization },
-      { path: 'report', component: ReportPage, data: { hideSidebar: true } },
-      { path: 'tracking', component: Tracking },
+      { path: 'report', component: ReportPage, data: { hideSidebar: true, backTo: 'optimization' } },
+      { path: 'tracking', component: TrackingPage, data: { hideSidebar: true, backTo: 'report' } },
     ],
   },
 

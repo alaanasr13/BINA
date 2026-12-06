@@ -1,0 +1,346 @@
+:host {
+  display: block;
+}
+
+.assign-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: calc(100vh - 96px);
+  padding: 16px 32px 32px;
+  box-sizing: border-box;
+}
+
+/* شريط بيانات المشروع */
+.project-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--color-text-primary);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+.project-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px 24px;
+}
+
+.project-item + .project-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 40px;
+  background-color: var(--color-border-subtle);
+  transform: translateY(-50%);
+}
+
+.project-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: var(--color-surface-accent);
+}
+
+.project-icon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.project-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.project-label {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.project-value {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+/* العمودين */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.column-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.column-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.column-text h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.column-text p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+/* الكروت القابلة للاختيار */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.choice.selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-accent);
+}
+
+.choice:has(.visually-hidden:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  white-space: nowrap;
+  clip: rect(0 0 0 0);
+}
+
+.avatar,
+.scope-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-surface-accent);
+  color: var(--color-text-primary);
+}
+
+.avatar {
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.scope-icon {
+  border-radius: 8px;
+}
+
+.scope-icon img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.choice.selected .avatar,
+.choice.selected .scope-icon {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.choice.selected .scope-icon img {
+  filter: brightness(0) invert(1);
+}
+
+.choice-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.choice-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.choice-sub {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 50%;
+}
+
+.choice.selected .radio {
+  background-color: var(--color-primary);
+}
+
+.choice.selected .radio::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: solid var(--color-surface);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+/* الشريط السفلي */
+.assign-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding: 16px 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+.footer-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.footer-action {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-selected {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.selected-label {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.selected-value {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.accept-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.accept-button:disabled {
+  border-color: var(--color-border-subtle);
+  background-color: var(--color-surface-accent);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+}
+
+.accept-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

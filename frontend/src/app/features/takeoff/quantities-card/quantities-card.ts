@@ -1,5 +1,5 @@
 import { Component, input, model, output, signal } from '@angular/core';
-import { Pagination } from '../pagination/pagination';
+import { Pagination } from '../../shared/components/pagination/pagination';
 
 @Component({
   imports: [Pagination],
