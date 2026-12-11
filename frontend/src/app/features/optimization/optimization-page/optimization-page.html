@@ -1,0 +1,59 @@
+<section class="optimization">
+  <div class="page-header">
+    <div>
+      @if (activeTab() === 'tile') {
+        <h1 class="title">Tile Waste Optimization</h1>
+        <p class="subtitle">
+          Compare tile layouts and estimate waste before installation. The original project never changes.
+        </p>
+      } @else {
+        <h1 class="title">What-if Scenarios</h1>
+        <p class="subtitle">
+          Explore alternative materials and see the effect on quantity, cost, waste and carbon. The original project never changes.
+        </p>
+      }
+    </div>
+    <button class="btn-primary" type="button">
+      <img src="assets/optimization/download.svg" alt="" />
+      Report &amp; Export
+    </button>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab" [class.active]="activeTab() === 'floor'" (click)="activeTab.set('floor')">
+      <img src="assets/optimization/materials.svg" alt="" />
+      Floor Finish
+    </button>
+    <button type="button" class="tab" [class.active]="activeTab() === 'wall'" (click)="activeTab.set('wall')">
+      <img src="assets/optimization/wall.svg" alt="" />
+      Wall Masonry
+    </button>
+    <button type="button" class="tab" [class.active]="activeTab() === 'paint'" (click)="activeTab.set('paint')">
+      <img src="assets/optimization/paint.svg" alt="" />
+      Paint
+    </button>
+    <button type="button" class="tab" [class.active]="activeTab() === 'tile'" (click)="activeTab.set('tile')">
+      <img src="assets/optimization/tiles.svg" alt="" />
+      Tile
+    </button>
+    <button type="button" class="tab" [class.active]="activeTab() === 'other'" (click)="activeTab.set('other')">
+      <img src="assets/optimization/others.svg" alt="" />
+      Other
+    </button>
+  </div>
+
+  @switch (activeTab()) {
+    @case ('floor') {
+      <app-what-if-view [data]="floorData" />
+    }
+    @case ('wall') {
+      <app-what-if-view [data]="wallData" />
+    }
+    @case ('paint') {
+      <app-what-if-view [data]="paintData" />
+    }
+    @case ('tile') {
+      <app-tile-waste-view />
+    }
+  }
+</section>

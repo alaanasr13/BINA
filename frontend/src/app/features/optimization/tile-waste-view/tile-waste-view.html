@@ -1,0 +1,118 @@
+<!-- tile-waste-view.html -->
+<div class="settings">
+  <div class="field">
+    <label>Room</label>
+    <div class="input">Bedroom 1 · 4.0 × 4.5 m</div>
+  </div>
+  <div class="field">
+    <label>Tile size</label>
+    <div class="input">60 × 60 cm</div>
+  </div>
+  <div class="field">
+    <label>Grout</label>
+    <div class="input">3 mm</div>
+  </div>
+  <div class="field">
+    <label>Whole-floor saving</label>
+    <p class="saving">24 tiles</p>
+    <small>Illustrative result</small>
+  </div>
+</div>
+
+<div class="layouts">
+  <!-- Corner-start -->
+  <div class="layout-card" [class.selected]="selected === 'corner'" (click)="selected = 'corner'">
+    <div class="layout-top">
+      <h3>Corner-start</h3>
+    </div>
+    <div class="tile-grid">
+      <span class="strip right cut"></span>
+      <span class="strip bottom cut"></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Tiles to buy</span><span>53</span></div>
+      <div class="stat"><span>Cut pieces</span><span>14 / 3 reused</span></div>
+      <div class="stat"><span>Smallest cut</span><span>46%</span></div>
+      <div class="stat"><span>Waste</span><span>6.5%</span></div>
+    </div>
+  </div>
+
+  <!-- Center-aligned -->
+  <div class="layout-card" [class.selected]="selected === 'center'" (click)="selected = 'center'">
+    <div class="layout-top">
+      <h3>Center-aligned</h3>
+    </div>
+    <div class="tile-grid">
+      <span class="strip top cut"></span>
+      <span class="strip right cut"></span>
+      <span class="strip bottom cut"></span>
+      <span class="strip left cut"></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Tiles to buy</span><span>56</span></div>
+      <div class="stat"><span>Cut pieces</span><span>26 / 0 reused</span></div>
+      <div class="stat"><span>Smallest cut</span><span>73%</span></div>
+      <div class="stat"><span>Waste</span><span>11.5%</span></div>
+    </div>
+  </div>
+
+  <!-- Optimized offset -->
+  <div class="layout-card" [class.selected]="selected === 'offset'" (click)="selected = 'offset'">
+    <div class="layout-top">
+      <h3>Optimized offset</h3>
+      <span class="badge">Recommended</span>
+    </div>
+    <div class="tile-grid">
+      <span class="strip left cut"></span>
+      <span class="strip right reused"></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Tiles to buy</span><span>51</span></div>
+      <div class="stat"><span>Cut pieces</span><span>22 / 13 reused</span></div>
+      <div class="stat"><span>Smallest cut</span><span>30%</span></div>
+      <div class="stat"><span>Waste</span><span class="good">2.9%</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><i class="full"></i> Full tile</span>
+  <span><i class="cut"></i> Cut from new tile</span>
+  <span><i class="reused"></i> Reused off-cut</span>
+</div>
+
+<div class="rooms">
+  <h3>Room-by-room recommendations</h3>
+
+  <div class="rooms-table">
+    <div class="r-row head">
+      <span>Room</span><span>Best layout</span><span>Tiles</span><span>Waste</span>
+    </div>
+    <div class="r-row">
+      <span>Living room</span><span>Corner-start</span><span>75</span><span>0.9%</span>
+    </div>
+    <div class="r-row">
+      <span>Kitchen</span><span>Optimized offset</span><span>41</span><span>6.1%</span>
+    </div>
+    <div class="r-row">
+      <span>Bathroom</span><span>Corner-start</span><span>20</span><span>3.6%</span>
+    </div>
+    <div class="r-row">
+      <span>Corridor</span><span>Optimized offset</span><span>18</span><span>8.4%</span>
+    </div>
+    <div class="r-row">
+      <span>Bedroom 1</span><span>Optimized offset</span><span>51</span><span>2.9%</span>
+    </div>
+    <div class="r-row">
+      <span>Bedroom 2</span><span>Optimized offset</span><span>51</span><span>2.9%</span>
+    </div>
+    <div class="r-row">
+      <span>Master bedroom</span><span>Optimized offset</span><span>51</span><span>2.9%</span>
+    </div>
+    <div class="r-row total">
+      <span>Total</span><span>—</span><span>307</span><span>3.2%</span>
+    </div>
+  </div>
+</div>
+
+<p class="footnote">Illustrative data for demo purposes only · Original project remains unchanged</p>

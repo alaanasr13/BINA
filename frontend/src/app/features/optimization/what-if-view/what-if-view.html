@@ -1,0 +1,83 @@
+<!-- what-if-view.component.html -->
+<div class="cards">
+  <app-option-card [option]="data.options[0]" [selected]="selected === 0" (choose)="selected = 0" />
+  <app-option-card [option]="data.options[1]" [selected]="selected === 1" (choose)="selected = 1" />
+  <app-option-card [option]="data.options[2]" [selected]="selected === 2" (choose)="selected = 2" />
+</div>
+
+<div class="compare-table">
+  <div class="row head">
+    <span>Metric</span>
+    <span>Current</span>
+    <span>Selected</span>
+    <span>Change</span>
+  </div>
+
+  <div class="row">
+    <span>Quantity ({{ current.unit }})</span>
+    <span>{{ current.quantity | number }}</span>
+    <span>{{ chosen.quantity | number }}</span>
+    <div>
+      <span class="change" [class.up]="change(current.quantity, chosen.quantity) > 0">
+        {{ label(current.quantity, chosen.quantity) }}
+      </span>
+    </div>
+  </div>
+
+  <div class="row">
+    <span>Cost (EGP)</span>
+    <span>{{ current.cost | number }}</span>
+    <span>{{ chosen.cost | number }}</span>
+    <div>
+      <span class="change" [class.up]="change(current.cost, chosen.cost) > 0">
+        {{ label(current.cost, chosen.cost) }}
+      </span>
+    </div>
+  </div>
+
+  <div class="row">
+    <span>Waste</span>
+    <span>{{ current.waste | number: '1.0-1' }}%</span>
+    <span>{{ chosen.waste | number: '1.0-1' }}%</span>
+    <div>
+      <span class="change" [class.up]="change(current.waste, chosen.waste) > 0">
+        {{ label(current.waste, chosen.waste) }}
+      </span>
+    </div>
+  </div>
+
+  <div class="row">
+    <span>Carbon (t)</span>
+    <span>{{ current.carbon | number: '1.1-2' }}</span>
+    <span>{{ chosen.carbon | number: '1.1-2' }}</span>
+    <div>
+      <span class="change" [class.up]="change(current.carbon, chosen.carbon) > 0">
+        {{ label(current.carbon, chosen.carbon) }}
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="box">
+  <div class="box-icon green">
+    <img src="assets/optimization/plant.svg" alt="" />
+  </div>
+  <div class="box-text">
+    <h4>Recommendation</h4>
+    <p>{{ data.recommendation }}</p>
+  </div>
+  <button class="btn-primary" type="button">
+    <img src="assets/optimization/plus.svg" alt="" />
+    Save Scenario
+  </button>
+</div>
+
+<div class="box">
+  <div class="box-icon"></div>
+  <div class="box-text">
+    <h4>Saved Scenarios</h4>
+    <p>2 saved scenarios</p>
+  </div>
+</div>
+
+<p class="footnote">Illustrative data for demo purposes only · Original project remains unchanged</p>

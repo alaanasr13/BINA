@@ -17,7 +17,7 @@ import { AnalysisPage } from './features/analysis/analysis-page/analysis-page';
 import { ReviewValidationPage } from './features/review-validation/review-validation-page/review-validation-page';
 import { TakeoffPage } from './features/takeoff/takeoff-page/takeoff-page';
 import { CostPage } from './features/cost/cost-page/cost-page';
-import { Optimization } from './features/optimization/optimization';
+import { OptimizationPage } from './features/optimization/optimization-page/optimization-page';
 import { ReportPage } from './features/report/report-page/report-page';
 import { TrackingPage } from './features/tracking/tracking-page/tracking-page';
 import { ProjectOverviewPage } from './features/project-overview/project-overview-page/project-overview-page'
@@ -77,7 +77,7 @@ export const routes: Routes = [
       { path: 'review-validation', component: ReviewValidationPage },
       { path: 'takeoff', component: TakeoffPage },
       { path: 'cost', component: CostPage },
-      { path: 'optimization', component: Optimization },
+      { path: 'optimization', component: OptimizationPage },
       { path: 'report', component: ReportPage, data: { hideSidebar: true, backTo: 'optimization' } },
       { path: 'tracking', component: TrackingPage, data: { hideSidebar: true, backTo: 'report' } },
     ],

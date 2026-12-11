@@ -1,0 +1,36 @@
+<div class="card" [class.selected]="selected" (click)="choose.emit()">
+  <div class="card-top">
+    @if (option.badge) {
+      <span class="badge" [class.highlight]="option.highlight">
+        {{ option.badge }}
+        @if (option.highlight) {
+          <img src="assets/optimization/plant.svg" alt="" />
+        }
+      </span>
+    }
+    <span class="radio"></span>
+  </div>
+
+  <div class="swatch" [style.background]="option.color"></div>
+
+  <h3 class="name">{{ option.name }}</h3>
+
+  <div class="info">
+    <div class="info-row">
+      <span>Quantity</span>
+      <span>{{ option.quantity | number }} {{ option.unit }}</span>
+    </div>
+    <div class="info-row">
+      <span>Cost</span>
+      <span>{{ option.cost | number }} EGP</span>
+    </div>
+    <div class="info-row">
+      <span>Waste</span>
+      <span>{{ option.waste | number: '1.0-1' }}%</span>
+    </div>
+    <div class="info-row">
+      <span>Carbon</span>
+      <span>{{ option.carbon | number: '1.1-2' }} t</span>
+    </div>
+  </div>
+</div>

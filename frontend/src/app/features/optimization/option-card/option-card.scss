@@ -1,0 +1,114 @@
+// option-card.component.scss
+$primary: var(--color-primary, #0B4A5B);
+$light: #EAF5F7;
+$border: #E3EBEE;
+$text: #1E1E1E;
+$muted: #7A8287;
+
+:host {
+  display: flex;
+}
+
+.card {
+  flex: 1;
+  padding: 20px;
+  border: 1px solid $border;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &.selected {
+    border-color: $primary;
+    box-shadow: 0 0 0 1px $primary;
+  }
+}
+
+.card-top {
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  height: 24px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid #CFE5EA;
+  background: $light;
+  color: $primary;
+  font-size: 12px;
+
+  img {
+    width: 12px;
+    height: 12px;
+  }
+
+  &.highlight {
+    border-color: #BFE3CF;
+    background: #E8F5EE;
+    color: #2E7D5B;
+  }
+}
+
+.radio {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border: 1.5px solid #C9D3D7;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.selected .radio {
+  border-color: $primary;
+  background: $primary;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+}
+
+.swatch {
+  width: 92px;
+  height: 92px;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+.name {
+  margin: 16px 0 20px;
+  font-size: 20px;
+  font-weight: 500;
+  color: $text;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: $muted;
+
+  span:last-child {
+    color: $text;
+    font-size: 15px;
+  }
+}

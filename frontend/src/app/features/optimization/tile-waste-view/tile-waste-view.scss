@@ -1,0 +1,228 @@
+// tile-waste-view.scss
+$primary: var(--color-primary, #0B4A5B);
+$light: #EAF5F7;
+$border: #E3EBEE;
+$text: #1E1E1E;
+$muted: #7A8287;
+
+$tile-full: #E6E9EB;
+$tile-line: #B5BDC2;
+$tile-cut: #8E989E;
+$tile-reused: #3E4A50;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// ===== Settings =====
+.settings {
+  display: grid;
+  grid-template-columns: 1.85fr 1.5fr 1.15fr 2fr;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid $border;
+  border-radius: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 13px;
+    color: $muted;
+  }
+
+  small {
+    font-size: 12px;
+    color: $muted;
+  }
+}
+
+.input {
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  border: 1px solid $border;
+  border-radius: 8px;
+  font-size: 14px;
+  color: $text;
+}
+
+.saving {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  color: $primary;
+}
+
+// ===== Layout cards =====
+.layouts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.layout-card {
+  padding: 20px;
+  border: 1px solid $border;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &.selected {
+    border-color: $primary;
+    box-shadow: 0 0 0 1px $primary;
+  }
+}
+
+.layout-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: $text;
+  }
+}
+
+.badge {
+  height: 22px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid #BFE3CF;
+  background: #E8F5EE;
+  color: #2E7D5B;
+  font-size: 11px;
+}
+
+// رسمة البلاط: 8 × 8 بلاطات بالـ CSS
+.tile-grid {
+  position: relative;
+  width: 216px;
+  height: 216px;
+  margin: 16px auto 24px;
+  border: 2px solid #2F3A40;
+  background-color: $tile-full;
+  background-image:
+    linear-gradient(to right, $tile-line 1px, transparent 1px),
+    linear-gradient(to bottom, $tile-line 1px, transparent 1px);
+  background-size: 27px 27px;
+}
+
+.strip {
+  position: absolute;
+
+  &.top    { top: 0; left: 0; right: 0; height: 14px; }
+  &.bottom { bottom: 0; left: 0; right: 0; height: 14px; }
+  &.left   { top: 0; bottom: 0; left: 0; width: 14px; }
+  &.right  { top: 0; bottom: 0; right: 0; width: 14px; }
+
+  &.cut    { background: $tile-cut; }
+  &.reused { background: $tile-reused; }
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: $muted;
+
+  span:last-child {
+    font-size: 14px;
+    color: $text;
+  }
+
+  .good {
+    color: #2E7D5B !important;
+    font-weight: 500;
+  }
+}
+
+// ===== Legend =====
+.legend {
+  display: flex;
+  gap: 24px;
+  margin-top: -8px;
+  font-size: 12px;
+  color: $muted;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  i {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+
+    &.full   { background: $tile-full; border: 1px solid $tile-line; }
+    &.cut    { background: $tile-cut; }
+    &.reused { background: $tile-reused; }
+  }
+}
+
+// ===== Rooms table =====
+.rooms h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: $text;
+}
+
+.rooms-table {
+  border: 1px solid $border;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.r-row {
+  display: grid;
+  grid-template-columns: 2fr 2.5fr 1.1fr 1.1fr;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border-top: 1px solid $border;
+  font-size: 13px;
+  color: $text;
+
+  span:nth-child(3),
+  span:nth-child(4) {
+    text-align: center;
+  }
+
+  &.head {
+    border-top: none;
+    background: $light;
+    color: $primary;
+    font-size: 12px;
+  }
+
+  &.total {
+    background: $light;
+    font-weight: 500;
+  }
+}
+
+.footnote {
+  margin: 0;
+  font-size: 13px;
+  color: #9AA3A8;
+}

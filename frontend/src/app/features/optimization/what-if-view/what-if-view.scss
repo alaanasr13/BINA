@@ -1,0 +1,140 @@
+// what-if-view.component.scss
+$primary: var(--color-primary, #0B4A5B);
+$light: #EAF5F7;
+$border: #E3EBEE;
+$text: #1E1E1E;
+$muted: #7A8287;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+// ===== Table =====
+.compare-table {
+  border: 1px solid $border;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  height: 88px;
+  padding: 0 20px;
+  border-top: 1px solid $border;
+  font-size: 15px;
+  color: $text;
+
+  > *:not(:first-child) {
+    text-align: center;
+  }
+
+  &.head {
+    height: 68px;
+    border-top: none;
+    background: $light;
+    font-size: 14px;
+    color: $muted;
+  }
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #BFE3CF;
+  background: #E8F5EE;
+  color: #2E7D5B;
+  font-size: 13px;
+
+  &.up {
+    border-color: #F5C2C2;
+    background: #FDECEC;
+    color: #C62828;
+  }
+}
+
+// ===== Recommendation + Saved =====
+.box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid $border;
+  border-radius: 12px;
+}
+
+.box-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: $light;
+
+  &.green {
+    background: #E8F5EE;
+  }
+
+  img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.box-text {
+  h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: $text;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: $muted;
+  }
+}
+
+.btn-primary {
+  height: 44px;
+  margin-left: auto;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 8px;
+  background: $primary;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  img {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(1);
+  }
+}
+
+.footnote {
+  margin: 0;
+  font-size: 13px;
+  color: #9AA3A8;
+}
